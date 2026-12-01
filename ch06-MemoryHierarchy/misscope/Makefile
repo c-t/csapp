@@ -9,7 +9,8 @@ SRC = \
     src/workingset.c \
     src/reuse.c \
     src/hotspot.c \
-    src/report.c
+    src/report.c \
+	src/recommendations.c
 
 TEST_SRC = \
     tests/test_parser.c \

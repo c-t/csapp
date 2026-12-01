@@ -576,6 +576,8 @@ A consolidated report makes trend identification significantly easier than revie
 
 This phase establishes the framework for automated performance recommendations in Phase 8.
 
+---
+
 # Testing Findings
 
 ## Test Strategy
@@ -625,3 +627,69 @@ Additional tests should cover:
 - Hotspot detection
 - Report generation
 - Invalid trace input and parser error handling
+
+---
+
+# Phase 8 Findings
+
+## Optimization Recommendations
+
+Analysis alone is not sufficient.
+
+A useful performance tool should also provide guidance on how identified issues can be addressed.
+
+---
+
+## Recommendation Categories
+
+### Cache Layout
+
+Examples:
+
+- Improve data locality
+- Group related data
+- Reduce cache-line conflicts
+
+### Temporal Locality
+
+Examples:
+
+- Reuse data sooner
+- Reduce reuse distances
+- Minimize unnecessary traversals
+
+### Working Set Size
+
+Examples:
+
+- Reduce active data footprint
+- Apply blocking techniques
+- Process data in smaller chunks
+
+### Conflict Misses
+
+Examples:
+
+- Data structure padding
+- Layout restructuring
+- Increased associativity
+
+---
+
+## Sample Recommendations
+
+```text
+Review cache hotspot regions
+Keep frequently reused data close together
+Minimize reuse distance
+Monitor working-set growth
+Investigate conflict misses
+```
+
+---
+
+## Observations
+
+The recommendation engine transforms collected metrics into actionable guidance.
+
+This makes misscope more useful as an educational and optimization-focused tool.

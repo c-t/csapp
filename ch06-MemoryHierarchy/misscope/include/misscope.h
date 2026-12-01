@@ -82,5 +82,6 @@ void analyze_working_set(const Trace *trace);
 void analyze_reuse_distance(const Trace *trace);
 void analyze_hotspots(const Trace *trace);
 void generate_report(const Trace *trace);
+void generate_recommendations(const Trace *trace);
 
 #endif

@@ -187,3 +187,19 @@ Outputs:
 - Workload summary
 - Analysis summary
 - Performance report
+
+## Recommendation Engine
+
+Responsibilities:
+
+- Interpret profiler results
+- Generate optimization guidance
+- Identify potential performance risks
+- Suggest improvement opportunities
+
+Outputs:
+
+- Locality recommendations
+- Conflict-miss recommendations
+- Working-set recommendations
+- Hotspot optimization guidance
