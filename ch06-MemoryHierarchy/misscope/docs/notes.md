@@ -383,3 +383,47 @@ Goals:
 - Detect common performance issues
 - Generate optimization suggestions
 - Provide actionable guidance
+
+---
+
+# Testing Support
+
+## Automated Tests
+
+Misscope now provides `make test` for standalone assertion-based unit tests.
+
+Available tests:
+
+- `test_parser`: verifies file loading, trace entry counts, read/write types, and hexadecimal address parsing
+- `test_cache`: verifies cache initialization, hit/miss detection, and cache statistics counters
+
+## Validation Commands
+
+Run tests:
+
+```bash
+make test
+```
+
+Run build and tests:
+
+```bash
+make release
+```
+
+Clean generated binaries:
+
+```bash
+make clean
+```
+
+## Validation Results
+
+Both automated tests pass:
+
+```text
+test_parser: PASS
+test_cache: PASS
+```
+
+Testing is intentionally limited to deterministic parser and cache behavior so failures identify implementation regressions clearly.

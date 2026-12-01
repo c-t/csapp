@@ -575,3 +575,53 @@ Performance Report
 A consolidated report makes trend identification significantly easier than reviewing individual analysis modules independently.
 
 This phase establishes the framework for automated performance recommendations in Phase 8.
+
+# Testing Findings
+
+## Test Strategy
+
+Misscope uses standalone C test binaries with the existing `assert` framework.
+
+The tests isolate deterministic components:
+
+- Trace parsing and storage
+- Direct-mapped cache behavior
+
+This keeps tests fast and makes failures easy to associate with a specific implementation module.
+
+## Test Targets
+
+The Makefile provides:
+
+- `make test` to build and run all test binaries
+- `make release` to build the application and run tests
+- `make clean` to remove generated build artifacts
+
+## Parser Coverage
+
+`test_parser` verifies:
+
+- Successful loading of `samples/sample_trace.txt`
+- The expected access count
+- Read and write operation types
+- Hexadecimal address parsing
+
+## Cache Coverage
+
+`test_cache` verifies:
+
+- Cache initialization
+- Compulsory misses
+- Cache hits within a cache line
+- Miss and hit counters
+
+## Future Test Coverage
+
+Additional tests should cover:
+
+- Miss classification
+- Working-set calculations
+- Reuse-distance analysis
+- Hotspot detection
+- Report generation
+- Invalid trace input and parser error handling

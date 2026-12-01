@@ -112,3 +112,28 @@ make
 - Analysis summary
 - Consolidated profiler output
 - End-to-end report generation
+
+## Testing
+
+Build and run the automated unit tests:
+
+```bash
+make test
+```
+
+The test suite includes:
+
+- `test_parser`: validates trace loading, access counts, operation types, and hexadecimal addresses
+- `test_cache`: validates cache initialization, hit detection, miss detection, and statistics counters
+
+Run the build and test suite together:
+
+```bash
+make release
+```
+
+Remove build artifacts:
+
+```bash
+make clean
+```
