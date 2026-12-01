@@ -315,3 +315,65 @@ Planned for Phase 4 using:
 
 - Working-set analysis
 - Cache-pressure estimation
+
+# Phase 4 Findings
+
+## Working Set Analysis
+
+Working-set analysis estimates the amount of actively referenced memory.
+
+A workload's working set is often a stronger predictor of scalability than raw cache-hit statistics.
+
+---
+
+## Metrics Collected
+
+### Unique Addresses
+
+Number of distinct addresses observed in the trace.
+
+### Unique Blocks
+
+Number of distinct cache blocks referenced.
+
+### Working Set Size
+
+Computed as:
+
+```text
+Working Set Size =
+Unique Blocks × Cache Line Size
+```
+
+### Pressure Ratio
+
+Computed as:
+
+```text
+Pressure Ratio =
+Working Set Size / Cache Capacity
+```
+
+---
+
+## Sample Trace Results
+
+```text
+Unique Addresses : 8
+Unique Blocks    : 3
+Working Set      : 192 bytes
+Cache Capacity   : 4096 bytes
+Pressure Ratio   : 0.05
+Risk             : LOW
+```
+
+---
+
+## Observations
+
+The sample trace exhibits conflict misses despite a very small working set.
+
+This demonstrates that:
+
+- Conflict misses and capacity misses are different problems.
+- A workload can fit entirely inside cache and still perform poorly due to mapping conflicts.

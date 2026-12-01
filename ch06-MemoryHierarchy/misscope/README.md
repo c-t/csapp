@@ -31,7 +31,7 @@ misscope analyzes memory-access traces and explains why cache misses occur. Rath
 - [x] Phase 1 - Trace Parser
 - [x] Phase 2 - Cache Model
 - [x] Phase 3 - Miss Classification
-- [ ] Phase 4 - Working Set Analysis
+- [x] Phase 4 - Working Set Analysis
 - [ ] Phase 5 - Reuse Distance Analysis
 - [ ] Phase 6 - Hotspot Detection
 - [ ] Phase 7 - Reporting
@@ -110,3 +110,12 @@ make
 - Miss breakdown reporting
 - First-touch analysis
 - Block history tracking
+
+### Working Set Analysis
+
+- Unique address tracking
+- Unique block tracking
+- Working-set measurement
+- Cache-capacity analysis
+- Cache-pressure estimation
+- Risk assessment

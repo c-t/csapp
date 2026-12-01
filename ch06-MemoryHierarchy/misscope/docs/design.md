@@ -120,3 +120,21 @@ Responsible for:
 - Summaries
 - Recommendations
 
+## Working Set Analyzer
+
+Responsibilities:
+
+- Track unique addresses
+- Track unique cache blocks
+- Compute working-set size
+- Measure cache pressure
+- Estimate capacity risk
+
+Outputs:
+
+- Unique addresses
+- Unique blocks
+- Working-set bytes
+- Cache-capacity bytes
+- Pressure ratio
+- Risk level

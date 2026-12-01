@@ -56,16 +56,7 @@ Results:
 - Separate parsing from analysis
 - Store accesses in reusable structures
 
-## Next Phase
-
-Phase 2 - Cache Model
-
-Goals:
-
-- Cache structures
-- Hit detection
-- Miss detection
-- Statistics generation
+---
 
 # Phase 2 Completion Notes
 
@@ -120,17 +111,6 @@ Even a small trace can demonstrate conflict misses.
 
 ---
 
-## Next Phase
-
-Phase 3 - Miss Classification
-
-Goals:
-
-- Compulsory miss tracking
-- Conflict miss tracking
-- Capacity miss tracking
-- Miss breakdown reporting
-
 # Phase 3 Completion Notes
 
 ## Accomplishments
@@ -180,14 +160,60 @@ Miss classification provides more actionable information than basic cache statis
 
 ---
 
+# Phase 4 Completion Notes
+
+## Accomplishments
+
+Implemented working-set analysis.
+
+Features:
+
+- Unique address counting
+- Unique block counting
+- Working-set measurement
+- Pressure-ratio calculation
+- Risk analysis
+
+---
+
+## Validation
+
+Sample trace produced:
+
+```text
+Unique Addresses : 8
+Unique Blocks    : 3
+Working Set      : 192 bytes
+Cache Capacity   : 4096 bytes
+Pressure Ratio   : 0.05
+Risk             : LOW
+```
+
+---
+
+## Key Insight
+
+Although the working set is very small, the trace still experiences conflict misses.
+
+This reinforces an important performance lesson:
+
+```text
+Small working set
+≠
+No cache problems
+```
+
+Cache mapping can still create significant performance degradation.
+
+---
+
 ## Next Phase
 
-Phase 4 - Working Set Analysis
+Phase 5 - Reuse Distance Analysis
 
-Planned Metrics:
+Goals:
 
-- Unique addresses
-- Unique cache blocks
-- Working-set size
-- Cache pressure
-- Capacity-risk estimation
+- Measure temporal locality
+- Track reuse distances
+- Estimate access recency
+- Produce locality metrics

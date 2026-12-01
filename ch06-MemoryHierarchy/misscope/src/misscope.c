@@ -51,6 +51,7 @@ int main(int argc, char *argv[])
 	print_trace(&trace);
 	analyze_trace(&trace);
 	classify_trace(&trace);
+	analyze_working_set(&trace);
 
 	return 0;
 }

@@ -5,7 +5,8 @@ SRC = \
     src/misscope.c \
     src/trace_parser.c \
     src/cache.c \
-	src/classifier.c
+	src/classifier.c \
+	src/workingset.c
 	
 TARGET=build/misscope
 
