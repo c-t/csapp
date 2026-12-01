@@ -1,0 +1,126 @@
+# Phase 0 Investigation
+
+## Problem Statement
+
+Performance bottlenecks often originate from inefficient memory-access patterns. Traditional cache simulators report hit and miss counts but do not explain why misses occur.
+
+misscope aims to bridge that gap by classifying cache misses and identifying root causes.
+
+---
+
+# The 3C Model
+
+## Compulsory Misses
+
+Also known as cold misses.
+
+A compulsory miss occurs when data is accessed for the first time.
+
+Example:
+
+```c
+for (int i = 0; i < N; i++)
+    sum += a[i];
+```
+
+Each cache line must be loaded at least once.
+
+Characteristics:
+
+- Unavoidable
+- First-touch behavior
+- Common in streaming workloads
+
+---
+
+## Capacity Misses
+
+A capacity miss occurs when the working set exceeds cache capacity.
+
+Example:
+
+```c
+int huge_array[10000000];
+```
+
+Characteristics:
+
+- Cache too small
+- Poor temporal locality
+- Working-set pressure
+
+---
+
+## Conflict Misses
+
+A conflict miss occurs when multiple addresses compete for the same cache set.
+
+Example:
+
+```text
+A -> Set 3
+B -> Set 3
+C -> Set 3
+```
+
+Characteristics:
+
+- Set-associativity limitation
+- Data-layout issue
+- Often reducible by padding
+
+---
+
+# Existing Tools
+
+## Cachegrind
+
+Provides cache simulation and performance statistics.
+
+Key Idea:
+
+- Track cache hits and misses
+- Profile memory behavior
+
+---
+
+## Intel VTune
+
+Advanced performance-analysis platform.
+
+Key Idea:
+
+- Detect performance bottlenecks
+- Analyze memory subsystem behavior
+
+---
+
+## Linux perf
+
+Low-level hardware performance monitoring.
+
+Key Idea:
+
+- Collect PMU events
+- Measure cache behavior
+
+---
+
+# Project Goals
+
+misscope should answer:
+
+- Why are misses occurring?
+- Which addresses cause misses?
+- Is locality poor?
+- Is the working set too large?
+- What optimizations are possible?
+
+---
+
+# References
+
+- Computer Systems: A Programmer's Perspective
+- Intel VTune Documentation
+- Valgrind Cachegrind
+- Linux perf Documentation
