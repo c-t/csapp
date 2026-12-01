@@ -19,6 +19,19 @@ static void print_trace(const Trace *trace)
     printf("Entries: %zu\n", trace->count);
 }
 
+static void analyze_trace(const Trace *trace)
+{
+    Cache cache;
+    cache_init(&cache);
+
+    for (size_t i = 0; i < trace->count; i++)
+    {
+        cache_access( &cache, trace->accesses[i].address);
+    }
+
+    cache_print_stats(&cache);
+}
+
 int main(int argc, char *argv[])
 {
     Trace trace;
@@ -35,7 +48,8 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    print_trace(&trace);
+	print_trace(&trace);
+	analyze_trace(&trace);
 
-    return 0;
+	return 0;
 }

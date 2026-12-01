@@ -3,7 +3,8 @@ CFLAGS=-Wall -Wextra -std=c11 -Iinclude
 
 SRC = \
     src/misscope.c \
-    src/trace_parser.c
+    src/trace_parser.c \
+    src/cache.c	
 	
 TARGET=build/misscope
 

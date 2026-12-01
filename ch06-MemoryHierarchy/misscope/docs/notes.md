@@ -66,3 +66,67 @@ Goals:
 - Hit detection
 - Miss detection
 - Statistics generation
+
+# Phase 2 Completion Notes
+
+## Accomplishments
+
+Implemented first cache simulation engine.
+
+Features:
+
+- Direct-mapped cache
+- Valid-bit tracking
+- Tag comparison
+- Hit/miss statistics
+- Summary reporting
+
+---
+
+## Observations
+
+Sample trace produced:
+
+```text
+Accesses : 10
+Hits     : 5
+Misses   : 5
+```
+
+Reason:
+
+```text
+0x1000 -> Set 0
+0x2000 -> Set 0
+0x3000 -> Set 0
+```
+
+Multiple cache lines compete for the same set.
+
+This naturally creates conflict-miss scenarios.
+
+---
+
+## Lessons Learned
+
+Cache behavior depends on:
+
+- Line size
+- Number of sets
+- Mapping function
+- Access patterns
+
+Even a small trace can demonstrate conflict misses.
+
+---
+
+## Next Phase
+
+Phase 3 - Miss Classification
+
+Goals:
+
+- Compulsory miss tracking
+- Conflict miss tracking
+- Capacity miss tracking
+- Miss breakdown reporting

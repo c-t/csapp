@@ -6,6 +6,8 @@
 #define MISSCOPE_VERSION "0.1.0"
 
 #define MAX_ACCESSES 100000
+#define CACHE_SETS 64
+#define CACHE_LINE_SIZE 64
 
 typedef struct
 {
@@ -19,6 +21,23 @@ typedef struct
     size_t count;
 } Trace;
 
+typedef struct
+{
+    int valid;
+    uint64_t tag;
+} CacheLine;
+
+typedef struct
+{
+    CacheLine sets[CACHE_SETS];
+    size_t accesses;
+    size_t hits;
+    size_t misses;
+} Cache;
+
 int load_trace(const char *filename, Trace *trace);
+void cache_init(Cache *cache);
+int cache_access(Cache *cache, uint64_t address);
+void cache_print_stats(const Cache *cache);
 
 #endif

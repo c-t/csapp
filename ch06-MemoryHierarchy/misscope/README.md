@@ -29,7 +29,7 @@ misscope analyzes memory-access traces and explains why cache misses occur. Rath
 
 - [x] Phase 0 - Investigation
 - [x] Phase 1 - Trace Parser
-- [ ] Phase 2 - Cache Model
+- [x] Phase 2 - Cache Model
 - [ ] Phase 3 - Miss Classification
 - [ ] Phase 4 - Working Set Analysis
 - [ ] Phase 5 - Reuse Distance Analysis
@@ -87,13 +87,18 @@ make
 ./build/misscope samples/sample_trace.txt
 ```
 
-## Current Features
-
 ### Trace Parsing
 
-- Reads memory trace files
-- Parses read operations (R)
-- Parses write operations (W)
-- Parses hexadecimal addresses
-- Stores accesses in memory
-- Reports trace statistics
+- Parse memory traces
+- Parse read/write operations
+- Parse hexadecimal addresses
+- Store accesses for analysis
+
+### Cache Simulation
+
+- Direct-mapped cache model
+- Valid-bit tracking
+- Tag comparison
+- Hit detection
+- Miss detection
+- Cache statistics

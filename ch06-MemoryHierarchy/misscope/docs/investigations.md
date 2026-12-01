@@ -161,3 +161,79 @@ Parsed traces will be used by:
 - Miss classifier
 - Working-set analyzer
 - Reuse-distance analyzer
+
+# Phase 2 Findings
+
+## Direct-Mapped Cache
+
+The first cache model implemented in misscope is a direct-mapped cache.
+
+Each memory block maps to exactly one cache set.
+
+```text
+Set = Block Address % Number Of Sets
+Tag = Block Address / Number Of Sets
+```
+
+Advantages:
+
+- Simple implementation
+- Fast lookup
+- Easy to visualize
+
+Disadvantages:
+
+- Susceptible to conflict misses
+- Poor utilization under some access patterns
+
+---
+
+## Address Decomposition
+
+Given:
+
+```text
+Cache Line Size = 64 bytes
+Sets            = 64
+```
+
+For address:
+
+```text
+0x1000
+```
+
+Compute:
+
+```text
+Block Number = Address / 64
+Set Index    = Block % 64
+Tag          = Block / 64
+```
+
+---
+
+## Observed Behavior
+
+Sample trace:
+
+```text
+0x1000
+0x2000
+0x3000
+```
+
+All map to:
+
+```text
+Set 0
+```
+
+Result:
+
+```text
+Conflict behavior observed
+Repeated evictions occurred
+```
+
+This sample trace will be useful for Phase 3 miss classification.
