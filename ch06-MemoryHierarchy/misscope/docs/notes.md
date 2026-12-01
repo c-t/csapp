@@ -207,13 +207,73 @@ Cache mapping can still create significant performance degradation.
 
 ---
 
+# Phase 5 Completion Notes
+
+## Accomplishments
+
+Implemented reuse-distance analysis.
+
+Features:
+
+- Reuse detection
+- Reuse counting
+- Average reuse-distance calculation
+- Maximum reuse-distance calculation
+- Locality scoring
+
+---
+
+## Validation
+
+Sample trace produced:
+
+```text
+Reuse Count      : 7
+Average Distance : 0.71
+Maximum Distance : 3
+Locality Score   : EXCELLENT
+```
+
+---
+
+## Observations
+
+Most accesses reused recently referenced cache blocks.
+
+This indicates:
+
+- Strong temporal locality
+- Efficient cache usage
+- Low reuse distances
+
+The locality score is consistent with the observed hit rate and working-set measurements.
+
+---
+
+## Lessons Learned
+
+Cache performance depends not only on:
+
+- Working-set size
+- Cache capacity
+
+but also on:
+
+- Access ordering
+- Temporal locality
+- Data reuse patterns
+
+Reuse distance provides a useful measurement of cache friendliness.
+
+---
+
 ## Next Phase
 
-Phase 5 - Reuse Distance Analysis
+Phase 6 - Hotspot Detection
 
 Goals:
 
-- Measure temporal locality
-- Track reuse distances
-- Estimate access recency
-- Produce locality metrics
+- Detect heavily accessed addresses
+- Detect heavily accessed cache blocks
+- Detect miss-heavy blocks
+- Identify performance hot spots

@@ -377,3 +377,83 @@ This demonstrates that:
 
 - Conflict misses and capacity misses are different problems.
 - A workload can fit entirely inside cache and still perform poorly due to mapping conflicts.
+
+
+# Phase 5 Findings
+
+## Reuse Distance Analysis
+
+Reuse distance measures how much work occurs between two references to the same cache block.
+
+It is a practical approximation of temporal locality.
+
+---
+
+## Example
+
+Access Pattern:
+
+```text
+A B C A
+```
+
+Distance:
+
+```text
+2
+```
+
+because two accesses occur between the references to A.
+
+---
+
+## Temporal Locality
+
+Workloads with:
+
+```text
+Small Reuse Distances
+```
+
+typically exhibit:
+
+- Better cache utilization
+- Higher hit rates
+- Better overall performance
+
+Workloads with:
+
+```text
+Large Reuse Distances
+```
+
+typically exhibit:
+
+- Poor temporal locality
+- Increased cache pressure
+- More cache misses
+
+---
+
+## Sample Trace Results
+
+```text
+Reuse Count      : 7
+Average Distance : 0.71
+Maximum Distance : 3
+Locality Score   : EXCELLENT
+```
+
+---
+
+## Observations
+
+The sample trace repeatedly accesses the same cache blocks within a short period.
+
+This produces:
+
+- High temporal locality
+- Small reuse distances
+- Excellent locality scores
+
+These observations are consistent with the previously observed cache hit rate.

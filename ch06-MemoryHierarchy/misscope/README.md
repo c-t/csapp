@@ -32,41 +32,10 @@ misscope analyzes memory-access traces and explains why cache misses occur. Rath
 - [x] Phase 2 - Cache Model
 - [x] Phase 3 - Miss Classification
 - [x] Phase 4 - Working Set Analysis
-- [ ] Phase 5 - Reuse Distance Analysis
+- [x] Phase 5 - Reuse Distance Analysis
 - [ ] Phase 6 - Hotspot Detection
 - [ ] Phase 7 - Reporting
 - [ ] Phase 8 - Optimization Recommendations
-
-## Features Roadmap
-
-### Phase 0
-- Investigation
-- Documentation
-- Project planning
-
-### Phase 1
-- Trace parser
-
-### Phase 2
-- Cache simulation engine
-
-### Phase 3
-- Miss classification
-
-### Phase 4
-- Working-set analysis
-
-### Phase 5
-- Reuse-distance analysis
-
-### Phase 6
-- Hotspot detection
-
-### Phase 7
-- Reporting engine
-
-### Phase 8
-- Optimization recommendations
 
 ## References
 
@@ -119,3 +88,11 @@ make
 - Cache-capacity analysis
 - Cache-pressure estimation
 - Risk assessment
+
+### Reuse Distance Analysis
+
+- Reuse detection
+- Reuse-distance calculation
+- Average reuse distance
+- Maximum reuse distance
+- Temporal locality scoring

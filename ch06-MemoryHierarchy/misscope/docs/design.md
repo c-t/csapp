@@ -138,3 +138,20 @@ Outputs:
 - Cache-capacity bytes
 - Pressure ratio
 - Risk level
+
+## Reuse Distance Analyzer
+
+Responsibilities:
+
+- Detect block reuse
+- Measure reuse distances
+- Track reuse frequency
+- Estimate temporal locality
+- Generate locality metrics
+
+Outputs:
+
+- Reuse count
+- Average reuse distance
+- Maximum reuse distance
+- Locality score

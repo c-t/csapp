@@ -59,11 +59,21 @@ typedef struct
     double pressure_ratio;
 } WorkingSetStats;
 
+typedef struct
+{
+    size_t reuse_count;
+    size_t total_distance;
+    size_t max_distance;
+    double average_distance;
+} ReuseStats;
+
 int load_trace(const char *filename, Trace *trace);
 void cache_init(Cache *cache);
 int cache_access(Cache *cache, uint64_t address);
 void cache_print_stats(const Cache *cache);
 void classify_trace(const Trace *trace);
 void analyze_working_set(const Trace *trace);
+void analyze_reuse_distance(const Trace *trace);
+
 
 #endif
