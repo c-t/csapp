@@ -25,6 +25,18 @@ misscope analyzes memory-access traces and explains why cache misses occur. Rath
 - Performance engineering
 - Memory access optimization
 
+## Progress
+
+- [x] Phase 0 - Investigation
+- [x] Phase 1 - Trace Parser
+- [ ] Phase 2 - Cache Model
+- [ ] Phase 3 - Miss Classification
+- [ ] Phase 4 - Working Set Analysis
+- [ ] Phase 5 - Reuse Distance Analysis
+- [ ] Phase 6 - Hotspot Detection
+- [ ] Phase 7 - Reporting
+- [ ] Phase 8 - Optimization Recommendations
+
 ## Features Roadmap
 
 ### Phase 0
@@ -74,3 +86,14 @@ make
 ```bash
 ./build/misscope samples/sample_trace.txt
 ```
+
+## Current Features
+
+### Trace Parsing
+
+- Reads memory trace files
+- Parses read operations (R)
+- Parses write operations (W)
+- Parses hexadecimal addresses
+- Stores accesses in memory
+- Reports trace statistics

@@ -124,3 +124,40 @@ misscope should answer:
 - Intel VTune Documentation
 - Valgrind Cachegrind
 - Linux perf Documentation
+
+# Phase 1 Findings
+
+## Memory Trace Format
+
+misscope uses a simple trace format:
+
+```text
+R 0x1000
+W 0x2000
+R 0x3000
+```
+
+Where:
+
+- R = Read
+- W = Write
+- Address = Memory location accessed
+
+## Parsing Requirements
+
+The parser must:
+
+- Read trace files sequentially
+- Extract access type
+- Extract addresses
+- Validate input records
+- Store accesses for later analysis
+
+## Future Consumers
+
+Parsed traces will be used by:
+
+- Cache simulator
+- Miss classifier
+- Working-set analyzer
+- Reuse-distance analyzer

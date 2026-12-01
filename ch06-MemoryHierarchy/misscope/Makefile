@@ -1,7 +1,10 @@
 CC=gcc
 CFLAGS=-Wall -Wextra -std=c11 -Iinclude
 
-SRC=src/misscope.c
+SRC = \
+    src/misscope.c \
+    src/trace_parser.c
+	
 TARGET=build/misscope
 
 all: $(TARGET)
