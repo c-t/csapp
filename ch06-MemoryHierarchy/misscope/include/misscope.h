@@ -35,9 +35,25 @@ typedef struct
     size_t misses;
 } Cache;
 
+typedef enum
+{
+    MISS_NONE = 0,
+    MISS_COMPULSORY,
+    MISS_CONFLICT,
+    MISS_CAPACITY
+} MissType;
+
+typedef struct
+{
+    size_t compulsory;
+    size_t conflict;
+    size_t capacity;
+} MissClassification;
+
 int load_trace(const char *filename, Trace *trace);
 void cache_init(Cache *cache);
 int cache_access(Cache *cache, uint64_t address);
 void cache_print_stats(const Cache *cache);
+void classify_trace(const Trace *trace);
 
 #endif

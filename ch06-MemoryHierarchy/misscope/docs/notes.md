@@ -130,3 +130,64 @@ Goals:
 - Conflict miss tracking
 - Capacity miss tracking
 - Miss breakdown reporting
+
+# Phase 3 Completion Notes
+
+## Accomplishments
+
+Implemented miss classification engine.
+
+Features:
+
+- Seen-block tracking
+- Compulsory miss detection
+- Conflict miss detection
+- Miss statistics reporting
+
+---
+
+## Validation
+
+Sample trace result:
+
+```text
+Compulsory : 3
+Conflict   : 2
+Capacity   : 0
+```
+
+Explanation:
+
+```text
+0x1000
+0x2000
+0x3000
+```
+
+First references generated compulsory misses.
+
+Revisits generated conflict misses due to cache-set collisions.
+
+---
+
+## Lessons Learned
+
+Cache misses have multiple causes.
+
+A miss count alone is insufficient.
+
+Miss classification provides more actionable information than basic cache statistics.
+
+---
+
+## Next Phase
+
+Phase 4 - Working Set Analysis
+
+Planned Metrics:
+
+- Unique addresses
+- Unique cache blocks
+- Working-set size
+- Cache pressure
+- Capacity-risk estimation

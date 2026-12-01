@@ -63,14 +63,25 @@ Responsible for:
 - Statistics collection
 
 ---
-
-### Miss Classifier
+## Miss Classifier
 
 Responsible for:
 
-- Compulsory miss detection
-- Conflict miss detection
-- Capacity miss detection
+- Tracking previously seen blocks
+- Identifying compulsory misses
+- Identifying conflict misses
+- Generating miss breakdowns
+
+Current Classification:
+
+```text
+MISS_NONE
+MISS_COMPULSORY
+MISS_CONFLICT
+MISS_CAPACITY
+```
+
+Capacity miss detection will be fully implemented during Phase 4.
 
 ---
 
@@ -108,3 +119,4 @@ Responsible for:
 - Statistics
 - Summaries
 - Recommendations
+

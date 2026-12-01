@@ -237,3 +237,81 @@ Repeated evictions occurred
 ```
 
 This sample trace will be useful for Phase 3 miss classification.
+
+# Phase 3 Findings
+
+## Miss Classification
+
+Raw miss counts alone do not explain performance problems.
+
+Example:
+
+```text
+Misses = 5
+```
+
+This does not reveal whether the misses are:
+
+- First-time accesses
+- Cache-capacity problems
+- Set conflicts
+
+---
+
+## Compulsory Misses
+
+A compulsory miss occurs when a cache block is accessed for the first time.
+
+Example:
+
+```text
+R 0x1000
+```
+
+First access:
+
+```text
+Compulsory Miss
+```
+
+Characteristics:
+
+- Unavoidable
+- Required to bring data into cache
+
+---
+
+## Conflict Misses
+
+A conflict miss occurs when a previously-seen block was evicted because another block mapped to the same set.
+
+Example:
+
+```text
+0x1000 -> Set 0
+0x2000 -> Set 0
+0x3000 -> Set 0
+```
+
+Direct-mapped cache:
+
+```text
+Mutual eviction occurs
+```
+
+Result:
+
+```text
+Conflict Miss
+```
+
+---
+
+## Capacity Misses
+
+Not implemented in Phase 3.
+
+Planned for Phase 4 using:
+
+- Working-set analysis
+- Cache-pressure estimation
