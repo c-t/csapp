@@ -33,7 +33,7 @@ misscope analyzes memory-access traces and explains why cache misses occur. Rath
 - [x] Phase 3 - Miss Classification
 - [x] Phase 4 - Working Set Analysis
 - [x] Phase 5 - Reuse Distance Analysis
-- [ ] Phase 6 - Hotspot Detection
+- [x] Phase 6 - Hotspot Detection
 - [ ] Phase 7 - Reporting
 - [ ] Phase 8 - Optimization Recommendations
 
@@ -96,3 +96,11 @@ make
 - Average reuse distance
 - Maximum reuse distance
 - Temporal locality scoring
+
+### Hotspot Detection
+
+- Address frequency tracking
+- Cache block frequency tracking
+- Hottest address identification
+- Hottest block identification
+- Access hotspot reporting

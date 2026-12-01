@@ -155,3 +155,20 @@ Outputs:
 - Average reuse distance
 - Maximum reuse distance
 - Locality score
+
+## Hotspot Detector
+
+Responsibilities:
+
+- Track address frequencies
+- Track cache-block frequencies
+- Detect heavily-used memory regions
+- Identify dominant cache blocks
+- Generate hotspot statistics
+
+Outputs:
+
+- Hottest address
+- Address frequency
+- Hottest block
+- Block frequency

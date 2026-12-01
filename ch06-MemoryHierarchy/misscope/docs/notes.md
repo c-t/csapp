@@ -267,13 +267,68 @@ Reuse distance provides a useful measurement of cache friendliness.
 
 ---
 
+# Phase 6 Completion Notes
+
+## Accomplishments
+
+Implemented hotspot detection.
+
+Features:
+
+- Address-frequency analysis
+- Block-frequency analysis
+- Hottest-address detection
+- Hottest-block detection
+- Hotspot reporting
+
+---
+
+## Validation
+
+Sample trace produced:
+
+```text
+Hottest Address : 0x0000000000001000
+Address Accesses: 2
+
+Hottest Block   : 64
+Block Accesses  : 5
+```
+
+---
+
+## Observations
+
+Cache block 64 dominates the workload.
+
+This aligns with previous analyses:
+
+- Small working set
+- Excellent temporal locality
+- High block reuse
+
+The hotspot detector successfully identified the most active memory region.
+
+---
+
+## Lessons Learned
+
+Many workloads exhibit highly skewed access patterns.
+
+A small number of addresses often account for a large fraction of memory activity.
+
+Identifying these hot regions can guide optimization efforts.
+
+---
+
 ## Next Phase
 
-Phase 6 - Hotspot Detection
+Phase 7 - Reporting
 
 Goals:
 
-- Detect heavily accessed addresses
-- Detect heavily accessed cache blocks
-- Detect miss-heavy blocks
-- Identify performance hot spots
+- Consolidated analysis report
+- Structured output sections
+- Performance summary
+- Key observations
+- Actionable insights

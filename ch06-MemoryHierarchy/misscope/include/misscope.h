@@ -67,6 +67,12 @@ typedef struct
     double average_distance;
 } ReuseStats;
 
+typedef struct
+{
+    uint64_t value;
+    size_t count;
+} FrequencyEntry;
+
 int load_trace(const char *filename, Trace *trace);
 void cache_init(Cache *cache);
 int cache_access(Cache *cache, uint64_t address);
@@ -74,6 +80,6 @@ void cache_print_stats(const Cache *cache);
 void classify_trace(const Trace *trace);
 void analyze_working_set(const Trace *trace);
 void analyze_reuse_distance(const Trace *trace);
-
+void analyze_hotspots(const Trace *trace);
 
 #endif

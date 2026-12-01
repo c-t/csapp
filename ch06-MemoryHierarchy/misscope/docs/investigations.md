@@ -457,3 +457,63 @@ This produces:
 - Excellent locality scores
 
 These observations are consistent with the previously observed cache hit rate.
+
+# Phase 6 Findings
+
+## Hotspot Detection
+
+Not all memory accesses contribute equally to performance.
+
+Many real-world applications spend a large percentage of execution time repeatedly accessing a relatively small set of addresses.
+
+Hotspot analysis helps identify these frequently accessed regions.
+
+---
+
+## Address Hotspots
+
+An address hotspot is a memory location that appears frequently within the trace.
+
+Benefits of identifying address hotspots:
+
+- Targeted optimization
+- Data-layout improvements
+- Better locality analysis
+
+---
+
+## Cache Block Hotspots
+
+A cache-block hotspot represents a frequently accessed cache line.
+
+Benefits:
+
+- Understand locality patterns
+- Identify cache-sensitive data
+- Focus optimization efforts
+
+---
+
+## Sample Trace Results
+
+```text
+Hottest Address : 0x0000000000001000
+Address Accesses: 2
+
+Hottest Block   : 64
+Block Accesses  : 5
+```
+
+---
+
+## Observations
+
+The majority of accesses occur within cache block 64.
+
+This is consistent with previous observations:
+
+- Excellent locality score
+- Small reuse distances
+- High cache-line reuse
+
+Hotspot analysis confirms that a small number of cache blocks dominate trace activity.

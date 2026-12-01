@@ -7,7 +7,8 @@ SRC = \
     src/cache.c \
 	src/classifier.c \
 	src/workingset.c \
-	src/reuse.c
+	src/reuse.c \
+	src/hotspot.c
 	
 TARGET=build/misscope
 

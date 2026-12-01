@@ -53,6 +53,7 @@ int main(int argc, char *argv[])
 	classify_trace(&trace);
 	analyze_working_set(&trace);
 	analyze_reuse_distance(&trace);
+	analyze_hotspots(&trace);
 
 	return 0;
 }
