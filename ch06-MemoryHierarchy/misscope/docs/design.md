@@ -172,3 +172,18 @@ Outputs:
 - Address frequency
 - Hottest block
 - Block frequency
+
+## Reporting Engine
+
+Responsibilities:
+
+- Consolidate results
+- Classify workloads
+- Present analysis summaries
+- Generate structured reports
+
+Outputs:
+
+- Workload summary
+- Analysis summary
+- Performance report

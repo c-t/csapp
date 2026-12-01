@@ -54,6 +54,7 @@ int main(int argc, char *argv[])
 	analyze_working_set(&trace);
 	analyze_reuse_distance(&trace);
 	analyze_hotspots(&trace);
+	generate_report(&trace);
 
 	return 0;
 }

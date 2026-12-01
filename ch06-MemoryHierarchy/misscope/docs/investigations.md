@@ -517,3 +517,61 @@ This is consistent with previous observations:
 - High cache-line reuse
 
 Hotspot analysis confirms that a small number of cache blocks dominate trace activity.
+
+# Phase 7 Findings
+
+## Reporting Layer
+
+A profiler is only useful if analysis results are presented clearly.
+
+The reporting layer consolidates results from all previous phases into a structured summary.
+
+---
+
+## Goals
+
+The reporting system should:
+
+- Summarize workload characteristics
+- Present completed analyses
+- Act as a central entry point for results
+- Prepare for recommendation generation
+
+---
+
+## Workload Classification
+
+Current classification uses trace size.
+
+Example categories:
+
+```text
+Small
+Medium
+Large
+```
+
+This provides quick context before reviewing detailed metrics.
+
+---
+
+## Report Structure
+
+```text
+Performance Report
+    |
+    +-- Workload Summary
+    +-- Cache Analysis
+    +-- Miss Analysis
+    +-- Working Set Analysis
+    +-- Locality Analysis
+    +-- Hotspot Analysis
+```
+
+---
+
+## Observations
+
+A consolidated report makes trend identification significantly easier than reviewing individual analysis modules independently.
+
+This phase establishes the framework for automated performance recommendations in Phase 8.
