@@ -707,3 +707,51 @@ Bandwidth variation exceeded:
 ```
 
 using identical hardware.
+
+# Testing Findings
+
+## Strategy
+
+The test suite separates deterministic correctness from timing-sensitive performance measurement.
+
+Unit tests verify:
+
+- Bandwidth formula behavior
+- Invalid elapsed-time handling
+- Benchmark metadata
+- Bytes processed for each access pattern
+
+This avoids asserting exact runtime or bandwidth values, which vary by hardware.
+
+## Test Targets
+
+- `test_report` validates bandwidth calculation
+- `test_benchmarks` validates benchmark result structures and byte accounting
+
+Run:
+
+```bash
+make test
+```
+
+Build and test:
+
+```bash
+make release
+```
+
+Clean build artifacts:
+
+```bash
+make clean
+```
+
+## Future Coverage
+
+Additional tests could include:
+
+- Allocation failure handling
+- Stride suite best/worst selection
+- Comparative-analysis division safeguards
+- Random-index permutation correctness
+- Large-allocation resource limits

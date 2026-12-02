@@ -403,3 +403,45 @@ variation in observed throughput.
 ## Project Status
 
 bwbench v1.0 Complete
+
+---
+
+# Testing Support
+
+## Automated Tests
+
+Run the bwbench unit-test suite:
+
+```bash
+make test
+```
+
+Test coverage:
+
+- Bandwidth conversion for 1 GiB and fractional runtimes
+- Zero and negative elapsed-time handling
+- Sequential read byte accounting
+- Sequential write byte accounting
+- Sequential read/write byte accounting
+- Stride byte accounting
+- Random-read byte accounting
+- memcpy byte accounting
+
+Build and test together:
+
+```bash
+make release
+```
+
+Clean generated files:
+
+```bash
+make clean
+```
+
+## Validation
+
+```text
+Test: test_report PASS
+Test: test_benchmarks PASS
+```

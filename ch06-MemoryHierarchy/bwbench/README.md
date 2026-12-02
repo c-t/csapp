@@ -349,3 +349,28 @@ make
 ```bash
 ./build/bwbench
 ```
+
+## Testing
+
+Build and run the automated unit tests:
+
+```bash
+make test
+```
+
+The test suite includes:
+
+- `test_report`: validates bandwidth calculation and zero/negative-duration handling
+- `test_benchmarks`: validates benchmark names and byte-processing accounting for sequential, stride, random, and memcpy workloads
+
+Run the application build and test suite together:
+
+```bash
+make release
+```
+
+Remove generated binaries:
+
+```bash
+make clean
+```
