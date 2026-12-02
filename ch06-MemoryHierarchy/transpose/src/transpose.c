@@ -55,6 +55,7 @@ int main(void)
 	visualize_blocked_access(4, 4, 2);
 	
 	generate_performance_report(&naive, &blocked, best_block);
-	
+	generate_recommendations(&naive, &blocked, best_block);
+
     return 0;
 }

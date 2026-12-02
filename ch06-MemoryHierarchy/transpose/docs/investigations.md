@@ -770,4 +770,68 @@ Additional tests could cover:
 - Block-size exploration edge cases
 - Report formatting
 
-### Best Block Size
+---
+
+# Phase 8 Findings
+
+## Optimization Recommendations
+
+The final phase converts benchmark and locality observations into optimization guidance.
+
+---
+
+## Recommended Configuration
+
+```text
+Block Size : 8
+```
+
+This produced the strongest benchmark result on the test system.
+
+---
+
+## Optimization Guidelines
+
+### Cache Blocking
+
+Use tile-based traversal instead of naïve traversal.
+
+Benefits:
+
+- Better locality
+- Increased cache reuse
+- Reduced memory traffic
+
+### Block Size Selection
+
+Avoid assuming larger blocks are better.
+
+Empirical measurements showed:
+
+```text
+8x8 and 16x16
+```
+
+were significantly better than:
+
+```text
+32x32 and 64x64
+```
+
+### Benchmarking
+
+Always measure performance on target hardware.
+
+Optimal parameters depend on:
+
+- Cache hierarchy
+- Processor architecture
+- Memory subsystem
+
+---
+
+## Project Conclusion
+
+Transpose performance is heavily influenced by memory-access patterns.
+
+Cache-aware programming can provide substantial performance gains while preserving the underlying algorithm.

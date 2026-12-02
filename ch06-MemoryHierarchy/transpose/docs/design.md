@@ -5,15 +5,17 @@ Matrix Generator
        ↓
 Naive Transpose
        ↓
-Blocked Transpose
-       ↓
 Benchmark Engine
+       ↓
+Blocked Transpose
        ↓
 Block Size Exploration
        ↓
 Memory Access Visualization
        ↓
 Performance Reporting
+       ↓
+Optimization Recommendations
 ```
 
 ## Matrix Generator
@@ -159,3 +161,18 @@ Outputs:
 - Performance summary
 - Speedup metrics
 - Best configuration report	
+
+## Optimization Recommendation Engine
+
+Responsibilities:
+
+- Analyze benchmark results
+- Identify best block sizes
+- Recommend cache-friendly strategies
+- Generate tuning advice
+
+Outputs:
+
+- Recommended block size
+- Optimization suggestions
+- Performance guidance

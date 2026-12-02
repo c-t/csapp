@@ -42,5 +42,6 @@ size_t explore_block_sizes(size_t rows, size_t cols, int iterations);
 void visualize_naive_access(size_t rows, size_t cols);
 void visualize_blocked_access(size_t rows, size_t cols, size_t block_size);
 void generate_performance_report(const BenchmarkResult *naive, const BenchmarkResult *blocked, size_t best_block_size);	
-	
+void generate_recommendations(const BenchmarkResult *naive, const BenchmarkResult *blocked, size_t best_block_size);
+
 #endif

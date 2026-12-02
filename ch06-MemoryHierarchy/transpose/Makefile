@@ -7,7 +7,8 @@ SRC=src/transpose.c \
 	src/benchmark.c \
 	src/block_explore.c \
 	src/visualizer.c \
-	src/report.c
+	src/report.c \
+	src/recommendations.c
 
 MATRIX_TEST_SRC=tests/test_matrix.c src/matrix.c
 BLOCKED_TEST_SRC=tests/test_blocked.c src/matrix.c
