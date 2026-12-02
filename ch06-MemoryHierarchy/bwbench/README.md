@@ -29,7 +29,7 @@ The project compares sequential, strided, random, and memcpy-based access patter
 ## Progress
 
 - [x] Phase 0 - Investigation
-- [ ] Phase 1 - Timing Infrastructure
+- [x] Phase 1 - Timing Infrastructure
 - [ ] Phase 2 - Sequential Benchmark
 - [ ] Phase 3 - Stride Benchmark
 - [ ] Phase 4 - Random Access Benchmark
@@ -37,6 +37,46 @@ The project compares sequential, strided, random, and memcpy-based access patter
 - [ ] Phase 6 - Comparative Analysis
 - [ ] Phase 7 - Reporting
 - [ ] Phase 8 - Optimization Recommendations
+
+## Current Features
+
+### Timing Infrastructure
+
+- Benchmark result abstraction
+- Runtime measurement
+- Bandwidth calculation
+- Standardized reporting
+- Reusable benchmarking framework
+
+## Example Output
+
+```text
+bwbench - Memory Bandwidth Benchmark
+Version: 0.1.0
+
+Benchmark Result
+====================================
+Name            : Phase 1 Validation
+Bytes Processed : 1073741824
+Elapsed Time    : 0.500000 sec
+Bandwidth       : 2.00 GB/s
+```
+
+## Current Status
+
+Implemented:
+
+- Timing Infrastructure
+- Bandwidth Calculation
+- Benchmark Reporting
+
+Upcoming:
+
+- Sequential Benchmark
+- Stride Benchmark
+- Random Access Benchmark
+- memcpy Benchmark
+- Comparative Analysis
 
 ## References
 

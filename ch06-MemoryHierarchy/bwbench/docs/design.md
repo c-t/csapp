@@ -3,30 +3,14 @@
 ## Architecture
 
 ```text
+# Current Architecture
+
 Timer
    |
    v
 +----------------+
-| Sequential     |
 | Benchmark      |
-+----------------+
-   |
-   v
-+----------------+
-| Stride         |
-| Benchmark      |
-+----------------+
-   |
-   v
-+----------------+
-| Random         |
-| Benchmark      |
-+----------------+
-   |
-   v
-+----------------+
-| memcpy         |
-| Benchmark      |
+| Infrastructure |
 +----------------+
    |
    v
@@ -34,6 +18,7 @@ Timer
 | Reporting      |
 +----------------+
 ```
+
 
 ## Planned Components
 
@@ -78,3 +63,18 @@ Responsibilities:
 - Aggregate benchmark results
 - Present findings
 - Generate recommendations
+
+## Timing Infrastructure
+
+Responsibilities:
+
+- Time measurement
+- Bandwidth calculation
+- Benchmark result storage
+- Benchmark result reporting
+
+Outputs:
+
+- Elapsed time
+- Bytes processed
+- Bandwidth

@@ -1,0 +1,22 @@
+CC = gcc
+
+CFLAGS = -Wall -Wextra -std=c11 -Iinclude
+
+SRC = \
+	src/main.c \
+	src/timer.c \
+	src/report.c
+
+TARGET = build/bwbench
+
+all: $(TARGET)
+
+$(TARGET): $(SRC)
+	mkdir -p build
+	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
+
+clean:
+	rm -rf build
+
+run: all
+	./build/bwbench

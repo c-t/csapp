@@ -129,3 +129,83 @@ bwbench should answer:
 - How expensive is random access?
 - How effective is memcpy?
 - Which access pattern performs best?
+
+# Phase 1 Findings
+
+## Benchmark Infrastructure
+
+Before measuring memory bandwidth, a consistent timing and reporting framework is required.
+
+The benchmark infrastructure created in this phase serves as the foundation for all future measurements.
+
+---
+
+## Benchmark Metrics
+
+### Bytes Processed
+
+Amount of memory accessed during a benchmark.
+
+Example:
+
+```text
+1 GiB
+=
+1073741824 bytes
+```
+
+---
+
+### Elapsed Time
+
+Total benchmark runtime.
+
+Measured in:
+
+```text
+Seconds
+```
+
+---
+
+### Bandwidth
+
+Measures how much data can be transferred per second.
+
+Formula:
+
+```text
+Bandwidth =
+Bytes Processed / Time
+```
+
+Units:
+
+```text
+GB/s
+```
+
+---
+
+## Validation Example
+
+Input:
+
+```text
+Bytes Processed : 1 GiB
+Elapsed Time    : 0.5 sec
+```
+
+Output:
+
+```text
+Bandwidth : 2.00 GB/s
+```
+
+---
+
+## Observations
+
+All future benchmark modules will use the same measurement and reporting infrastructure.
+
+This ensures consistent comparisons across different access patterns.
