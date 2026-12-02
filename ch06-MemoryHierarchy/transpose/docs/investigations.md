@@ -1,0 +1,197 @@
+# Phase 0 Investigation
+
+## Problem Statement
+
+Matrix transpose is one of the classic examples used to demonstrate cache effects.
+
+A naive transpose implementation often suffers from poor cache behavior because memory accesses occur in an order that does not align with how data is stored in memory.
+
+---
+
+# Matrix Storage
+
+Matrices are typically stored in row-major order.
+
+Example:
+
+```text
+1  2  3
+4  5  6
+7  8  9
+```
+
+Memory layout:
+
+```text
+1 2 3 4 5 6 7 8 9
+```
+
+Sequential row traversal benefits from spatial locality.
+
+---
+
+# Naive Transpose
+
+Example:
+
+```c
+for (i = 0; i < N; i++)
+{
+    for (j = 0; j < N; j++)
+    {
+        dst[j][i] = src[i][j];
+    }
+}
+```
+
+Characteristics:
+
+- Source accesses are cache friendly
+- Destination accesses are cache unfriendly
+- Produces cache misses
+- Wastes cache bandwidth
+
+---
+
+# Blocked Transpose
+
+Blocked transpose processes matrices in small tiles.
+
+Example:
+
+```text
+8x8
+16x16
+32x32
+```
+
+Advantages:
+
+- Better cache utilization
+- Increased locality
+- Fewer cache misses
+- Improved throughput
+
+---
+
+# Existing Tools
+
+## CS:APP Cache Lab
+
+Teaches cache-aware matrix transpose optimization.
+
+## BLAS
+
+Uses blocking extensively.
+
+## HPC Libraries
+
+Rely heavily on cache-efficient memory access.
+
+---
+
+# Project Goals
+
+transpose should answer:
+
+- Why is naive transpose slow?
+- How does blocking help?
+- What block sizes work best?
+- How does locality change?
+- How much speedup is achieved?
+
+## References
+
+- Computer Systems: A Programmer's Perspective
+- Intel Optimization Manual
+- BLAS Documentation
+- LAPACK Documentation
+
+# transpose Design
+
+## Architecture
+
+```text
+Matrix Generator
+       |
+       v
++----------------+
+| Initialization |
++----------------+
+       |
+       v
++----------------+
+| Naive          |
+| Transpose      |
++----------------+
+       |
+       v
++----------------+
+| Blocked        |
+| Transpose      |
++----------------+
+       |
+       v
++----------------+
+| Benchmark      |
+| Engine         |
++----------------+
+       |
+       v
++----------------+
+| Visualization  |
++----------------+
+       |
+       v
++----------------+
+| Reporting      |
++----------------+
+```
+
+## Planned Components
+
+### Matrix Generator
+
+Responsibilities:
+
+- Allocate matrices
+- Initialize values
+- Validate dimensions
+
+### Naive Transpose
+
+Responsibilities:
+
+- Baseline implementation
+- Correctness validation
+
+### Blocked Transpose
+
+Responsibilities:
+
+- Tiled processing
+- Cache-aware optimization
+
+### Benchmark Engine
+
+Responsibilities:
+
+- Measure runtime
+- Compare algorithms
+- Calculate speedup
+
+### Visualization
+
+Responsibilities:
+
+- Display access patterns
+- Show cache behavior
+
+### Reporting
+
+Responsibilities:
+
+- Summarize performance
+- Present findings
+- Generate recommendations
+

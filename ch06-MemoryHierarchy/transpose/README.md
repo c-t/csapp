@@ -1,0 +1,59 @@
+# transpose
+
+A cache-aware matrix transpose optimization tool inspired by CS:APP Cache Lab, HPC kernels, and modern performance-engineering techniques.
+
+## Overview
+
+transpose explores how memory-access patterns affect cache behavior and overall performance.
+
+The project compares naive matrix transposition against cache-aware blocked implementations to demonstrate the impact of spatial locality, cache reuse, and memory bandwidth efficiency.
+
+## Goals
+
+- Understand cache-friendly programming
+- Measure transpose performance
+- Explore blocking and tiling techniques
+- Analyze memory-access patterns
+- Compare optimization strategies
+- Generate performance recommendations
+
+## Learning Objectives
+
+- Matrix transposition
+- Spatial locality
+- Temporal locality
+- Cache blocking
+- Benchmarking
+- Performance optimization
+
+## Progress
+
+- [x] Phase 0 - Investigation
+- [ ] Phase 1 - Matrix Generator
+- [ ] Phase 2 - Naive Transpose
+- [ ] Phase 3 - Benchmark Engine
+- [ ] Phase 4 - Blocked Transpose
+- [ ] Phase 5 - Block Size Exploration
+- [ ] Phase 6 - Memory Access Visualization
+- [ ] Phase 7 - Performance Reporting
+- [ ] Phase 8 - Optimization Recommendations
+
+## References
+
+- CS:APP Chapter 6
+- CS:APP Cache Lab
+- BLAS
+- LAPACK
+- Intel Optimization Manual
+
+## Build
+
+```bash
+make
+```
+
+## Run
+
+```bash
+./build/transpose
+```
