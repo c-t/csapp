@@ -13,6 +13,8 @@ Stride Benchmark
    ↓
 Random Benchmark
    ↓
+memcpy Benchmark
+   ↓
 Reporting
 ```
 
@@ -127,3 +129,22 @@ Outputs:
 
 - Random-access throughput
 - Random-access bandwidth
+
+## memcpy Benchmark
+
+Responsibilities:
+
+- Measure library copy bandwidth
+- Evaluate optimized memory transfers
+- Establish practical throughput limits
+- Compare against manual implementations
+
+Inputs:
+
+- Source buffer
+- Destination buffer
+
+Outputs:
+
+- Copy bandwidth
+- Throughput measurements

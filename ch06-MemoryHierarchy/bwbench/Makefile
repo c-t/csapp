@@ -8,7 +8,8 @@ SRC = \
 	src/report.c \
 	src/sequential.c \
 	src/stride.c \
-	src/random.c
+	src/random.c \
+	src/memcpy_bench.c
 
 TARGET = build/bwbench
 

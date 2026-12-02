@@ -2,6 +2,7 @@
 #define BWBENCH_H
 
 #include <stddef.h>
+#include <string.h>
 
 #define BWBENCH_VERSION "0.1.0"
 #define DEFAULT_ARRAY_SIZE (64 * 1024 * 1024)
@@ -24,5 +25,7 @@ BenchmarkResult stride_benchmark(size_t elements, size_t stride);
 void run_stride_suite(size_t elements);
 BenchmarkResult random_read_benchmark(size_t elements);
 void run_random_benchmark(size_t elements);
+BenchmarkResult memcpy_benchmark(size_t elements);
+void run_memcpy_benchmark(size_t elements);
 
 #endif

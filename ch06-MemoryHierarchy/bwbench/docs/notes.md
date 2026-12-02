@@ -226,13 +226,60 @@ Random access patterns can reduce effective bandwidth by an order of magnitude.
 
 ---
 
+# Phase 5 Completion Notes
+
+## Accomplishments
+
+Implemented memcpy benchmark.
+
+Features:
+
+- Optimized copy measurement
+- Memory-transfer throughput calculation
+- Manual-copy comparison
+- Peak bandwidth evaluation
+
+---
+
+## Validation
+
+Result:
+
+```text
+memcpy : 28.91 GB/s
+```
+
+Comparison:
+
+```text
+Sequential Read/Write : 2.94 GB/s
+```
+
+---
+
+## Observations
+
+memcpy delivered the highest measured bandwidth in the project.
+
+The optimized implementation significantly outperformed manual loop-based copying.
+
+---
+
+## Lessons Learned
+
+Well-optimized runtime libraries can provide substantial performance benefits.
+
+Developers should leverage existing optimized routines when possible rather than reimplementing common operations.
+
+---
+
 ## Next Phase
 
-Phase 5 - memcpy Benchmark
+Phase 6 - Comparative Analysis
 
 Goals:
 
-- Measure library copy performance
-- Compare optimized copy routines
-- Establish practical bandwidth limits
-- Prepare comparative analysis
+- Consolidate benchmark results
+- Compare access patterns
+- Rank bandwidth performance
+- Identify best and worst cases

@@ -33,7 +33,7 @@ The project compares sequential, strided, random, and memcpy-based access patter
 - [x] Phase 2 - Sequential Benchmark
 - [x] Phase 3 - Stride Benchmark
 - [x] Phase 4 - Random Access Benchmark
-- [ ] Phase 5 - memcpy Benchmark
+- [x] Phase 5 - memcpy Benchmark
 - [ ] Phase 6 - Comparative Analysis
 - [ ] Phase 7 - Reporting
 - [ ] Phase 8 - Optimization Recommendations
@@ -153,6 +153,42 @@ Random access achieved nearly **15× lower bandwidth** than stride-1 access.
 
 This demonstrates the importance of locality and predictable memory access patterns.
 
+### memcpy Benchmark
+
+- Optimized memory-copy measurement
+- Library routine evaluation
+- Memory transfer throughput analysis
+- Comparison against manual access patterns
+- Peak bandwidth estimation
+
+```text
+memcpy Benchmark
+====================================
+
+Benchmark Result
+====================================
+Name            : memcpy
+Bytes Processed : 1073741824
+Elapsed Time    : 0.034586 sec
+Bandwidth       : 28.91 GB/s
+```
+
+## Key Findings
+
+Measured bandwidth:
+
+```text
+| Benchmark | Bandwidth |
+|-----------|----------:|
+| Sequential Read | 2.60 GB/s |
+| Sequential Write | 1.17 GB/s |
+| Sequential Read/Write | 2.94 GB/s |
+| Random Read | 0.30 GB/s |
+| memcpy | 28.91 GB/s |
+```
+
+The optimized `memcpy()` implementation achieved nearly **10× higher bandwidth** than the manual sequential read/write benchmark.
+
 ## Current Status
 
 Implemented:
@@ -161,11 +197,11 @@ Implemented:
 - Benchmark Reporting
 - Sequential Benchmark
 - Stride Benchmark
+- Random Access Benchmark
+- memcpy Benchmark
 
 Upcoming:
 
-- Random Access Benchmark
-- memcpy Benchmark
 - Comparative Analysis
 - Reporting
 - Optimization Recommendations

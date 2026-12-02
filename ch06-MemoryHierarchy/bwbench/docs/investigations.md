@@ -491,3 +491,65 @@ When these mechanisms become ineffective, effective memory bandwidth drops drama
 Performance depends not only on hardware but also on how memory is accessed.
 
 Access patterns can easily dominate overall throughput.
+
+# Phase 5 Findings
+
+## memcpy Benchmark
+
+The memcpy benchmark evaluates highly optimized memory-copy routines provided by the system C library.
+
+Modern memcpy implementations use architecture-specific optimizations such as:
+
+- SIMD instructions
+- Loop unrolling
+- Software prefetching
+- Optimized memory-transfer paths
+
+---
+
+## Benchmark Result
+
+```text
+Bandwidth : 28.91 GB/s
+```
+
+This was the highest bandwidth observed during testing.
+
+---
+
+## Comparison
+
+Manual read/write loop:
+
+```text
+2.94 GB/s
+```
+
+memcpy:
+
+```text
+28.91 GB/s
+```
+
+Speedup:
+
+```text
+28.91 / 2.94
+≈ 9.8x
+```
+
+---
+
+## Observations
+
+The benchmark highlights the effectiveness of optimized library routines.
+
+Applications should prefer tested library functions over custom copy implementations whenever possible.
+
+---
+
+## Educational Outcome
+
+Performance is influenced not only by access patterns but also by implementation quality.
+
+Highly optimized runtime libraries often achieve throughput levels that are difficult to match with straightforward loop-based code.

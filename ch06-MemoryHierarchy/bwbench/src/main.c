@@ -19,6 +19,7 @@ int main(void)
 
 	run_stride_suite(DEFAULT_ARRAY_SIZE);
 	run_random_benchmark(DEFAULT_ARRAY_SIZE);
-
+	run_memcpy_benchmark(DEFAULT_ARRAY_SIZE);
+	
     return 0;
 }
