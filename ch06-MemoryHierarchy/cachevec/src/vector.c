@@ -55,3 +55,65 @@ void vector_print(const Vector *vector)
 
     printf("\n");
 }
+
+Vector *vector_add(const Vector *a, const Vector *b)
+{
+    if (!a || !b)
+    {
+        return NULL;
+    }
+
+    if (a->length != b->length)
+    {
+        return NULL;
+    }
+
+    Vector *result = vector_create(a->length);
+
+    if (!result)
+    {
+        return NULL;
+    }
+
+    for (size_t i = 0; i < a->length; i++)
+    {
+        result->data[i] = a->data[i] + b->data[i];
+    }
+
+    return result;
+}
+
+void vector_scale(Vector *vector, double scalar)
+{
+    if (!vector)
+    {
+        return;
+    }
+
+    for (size_t i = 0; i < vector->length; i++)
+    {
+        vector->data[i] *= scalar;
+    }
+}
+
+double vector_dot(const Vector *a, const Vector *b)
+{
+    if (!a || !b)
+    {
+        return 0.0;
+    }
+
+    if (a->length != b->length)
+    {
+        return 0.0;
+    }
+
+    double sum = 0.0;
+
+    for (size_t i = 0; i < a->length; i++)
+    {
+        sum += a->data[i] * b->data[i];
+    }
+
+    return sum;
+}

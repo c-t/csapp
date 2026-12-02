@@ -164,3 +164,111 @@ The vector abstraction provides the foundation required for:
 - Dot products
 - Throughput experiments
 - Locality analysis
+
+# Phase 2 Findings
+
+## Vector Kernels
+
+Three foundational vector kernels were implemented.
+
+These kernels are representative of workloads used throughout:
+
+- BLAS
+- Scientific Computing
+- Machine Learning
+- Numerical Analysis
+
+---
+
+## Vector Addition
+
+Operation:
+
+```c
+c[i] = a[i] + b[i];
+```
+
+Example:
+
+```text
+1 2 3 4
++
+1 2 3 4
+=
+2 4 6 8
+```
+
+Characteristics:
+
+- Streaming reads
+- Streaming writes
+- Cache friendly
+
+---
+
+## Vector Scaling
+
+Operation:
+
+```c
+a[i] *= scalar;
+```
+
+Example:
+
+```text
+1 2 3 4
+× 2
+=
+2 4 6 8
+```
+
+Characteristics:
+
+- Single-vector traversal
+- High locality
+- Simple workload
+
+---
+
+## Dot Product
+
+Operation:
+
+```c
+sum += a[i] * b[i];
+```
+
+Example:
+
+```text
+[2 4 6 8]
+·
+[1 2 3 4]
+=
+60
+```
+
+Characteristics:
+
+- Read-heavy workload
+- No output vector
+- Common benchmark kernel
+
+---
+
+## Validation
+
+Results:
+
+```text
+Vector Add  : Correct
+Vector Scale: Correct
+Dot Product : 60.00
+```
+
+---
+
+## Observations
+
+The implemented kernels provide realistic workloads for future benchmarking and optimization phases.

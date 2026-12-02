@@ -4,21 +4,61 @@
 
 int main(void)
 {
-    Vector *vector = vector_create(8);
+    Vector *a =
+        vector_create(4);
 
-    if (!vector)
+    Vector *b =
+        vector_create(4);
+
+    if (!a || !b)
     {
-        fprintf(stderr, "Failed to create vector\n");
+        fprintf(stderr,
+                "Failed to create vectors\n");
+
         return 1;
     }
 
-    vector_fill(vector);
+    vector_fill(a);
+    vector_fill(b);
 
     printf("cachevec - Cache Aware Vector Toolkit\n");
-    printf("Version: %s\n\n", CACHEVEC_VERSION);
+    printf("Version: %s\n\n",
+           CACHEVEC_VERSION);
 
-    vector_print(vector);
-    vector_destroy(vector);
+    printf("Vector A\n");
+    vector_print(a);
+
+    printf("\n");
+
+    printf("Vector B\n");
+    vector_print(b);
+
+    printf("\n");
+
+    Vector *sum =
+        vector_add(a, b);
+
+    printf("A + B\n");
+    vector_print(sum);
+
+    printf("\n");
+
+    vector_scale(a, 2.0);
+
+    printf("Scale A by 2\n");
+    vector_print(a);
+
+    printf("\n");
+
+    double dot =
+        vector_dot(a, b);
+
+    printf("Dot Product : %.2f\n",
+           dot);
+
+    vector_destroy(a);
+    vector_destroy(b);
+    vector_destroy(sum);
 
     return 0;
 }

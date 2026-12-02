@@ -71,13 +71,73 @@ A clean vector abstraction simplifies later benchmarking and optimization work.
 
 ---
 
-## Next Phase
+# Phase 2 Completion Notes
 
-Phase 2 - Basic Vector Operations
+## Accomplishments
 
-Goals:
+Implemented core vector kernels.
+
+Features:
 
 - Vector Add
 - Vector Scale
 - Dot Product
-- Correctness validation
+
+---
+
+## Validation
+
+Input:
+
+```text
+[1 2 3 4]
+```
+
+Addition Output:
+
+```text
+[2 4 6 8]
+```
+
+Scaled Output:
+
+```text
+[2 4 6 8]
+```
+
+Dot Product:
+
+```text
+60.00
+```
+
+All results matched expected values.
+
+---
+
+## Observations
+
+The vector kernels demonstrate correct behavior and provide benchmark-ready workloads.
+
+All operations use contiguous memory access patterns and are naturally cache friendly.
+
+---
+
+## Lessons Learned
+
+Correctness must be established before performance measurement.
+
+Well-defined kernels simplify later optimization experiments.
+
+---
+
+## Next Phase
+
+Phase 3 - Benchmark Engine
+
+Goals:
+
+- Runtime measurement
+- Throughput reporting
+- Operation counting
+- Bandwidth estimation

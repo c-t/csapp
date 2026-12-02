@@ -36,13 +36,28 @@ Outputs:
 - Reusable vector abstraction
 - Benchmark-ready test data
 
-### Vector Operations
+## Basic Vector Operations
 
 Responsibilities:
 
-- Addition
-- Scaling
-- Dot products
+- Vector addition
+- Vector scaling
+- Dot product computation
+
+Inputs:
+
+- Source vectors
+- Scalars
+
+Outputs:
+
+- Result vectors
+- Scalar reductions
+
+Purpose:
+
+- Establish benchmark kernels
+- Validate vector infrastructure
 
 ### Benchmark Engine
 

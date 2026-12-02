@@ -30,7 +30,7 @@ The project compares multiple vector kernels and optimization strategies to demo
 
 - [x] Phase 0 - Investigation
 - [x] Phase 1 - Vector Infrastructure
-- [ ] Phase 2 - Basic Vector Operations
+- [x] Phase 2 - Basic Vector Operations
 - [ ] Phase 3 - Benchmark Engine
 - [ ] Phase 4 - Stride Experiments
 - [ ] Phase 5 - Loop Unrolling
@@ -54,6 +54,55 @@ Vector (8)
 ====================
 1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00
 ```
+
+### Basic Vector Operations
+
+- Vector addition
+- Vector scaling
+- Dot product computation
+- Correctness validation
+- Benchmark-ready computational kernels
+
+```text
+Vector A
+Vector (4)
+====================
+1.00 2.00 3.00 4.00
+
+Vector B
+Vector (4)
+====================
+1.00 2.00 3.00 4.00
+
+A + B
+Vector (4)
+====================
+2.00 4.00 6.00 8.00
+
+Scale A by 2
+Vector (4)
+====================
+2.00 4.00 6.00 8.00
+
+Dot Product : 60.00
+```
+
+## Current Status
+
+Implemented:
+
+- Vector Infrastructure
+- Vector Addition
+- Vector Scaling
+- Dot Product
+
+Upcoming:
+
+- Benchmark Engine
+- Stride Experiments
+- Loop Unrolling
+- Comparative Analysis
+- Reporting
 
 ## References
 
