@@ -41,9 +41,14 @@ int main(void)
 
     matrix_destroy(src);
     matrix_destroy(dst);
-
-	BenchmarkResult result = benchmark_naive_transpose(512, 512, 100);
-	print_benchmark(&result);
+	
+	BenchmarkResult naive = benchmark_naive_transpose(512, 512, 100);
+	print_benchmark(&naive);
+		
+	BenchmarkResult blocked = benchmark_blocked_transpose(512, 512, DEFAULT_BLOCK_SIZE, 100);
+	print_benchmark(&blocked);
+	
+	print_benchmark_comparison(&naive, &blocked);
 
     return 0;
 }

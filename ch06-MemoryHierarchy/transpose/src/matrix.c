@@ -105,3 +105,32 @@ int matrix_equals(const Matrix *a, const Matrix *b)
 
     return 1;
 }
+
+Matrix *matrix_transpose_blocked(const Matrix *src, size_t block_size)
+{
+    Matrix *dst = matrix_create(src->cols, src->rows);
+
+    if (!dst)
+    {
+        return NULL;
+    }
+
+    for (size_t ii = 0; ii < src->rows; ii += block_size)
+    {
+        for (size_t jj = 0; jj < src->cols; jj += block_size)
+        {
+            size_t i_end = (ii + block_size < src->rows) ? ii + block_size : src->rows;
+            size_t j_end = (jj + block_size < src->cols) ? jj + block_size : src->cols;
+
+            for (size_t i = ii; i < i_end; i++)
+            {
+                for (size_t j = jj; j < j_end; j++)
+                {
+                    dst->data[j * dst->cols + i] = src->data[i * src->cols + j];
+                }
+            }
+        }
+    }
+
+    return dst;
+}

@@ -214,3 +214,87 @@ Goals:
 - Improve cache locality
 - Reduce memory-access inefficiency
 - Compare performance against naive transpose
+
+# Phase 4 Completion Notes
+
+## Accomplishments
+
+Implemented blocked transpose.
+
+Features:
+
+- Tile-based traversal
+- Configurable block size
+- Cache-aware memory access
+- Benchmark comparison
+
+---
+
+## Validation
+
+Transpose correctness verified.
+
+Benchmark Results:
+
+Naive:
+
+```text
+Elapsed Time : 0.217821 sec
+Throughput   : 120348143 elements/sec
+```
+
+Blocked:
+
+```text
+Elapsed Time : 0.061882 sec
+Throughput   : 423621898 elements/sec
+```
+
+---
+
+## Performance Improvement
+
+```text
+Speedup : 3.52x
+```
+
+This significantly exceeded expectations and demonstrates the effectiveness of blocking.
+
+---
+
+## Observations
+
+The optimization did not change:
+
+```text
+Algorithmic complexity
+```
+
+The improvement came entirely from:
+
+```text
+Improved cache utilization
+Improved locality
+Reduced memory stalls
+```
+
+---
+
+## Lessons Learned
+
+Memory-access patterns are often as important as the algorithm itself.
+
+Cache-aware programming can provide substantial performance gains without changing computational complexity.
+
+---
+
+## Next Phase
+
+Phase 5 - Block Size Exploration
+
+Goals:
+
+- Compare multiple tile sizes
+- Identify optimal block size
+- Analyze cache behavior trends
+- Generate performance tables

@@ -436,3 +436,117 @@ Without benchmarking it is impossible to determine:
 - Whether an optimization helps
 - How much improvement occurred
 - Which optimization is best
+
+# Phase 4 Findings
+
+## Blocking and Tiling
+
+Blocking partitions a matrix into smaller regions that better fit within cache.
+
+Instead of processing an entire matrix at once:
+
+```text
++------------------------+
+| Entire Matrix          |
++------------------------+
+```
+
+the matrix is processed as:
+
+```text
++----+----+
+| B1 | B2 |
++----+----+
+| B3 | B4 |
++----+----+
+```
+
+where each tile remains cache-resident longer.
+
+---
+
+## Cache Locality
+
+### Naive Transpose
+
+Source access:
+
+```text
+Sequential
+Cache Friendly
+```
+
+Destination access:
+
+```text
+Strided
+Cache Unfriendly
+```
+
+---
+
+### Blocked Transpose
+
+Source access:
+
+```text
+Localized
+```
+
+Destination access:
+
+```text
+Localized
+```
+
+Benefits:
+
+- More cache reuse
+- Fewer cache misses
+- Reduced bandwidth pressure
+
+---
+
+## Benchmark Results
+
+Naive:
+
+```text
+Elapsed Time : 0.217821 sec
+Throughput   : 120348143 elements/sec
+```
+
+Blocked:
+
+```text
+Elapsed Time : 0.061882 sec
+Throughput   : 423621898 elements/sec
+```
+
+---
+
+## Performance Gain
+
+```text
+Speedup : 3.52x
+```
+
+This confirms that memory-access patterns alone can dramatically affect performance without changing algorithmic complexity.
+
+---
+
+## Key Observation
+
+Both implementations perform:
+
+```text
+O(N²)
+```
+
+work.
+
+The improvement comes entirely from:
+
+```text
+Better cache behavior
+```

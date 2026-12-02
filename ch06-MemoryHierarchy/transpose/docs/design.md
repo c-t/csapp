@@ -16,6 +16,12 @@ Matrix Generator
        |
        v
 +----------------+
+| Blocked        |
+| Transpose      |
++----------------+
+       |
+       v
++----------------+
 | Benchmark      |
 | Engine         |
 +----------------+
@@ -89,3 +95,27 @@ Outputs:
 - Elapsed time
 - Processed elements
 - Throughput
+
+## Blocked Transpose
+
+Responsibilities:
+
+- Process matrix tiles
+- Improve cache locality
+- Reduce cache misses
+- Increase throughput
+
+Inputs:
+
+- Source matrix
+- Block size
+
+Outputs:
+
+- Transposed matrix
+
+Optimization Strategy:
+
+- Tile decomposition
+- Localized memory access
+- Cache-aware traversal
