@@ -7,7 +7,8 @@ SRC = \
 	src/timer.c \
 	src/report.c \
 	src/sequential.c \
-	src/stride.c
+	src/stride.c \
+	src/random.c
 
 TARGET = build/bwbench
 

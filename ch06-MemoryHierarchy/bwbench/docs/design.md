@@ -2,21 +2,18 @@
 
 ## Architecture
 
-```text
 # Current Architecture
 
+```text
 Timer
-   |
-   v
-+----------------+
-| Benchmark      |
-| Infrastructure |
-+----------------+
-   |
-   v
-+----------------+
-| Reporting      |
-+----------------+
+   ↓
+Sequential Benchmark
+   ↓
+Stride Benchmark
+   ↓
+Random Benchmark
+   ↓
+Reporting
 ```
 
 
@@ -112,3 +109,21 @@ Outputs:
 
 - Throughput measurements
 - Stride comparison results
+
+## Random Benchmark
+
+Responsibilities:
+
+- Generate randomized access order
+- Measure random access bandwidth
+- Evaluate locality loss
+- Demonstrate prefetcher limitations
+
+Inputs:
+
+- Array size
+
+Outputs:
+
+- Random-access throughput
+- Random-access bandwidth

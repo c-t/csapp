@@ -32,7 +32,7 @@ The project compares sequential, strided, random, and memcpy-based access patter
 - [x] Phase 1 - Timing Infrastructure
 - [x] Phase 2 - Sequential Benchmark
 - [x] Phase 3 - Stride Benchmark
-- [ ] Phase 4 - Random Access Benchmark
+- [x] Phase 4 - Random Access Benchmark
 - [ ] Phase 5 - memcpy Benchmark
 - [ ] Phase 6 - Comparative Analysis
 - [ ] Phase 7 - Reporting
@@ -116,6 +116,42 @@ Stride     Time(s)      GB/s
 32         0.018289     0.85
 64         0.012688     0.62
 ```
+
+### Random Access Benchmark
+
+- Random index generation
+- Random read benchmarking
+- Locality degradation measurement
+- Prefetcher effectiveness analysis
+- Cache miss impact demonstration
+
+```text
+Random Access Benchmark
+====================================
+
+Benchmark Result
+====================================
+Name            : Random Read
+Bytes Processed : 536870912
+Elapsed Time    : 1.783314 sec
+Bandwidth       : 0.28 GB/s
+```
+
+## Key Findings
+
+Bandwidth varied significantly based on access pattern:
+
+```text
+| Pattern | Bandwidth |
+|----------|-----------:|
+| Stride 1 | 4.15 GB/s |
+| Stride 64 | 0.65 GB/s |
+| Random Read | 0.28 GB/s |
+```
+
+Random access achieved nearly **15× lower bandwidth** than stride-1 access.
+
+This demonstrates the importance of locality and predictable memory access patterns.
 
 ## Current Status
 

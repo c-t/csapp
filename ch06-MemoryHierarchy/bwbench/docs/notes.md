@@ -177,13 +177,62 @@ Effective cache-line utilization is critical for high-performance memory access.
 
 ---
 
+# Phase 4 Completion Notes
+
+## Accomplishments
+
+Implemented random-access benchmark.
+
+Features:
+
+- Random index generation
+- Random-read benchmark
+- Locality degradation measurement
+- Bandwidth comparison
+
+---
+
+## Validation
+
+Result:
+
+```text
+Random Read : 0.28 GB/s
+```
+
+Comparison:
+
+```text
+Stride 1 : 4.15 GB/s
+Stride 64: 0.65 GB/s
+Random   : 0.28 GB/s
+```
+
+---
+
+## Observations
+
+Random access produced the lowest measured bandwidth.
+
+The benchmark successfully demonstrates the cost of poor spatial locality and reduced cache effectiveness.
+
+---
+
+## Lessons Learned
+
+Caches and prefetchers significantly improve memory throughput when access patterns are predictable.
+
+Random access patterns can reduce effective bandwidth by an order of magnitude.
+
+---
+
 ## Next Phase
 
-Phase 4 - Random Access Benchmark
+Phase 5 - memcpy Benchmark
 
 Goals:
 
-- Measure random access bandwidth
-- Evaluate prefetcher effectiveness
-- Quantify locality loss
-- Compare against sequential and stride access
+- Measure library copy performance
+- Compare optimized copy routines
+- Establish practical bandwidth limits
+- Prepare comparative analysis

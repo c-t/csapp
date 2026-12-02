@@ -402,3 +402,92 @@ Stride 64  : 0.62 GB/s
 Bandwidth decreases as stride size increases.
 
 The benchmark clearly demonstrates the value of spatial locality and effective cache-line utilization.
+
+# Phase 4 Findings
+
+## Random Access Benchmark
+
+Random memory access removes most opportunities for cache reuse and hardware prefetching.
+
+This benchmark demonstrates the cost of poor locality.
+
+---
+
+## Access Pattern
+
+Sequential:
+
+```text
+0 1 2 3 4 5 6 ...
+```
+
+Characteristics:
+
+- Predictable
+- Prefetch friendly
+- Cache friendly
+
+---
+
+Random:
+
+```text
+42 188734 17 91233 5 ...
+```
+
+Characteristics:
+
+- Unpredictable
+- Prefetch resistant
+- Cache unfriendly
+
+---
+
+## Benchmark Result
+
+```text
+Random Read : 0.28 GB/s
+```
+
+Compared with:
+
+```text
+Stride 1 : 4.15 GB/s
+```
+
+---
+
+## Relative Performance
+
+```text
+4.15 / 0.28
+≈ 14.8
+```
+
+Random access delivered approximately:
+
+```text
+15x less bandwidth
+```
+
+than stride-1 access.
+
+---
+
+## Observations
+
+The benchmark clearly demonstrates the value of:
+
+- Spatial locality
+- Cache reuse
+- Hardware prefetching
+
+When these mechanisms become ineffective, effective memory bandwidth drops dramatically.
+
+---
+
+## Educational Outcome
+
+Performance depends not only on hardware but also on how memory is accessed.
+
+Access patterns can easily dominate overall throughput.
