@@ -93,3 +93,22 @@ Outputs:
 - Read bandwidth
 - Write bandwidth
 - Read/write bandwidth
+
+## Stride Benchmark
+
+Responsibilities:
+
+- Test multiple stride sizes
+- Measure bandwidth degradation
+- Evaluate spatial locality
+- Analyze cache-line utilization
+
+Inputs:
+
+- Array size
+- Stride size
+
+Outputs:
+
+- Throughput measurements
+- Stride comparison results

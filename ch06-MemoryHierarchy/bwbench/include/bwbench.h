@@ -20,5 +20,7 @@ void print_result(const BenchmarkResult *result);
 BenchmarkResult sequential_read_benchmark(size_t elements);
 BenchmarkResult sequential_write_benchmark(size_t elements);
 BenchmarkResult sequential_readwrite_benchmark(size_t elements);
+BenchmarkResult stride_benchmark(size_t elements, size_t stride);
+void run_stride_suite(size_t elements);
 
 #endif

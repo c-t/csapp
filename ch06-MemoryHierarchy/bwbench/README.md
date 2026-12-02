@@ -31,7 +31,7 @@ The project compares sequential, strided, random, and memcpy-based access patter
 - [x] Phase 0 - Investigation
 - [x] Phase 1 - Timing Infrastructure
 - [x] Phase 2 - Sequential Benchmark
-- [ ] Phase 3 - Stride Benchmark
+- [x] Phase 3 - Stride Benchmark
 - [ ] Phase 4 - Random Access Benchmark
 - [ ] Phase 5 - memcpy Benchmark
 - [ ] Phase 6 - Comparative Analysis
@@ -95,21 +95,44 @@ Elapsed Time    : 0.286684 sec
 Bandwidth       : 3.49 GB/s
 ```
 
+### Stride Benchmark
+
+- Configurable stride testing
+- Cache-line utilization experiments
+- Locality degradation analysis
+- Bandwidth comparison across strides
+- Memory access pattern evaluation
+
+```text
+Stride Benchmark
+====================================================
+Stride     Time(s)      GB/s
+----------------------------------------------------
+1          0.114088     4.38
+2          0.065711     3.80
+4          0.042706     2.93
+8          0.031784     1.97
+16         0.028945     1.08
+32         0.018289     0.85
+64         0.012688     0.62
+```
+
 ## Current Status
 
 Implemented:
 
 - Timing Infrastructure
-- Bandwidth Calculation
 - Benchmark Reporting
-- Sequential Memory Benchmarking
+- Sequential Benchmark
+- Stride Benchmark
 
 Upcoming:
 
-- Stride Analysis
-- Random Access Analysis
-- memcpy Benchmarking
+- Random Access Benchmark
+- memcpy Benchmark
 - Comparative Analysis
+- Reporting
+- Optimization Recommendations
 
 ## References
 

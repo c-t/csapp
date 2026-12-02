@@ -17,5 +17,7 @@ int main(void)
 	print_result(&write);
 	print_result(&readwrite);
 
+	run_stride_suite(DEFAULT_ARRAY_SIZE);
+
     return 0;
 }

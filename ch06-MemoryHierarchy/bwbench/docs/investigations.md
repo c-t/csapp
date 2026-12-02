@@ -289,3 +289,116 @@ Sequential Read/Write : 3.49 GB/s
 Sequential access establishes the baseline against which all future access patterns will be compared.
 
 Later phases should demonstrate lower effective bandwidth as locality decreases.
+
+# Phase 3 Findings
+
+## Stride Benchmark
+
+Stride benchmarking demonstrates how cache-line utilization influences effective memory bandwidth.
+
+As stride size increases, fewer useful bytes are consumed from each fetched cache line.
+
+---
+
+## Cache-Line Utilization
+
+Assumptions:
+
+```text
+Cache Line Size = 64 bytes
+Element Size    = 8 bytes
+```
+
+Elements per cache line:
+
+```text
+64 / 8 = 8
+```
+
+---
+
+## Stride 1
+
+Access pattern:
+
+```text
+0 1 2 3 4 5 6 7
+```
+
+Characteristics:
+
+- Full cache-line utilization
+- Excellent locality
+- Maximum bandwidth
+
+Observed:
+
+```text
+4.38 GB/s
+```
+
+---
+
+## Stride 8
+
+Access pattern:
+
+```text
+0 8 16 24 ...
+```
+
+Characteristics:
+
+- One element used per cache line
+- Significant cache waste
+- Reduced bandwidth
+
+Observed:
+
+```text
+1.97 GB/s
+```
+
+---
+
+## Stride 64
+
+Access pattern:
+
+```text
+0 64 128 192 ...
+```
+
+Characteristics:
+
+- Very poor cache-line utilization
+- Minimal reuse
+- Lowest measured bandwidth
+
+Observed:
+
+```text
+0.62 GB/s
+```
+
+---
+
+## Results
+
+```text
+Stride 1   : 4.38 GB/s
+Stride 2   : 3.80 GB/s
+Stride 4   : 2.93 GB/s
+Stride 8   : 1.97 GB/s
+Stride 16  : 1.08 GB/s
+Stride 32  : 0.85 GB/s
+Stride 64  : 0.62 GB/s
+```
+
+---
+
+## Observations
+
+Bandwidth decreases as stride size increases.
+
+The benchmark clearly demonstrates the value of spatial locality and effective cache-line utilization.
