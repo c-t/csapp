@@ -14,5 +14,10 @@ $(TARGET): tests/test_pointers.c
 	$(SRC) \
 	-o $(TARGET)
 
+test: $(TARGET)
+	./$(TARGET)
+
 clean:
 	rm -f $(TARGET)
+
+.PHONY: all clean test

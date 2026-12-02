@@ -13,5 +13,10 @@ all: $(TARGET)
 $(TARGET): tests/test_simple.c $(SRC) include/stackviz.h
 	$(CC) $(CFLAGS) tests/test_simple.c $(SRC) -o $(TARGET) $(LDFLAGS)
 
+test: $(TARGET)
+	./$(TARGET)
+
 clean:
 	rm -f $(TARGET)
+
+.PHONY: all clean test

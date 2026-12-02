@@ -22,11 +22,22 @@ SRC = \
       src/summary.c
 
 TARGET = miniobjdump
+FIXTURE_TARGET = build/hello
 
 all: $(TARGET)
 
 $(TARGET): $(SRC)
 	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
 
+$(FIXTURE_TARGET): tests/hello.c
+	mkdir -p build
+	$(CC) $(CFLAGS) tests/hello.c -o $(FIXTURE_TARGET)
+
+test: $(TARGET) $(FIXTURE_TARGET)
+	./$(FIXTURE_TARGET)
+	./$(TARGET) $(FIXTURE_TARGET)
+
 clean:
-	rm -f $(TARGET)
+	rm -rf build $(TARGET)
+
+.PHONY: all clean test
