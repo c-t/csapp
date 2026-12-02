@@ -1,0 +1,59 @@
+# cachevec
+
+A cache-aware vector processing and optimization toolkit inspired by CS:APP, STREAM, BLAS, and modern performance-engineering techniques.
+
+## Overview
+
+cachevec explores how memory layout, cache locality, access patterns, and loop optimizations affect vector-processing performance.
+
+The project compares multiple vector kernels and optimization strategies to demonstrate the relationship between cache behavior and throughput.
+
+## Goals
+
+- Understand cache-aware vector processing
+- Measure vector-operation performance
+- Explore memory locality
+- Evaluate stride effects
+- Investigate loop optimizations
+- Generate performance recommendations
+
+## Learning Objectives
+
+- Vector operations
+- Cache locality
+- Memory bandwidth
+- Loop optimization
+- Throughput analysis
+- Performance engineering
+
+## Progress
+
+- [x] Phase 0 - Investigation
+- [ ] Phase 1 - Vector Infrastructure
+- [ ] Phase 2 - Basic Vector Operations
+- [ ] Phase 3 - Benchmark Engine
+- [ ] Phase 4 - Stride Experiments
+- [ ] Phase 5 - Loop Unrolling
+- [ ] Phase 6 - Comparative Analysis
+- [ ] Phase 7 - Reporting
+- [ ] Phase 8 - Optimization Recommendations
+
+## References
+
+- CS:APP Chapter 6
+- STREAM Benchmark
+- BLAS
+- Intel Optimization Manual
+- Agner Fog Optimization Manuals
+
+## Build
+
+```bash
+make
+```
+
+## Run
+
+```bash
+./build/cachevec
+```
