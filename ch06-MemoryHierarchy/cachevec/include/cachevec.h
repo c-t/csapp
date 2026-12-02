@@ -11,6 +11,15 @@ typedef struct
     double *data;
 } Vector;
 
+typedef struct
+{
+    const char *name;
+    size_t elements;
+    double elapsed_seconds;
+    double operations_per_second;
+    double bandwidth_gbps;
+} BenchmarkResult;
+
 Vector *vector_create(size_t length);
 void vector_destroy(Vector *vector);
 void vector_fill(Vector *vector);
@@ -18,5 +27,11 @@ void vector_print(const Vector *vector);
 Vector *vector_add(const Vector *a, const Vector *b);
 void vector_scale(Vector *vector, double scalar);
 double vector_dot(const Vector *a, const Vector *b);
+double cachevec_now(void);
+double calculate_bandwidth(size_t bytes, double seconds);
+BenchmarkResult benchmark_vector_add(size_t length, int iterations);
+BenchmarkResult benchmark_vector_scale(size_t length, int iterations);
+BenchmarkResult benchmark_vector_dot(size_t length, int iterations);
+void print_benchmark(const BenchmarkResult *result);
 
 #endif

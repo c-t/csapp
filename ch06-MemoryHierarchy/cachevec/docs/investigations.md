@@ -272,3 +272,76 @@ Dot Product : 60.00
 ## Observations
 
 The implemented kernels provide realistic workloads for future benchmarking and optimization phases.
+
+# Phase 3 Findings
+
+## Benchmark Engine
+
+The benchmark engine measures the performance characteristics of vector kernels.
+
+Metrics include:
+
+- Runtime
+- Operations per second
+- Effective bandwidth
+
+---
+
+## Vector Add
+
+Measured:
+
+```text
+395,430,907 ops/sec
+8.84 GB/s
+```
+
+Characteristics:
+
+- Two input streams
+- One output stream
+- Memory intensive
+
+---
+
+## Vector Scale
+
+Measured:
+
+```text
+437,568,489 ops/sec
+3.26 GB/s
+```
+
+Characteristics:
+
+- Single vector traversal
+- Lowest bandwidth demand
+- Highest operation rate
+
+---
+
+## Dot Product
+
+Measured:
+
+```text
+398,252,904 ops/sec
+5.93 GB/s
+```
+
+Characteristics:
+
+- Reduction workload
+- Two input streams
+- No output vector
+
+---
+
+## Observations
+
+Bandwidth and operation rate are not necessarily correlated.
+
+Vector Scale achieved the highest operation rate, while Vector Add achieved the highest measured bandwidth.
+
+This highlights the difference between computational throughput and memory throughput.

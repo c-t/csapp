@@ -4,7 +4,8 @@ CFLAGS = -Wall -Wextra -std=c11 -Iinclude
 
 SRC = \
     src/main.c \
-    src/vector.c
+    src/vector.c \
+	src/benchmark.c
 
 TARGET = build/cachevec
 

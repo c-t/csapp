@@ -131,13 +131,73 @@ Well-defined kernels simplify later optimization experiments.
 
 ---
 
+# Phase 3 Completion Notes
+
+## Accomplishments
+
+Implemented benchmark infrastructure.
+
+Features:
+
+- Kernel timing
+- Throughput calculation
+- Bandwidth estimation
+- Performance reporting
+
+---
+
+## Validation
+
+Results:
+
+### Vector Add
+
+```text
+395,430,907 ops/sec
+8.84 GB/s
+```
+
+### Vector Scale
+
+```text
+437,568,489 ops/sec
+3.26 GB/s
+```
+
+### Dot Product
+
+```text
+398,252,904 ops/sec
+5.93 GB/s
+```
+
+---
+
+## Observations
+
+Vector Scale delivered the highest operation rate.
+
+Vector Add delivered the highest bandwidth measurement.
+
+The benchmark engine successfully quantifies both computational throughput and memory throughput.
+
+---
+
+## Lessons Learned
+
+Performance should be measured using multiple dimensions.
+
+Runtime alone does not fully characterize workload behavior.
+
+---
+
 ## Next Phase
 
-Phase 3 - Benchmark Engine
+Phase 4 - Stride Experiments
 
 Goals:
 
-- Runtime measurement
-- Throughput reporting
-- Operation counting
-- Bandwidth estimation
+- Introduce non-contiguous access patterns
+- Measure locality effects
+- Evaluate bandwidth degradation
+- Compare stride performance

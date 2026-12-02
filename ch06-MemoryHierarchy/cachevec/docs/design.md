@@ -93,3 +93,23 @@ Responsibilities:
 
 - Suggest optimization opportunities
 - Highlight best-performing strategies
+
+## Benchmark Engine
+
+Responsibilities:
+
+- Runtime measurement
+- Throughput calculation
+- Bandwidth estimation
+- Performance reporting
+
+Inputs:
+
+- Vector kernels
+- Iteration counts
+
+Outputs:
+
+- Runtime
+- Operations/sec
+- Effective bandwidth
