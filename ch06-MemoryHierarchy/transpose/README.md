@@ -31,7 +31,7 @@ The project compares naive matrix transposition against cache-aware blocked impl
 - [x] Phase 0 - Investigation
 - [x] Phase 1 - Matrix Generator
 - [x] Phase 2 - Naive Transpose
-- [ ] Phase 3 - Benchmark Engine
+- [x] Phase 3 - Benchmark Engine
 - [ ] Phase 4 - Blocked Transpose
 - [ ] Phase 5 - Block Size Exploration
 - [ ] Phase 6 - Memory Access Visualization
@@ -73,3 +73,11 @@ make
 - Destination matrix generation
 - Correctness verification
 - Reference implementation for benchmarking
+
+### Benchmark Engine
+
+- Runtime measurement
+- Throughput calculation
+- Performance baseline generation
+- Repeatable benchmarking
+- Large matrix evaluation

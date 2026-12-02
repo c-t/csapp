@@ -13,6 +13,12 @@ Matrix Generator
 | Naive          |
 | Transpose      |
 +----------------+
+       |
+       v
++----------------+
+| Benchmark      |
+| Engine         |
++----------------+
 ```
 
 ## Matrix Generator
@@ -63,3 +69,23 @@ Purpose:
 
 - Establish reference implementation
 - Provide future benchmark baseline
+
+## Benchmark Engine
+
+Responsibilities:
+
+- Measure execution time
+- Calculate throughput
+- Execute repeated tests
+- Establish performance baselines
+
+Inputs:
+
+- Matrix dimensions
+- Iteration count
+
+Outputs:
+
+- Elapsed time
+- Processed elements
+- Throughput

@@ -10,11 +10,22 @@ typedef struct
     int *data;
 } Matrix;
 
+typedef struct
+{
+    double elapsed_seconds;
+    double elements_per_second;
+    size_t rows;
+    size_t cols;
+    size_t total_elements;
+} BenchmarkResult;
+
 Matrix *matrix_create(size_t rows, size_t cols);
 void matrix_destroy(Matrix *matrix);
 void matrix_fill(Matrix *matrix);
 void matrix_print(const Matrix *matrix);
 Matrix *matrix_transpose_naive(const Matrix *src);
 int matrix_equals(const Matrix *a, const Matrix *b);
-
+BenchmarkResult benchmark_naive_transpose(size_t rows, size_t cols, int iterations);
+void print_benchmark(const BenchmarkResult *result);
+	
 #endif

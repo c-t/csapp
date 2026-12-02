@@ -356,3 +356,83 @@ Expected benefits:
 - Higher throughput
 
 These optimizations will be explored in later phases.
+
+# Phase 3 Findings
+
+## Why Benchmark?
+
+Performance optimization requires measurement.
+
+Before introducing cache-aware optimizations, a baseline must be established.
+
+The benchmark engine measures the performance of the naive transpose implementation.
+
+---
+
+## Benchmark Metrics
+
+### Execution Time
+
+Total elapsed time required to perform repeated transpose operations.
+
+Measured in:
+
+```text
+Seconds
+```
+
+---
+
+### Throughput
+
+Amount of work completed per second.
+
+Formula:
+
+```text
+Throughput =
+Processed Elements / Time
+```
+
+Units:
+
+```text
+Elements per second
+```
+
+---
+
+## Sample Benchmark
+
+Configuration:
+
+```text
+Matrix Size : 512 x 512
+Iterations  : 100
+```
+
+Results:
+
+```text
+Elements         : 26,214,400
+Elapsed Time     : 0.223628 sec
+Throughput       : 117,223,037 elements/sec
+```
+
+---
+
+## Observations
+
+The benchmark establishes the baseline against which future optimizations will be measured.
+
+All future transpose implementations should be compared against this reference result.
+
+---
+
+## Importance
+
+Without benchmarking it is impossible to determine:
+
+- Whether an optimization helps
+- How much improvement occurred
+- Which optimization is best

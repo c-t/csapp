@@ -42,5 +42,8 @@ int main(void)
     matrix_destroy(src);
     matrix_destroy(dst);
 
+	BenchmarkResult result = benchmark_naive_transpose(512, 512, 100);
+	print_benchmark(&result);
+
     return 0;
 }
