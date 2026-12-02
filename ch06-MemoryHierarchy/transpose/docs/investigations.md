@@ -260,3 +260,99 @@ The chosen representation mirrors how matrices are commonly stored in:
 - Database engines
 
 This makes later cache-performance experiments more realistic.
+
+# Phase 2 Findings
+
+## Matrix Transposition
+
+Transpose exchanges rows and columns.
+
+Original:
+
+```text
+1  2  3
+4  5  6
+7  8  9
+```
+
+Transposed:
+
+```text
+1  4  7
+2  5  8
+3  6  9
+```
+
+---
+
+## Naive Algorithm
+
+Implementation follows the classic approach:
+
+```c
+dst[j][i] = src[i][j];
+```
+
+This serves as the baseline implementation for all future optimizations.
+
+---
+
+## Access Patterns
+
+### Source Matrix
+
+Reads occur row-by-row.
+
+```text
+Sequential
+Contiguous
+Cache Friendly
+```
+
+### Destination Matrix
+
+Writes occur column-by-column.
+
+```text
+Strided
+Non-Contiguous
+Cache Unfriendly
+```
+
+---
+
+## Why Performance Suffers
+
+Although reads have excellent spatial locality:
+
+```text
+src[i][j]
+```
+
+writes:
+
+```text
+dst[j][i]
+```
+
+jump through memory.
+
+As matrix size increases:
+
+- Cache misses increase
+- Memory bandwidth usage rises
+- Performance degrades
+
+---
+
+## Motivation for Blocking
+
+Blocked transpose attempts to keep active data within cache.
+
+Expected benefits:
+
+- Fewer cache misses
+- Better locality
+- Higher throughput
+
+These optimizations will be explored in later phases.

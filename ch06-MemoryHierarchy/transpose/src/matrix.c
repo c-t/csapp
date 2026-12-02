@@ -65,3 +65,43 @@ void matrix_print(const Matrix *matrix)
         printf("\n");
     }
 }
+
+Matrix *matrix_transpose_naive(const Matrix *src)
+{
+    Matrix *dst = matrix_create(src->cols, src->rows);
+
+    if (!dst)
+    {
+        return NULL;
+    }
+
+    for (size_t r = 0; r < src->rows; r++)
+    {
+        for (size_t c = 0; c < src->cols; c++)
+        {
+            dst->data[c * dst->cols + r] = src->data[r * src->cols + c];
+        }
+    }
+
+    return dst;
+}
+
+int matrix_equals(const Matrix *a, const Matrix *b)
+{
+    if (a->rows != b->rows || a->cols != b->cols)
+    {
+        return 0;
+    }
+
+    size_t total = a->rows * a->cols;
+
+    for (size_t i = 0; i < total; i++)
+    {
+        if (a->data[i] != b->data[i])
+        {
+            return 0;
+        }
+    }
+
+    return 1;
+}

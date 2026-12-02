@@ -4,22 +4,43 @@
 
 int main(void)
 {
-    Matrix *matrix = matrix_create(4, 4);
+    Matrix *src = matrix_create(4, 4);
 
-    if (!matrix)
+    if (!src)
     {
         fprintf(stderr, "Failed to create matrix\n");
 
         return 1;
     }
 
-    matrix_fill(matrix);
+    matrix_fill(src);
+
+    Matrix *dst = matrix_transpose_naive(src);
+
+    if (!dst)
+    {
+        matrix_destroy(src);
+
+        fprintf(stderr, "Failed to transpose matrix\n");
+
+        return 1;
+    }
 
     printf("transpose - Matrix Transpose Optimizer\n");
     printf("Version: %s\n\n", TRANSPOSE_VERSION);
 
-    matrix_print(matrix);
-    matrix_destroy(matrix);
+    printf("Source Matrix\n");
+    printf("====================\n");
+    matrix_print(src);
+
+    printf("\n");
+
+    printf("Transposed Matrix\n");
+    printf("====================\n");
+    matrix_print(dst);
+
+    matrix_destroy(src);
+    matrix_destroy(dst);
 
     return 0;
 }

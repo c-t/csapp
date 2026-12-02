@@ -14,5 +14,7 @@ Matrix *matrix_create(size_t rows, size_t cols);
 void matrix_destroy(Matrix *matrix);
 void matrix_fill(Matrix *matrix);
 void matrix_print(const Matrix *matrix);
+Matrix *matrix_transpose_naive(const Matrix *src);
+int matrix_equals(const Matrix *a, const Matrix *b);
 
 #endif

@@ -7,6 +7,12 @@ Matrix Generator
 +----------------+
 | Initialization |
 +----------------+
+       |
+       v
++----------------+
+| Naive          |
+| Transpose      |
++----------------+
 ```
 
 ## Matrix Generator
@@ -36,6 +42,24 @@ Capabilities:
 - Matrix printing
 - Memory cleanup
 
-### Naive Transpose
+## Naive Transpose
 
-Status: Planned (Phase 2)
+Responsibilities:
+
+- Create destination matrix
+- Perform transpose operation
+- Preserve correctness
+- Provide baseline behavior
+
+Inputs:
+
+- Source matrix
+
+Outputs:
+
+- Transposed matrix
+
+Purpose:
+
+- Establish reference implementation
+- Provide future benchmark baseline
