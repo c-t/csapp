@@ -29,7 +29,7 @@ The project compares naive matrix transposition against cache-aware blocked impl
 ## Progress
 
 - [x] Phase 0 - Investigation
-- [ ] Phase 1 - Matrix Generator
+- [x] Phase 1 - Matrix Generator
 - [ ] Phase 2 - Naive Transpose
 - [ ] Phase 3 - Benchmark Engine
 - [ ] Phase 4 - Blocked Transpose
@@ -57,3 +57,12 @@ make
 ```bash
 ./build/transpose
 ```
+
+### Matrix Generator
+
+- Dynamic matrix allocation
+- Matrix initialization
+- Matrix printing
+- Matrix destruction
+- Row-major storage layout
+

@@ -195,3 +195,68 @@ Responsibilities:
 - Present findings
 - Generate recommendations
 
+# Phase 1 Findings
+
+## Matrix Representation
+
+The project stores matrices using a contiguous block of memory.
+
+Example:
+
+```text
+1  2  3  4
+5  6  7  8
+9 10 11 12
+13 14 15 16
+```
+
+Internal layout:
+
+```text
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+```
+
+This representation matches the row-major layout used by C.
+
+---
+
+## Why Contiguous Allocation?
+
+Benefits:
+
+- Better cache locality
+- Simpler indexing
+- Faster traversal
+- Realistic performance characteristics
+
+---
+
+## Matrix Access Formula
+
+Rows and columns are mapped into a linear array.
+
+```text
+Index = Row × Columns + Column
+```
+
+Example:
+
+```text
+matrix[2][3]
+
+Index = 2 × 4 + 3
+      = 11
+```
+
+---
+
+## Observations
+
+The chosen representation mirrors how matrices are commonly stored in:
+
+- Scientific computing
+- HPC libraries
+- Numerical software
+- Database engines
+
+This makes later cache-performance experiments more realistic.

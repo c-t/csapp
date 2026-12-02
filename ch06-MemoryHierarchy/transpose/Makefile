@@ -2,7 +2,8 @@ CC=gcc
 
 CFLAGS=-Wall -Wextra -std=c11 -Iinclude
 
-SRC=src/transpose.c
+SRC=src/transpose.c \
+	src/matrix.c
 
 TARGET=build/transpose
 

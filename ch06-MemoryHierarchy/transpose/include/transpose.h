@@ -3,4 +3,16 @@
 
 #define TRANSPOSE_VERSION "0.1.0"
 
+typedef struct
+{
+    size_t rows;
+    size_t cols;
+    int *data;
+} Matrix;
+
+Matrix *matrix_create(size_t rows, size_t cols);
+void matrix_destroy(Matrix *matrix);
+void matrix_fill(Matrix *matrix);
+void matrix_print(const Matrix *matrix);
+
 #endif
