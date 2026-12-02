@@ -34,7 +34,7 @@ The project compares naive matrix transposition against cache-aware blocked impl
 - [x] Phase 3 - Benchmark Engine
 - [x] Phase 4 - Blocked Transpose
 - [x] Phase 5 - Block Size Exploration
-- [ ] Phase 6 - Memory Access Visualization
+- [x] Phase 6 - Memory Access Visualization
 - [ ] Phase 7 - Performance Reporting
 - [ ] Phase 8 - Optimization Recommendations
 
@@ -105,3 +105,11 @@ Better memory-access patterns can dramatically improve performance without chang
 - Speedup analysis
 - Optimal block-size selection
 - Cache tuning experiments
+
+### Memory Access Visualization
+
+- Naive traversal visualization
+- Blocked traversal visualization
+- Tile access visualization
+- Cache-locality demonstrations
+- Educational access-pattern reporting

@@ -2,29 +2,16 @@
 
 ```text
 Matrix Generator
-       |
-       v
-+----------------+
-| Initialization |
-+----------------+
-       |
-       v
-+----------------+
-| Naive          |
-| Transpose      |
-+----------------+
-       |
-       v
-+----------------+
-| Blocked        |
-| Transpose      |
-+----------------+
-       |
-       v
-+----------------+
-| Benchmark      |
-| Engine         |
-+----------------+
+       ↓
+Naive Transpose
+       ↓
+Blocked Transpose
+       ↓
+Benchmark Engine
+       ↓
+Block Size Exploration
+       ↓
+Memory Access Visualization
 ```
 
 ## Matrix Generator
@@ -135,3 +122,18 @@ Outputs:
 - Throughput table
 - Speedup table
 - Best block size
+
+## Memory Access Visualizer
+
+Responsibilities:
+
+- Display traversal order
+- Visualize tile processing
+- Demonstrate locality behavior
+- Illustrate cache-friendly access patterns
+
+Outputs:
+
+- Naive traversal views
+- Blocked traversal views
+- Tile-access diagrams

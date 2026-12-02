@@ -39,5 +39,7 @@ Matrix *matrix_transpose_blocked(const Matrix *src, size_t block_size);
 BenchmarkResult benchmark_blocked_transpose(size_t rows, size_t cols, size_t block_size, int iterations);
 void print_benchmark_comparison(const BenchmarkResult *naive, const BenchmarkResult *blocked);
 void explore_block_sizes(size_t rows, size_t cols, int iterations);
-
+void visualize_naive_access(size_t rows, size_t cols);
+void visualize_blocked_access(size_t rows, size_t cols, size_t block_size);
+							  
 #endif

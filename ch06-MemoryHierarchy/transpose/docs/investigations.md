@@ -598,3 +598,59 @@ Small tiles improve locality.
 Large tiles eventually exceed cache-friendly working-set sizes and lose performance.
 
 The results demonstrate that cache-aware optimization requires tuning rather than relying on a single universal configuration.
+
+# Phase 6 Findings
+
+## Memory Access Visualization
+
+Performance improvements are easier to understand when access patterns can be visualized.
+
+This phase illustrates the traversal order used by both transpose implementations.
+
+---
+
+## Naive Access Pattern
+
+Traversal:
+
+```text
+(0,0) (0,1) (0,2) (0,3)
+(1,0) (1,1) (1,2) (1,3)
+(2,0) (2,1) (2,2) (2,3)
+(3,0) (3,1) (3,2) (3,3)
+```
+
+Characteristics:
+
+- Sequential traversal
+- Good source locality
+- Poor destination locality
+
+---
+
+## Blocked Access Pattern
+
+Traversal:
+
+```text
+Block [0,0]
+Block [0,2]
+Block [2,0]
+Block [2,2]
+```
+
+Characteristics:
+
+- Localized accesses
+- Improved cache reuse
+- Reduced working-set pressure
+
+---
+
+## Observations
+
+The blocked algorithm processes smaller regions before moving on.
+
+This keeps active data in cache longer and explains the speedup observed during benchmarking.
+
+Visualization confirms the locality improvements responsible for the performance gain.

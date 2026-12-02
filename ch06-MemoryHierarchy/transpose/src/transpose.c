@@ -52,5 +52,8 @@ int main(void)
 
 	explore_block_sizes(512, 512, 100);
 
+	visualize_naive_access(4, 4);
+	visualize_blocked_access(4, 4, 2);
+	
     return 0;
 }

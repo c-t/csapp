@@ -5,7 +5,8 @@ CFLAGS=-Wall -Wextra -std=c11 -Iinclude
 SRC=src/transpose.c \
 	src/matrix.c \
 	src/benchmark.c \
-	src/block_explore.c
+	src/block_explore.c \
+	src/visualizer.c
 
 LDFLAGS=-lrt
 
