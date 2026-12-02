@@ -41,8 +41,7 @@ BenchmarkResult stride_benchmark(size_t elements, size_t stride)
     return result;
 }
 
-
-void run_stride_suite(size_t elements)
+void run_stride_suite(size_t elements, BenchmarkResult *best, BenchmarkResult *worst)
 {
     const size_t strides[] = { 1, 2, 4, 8, 16, 32, 64};
     const size_t count = sizeof(strides) / sizeof(strides[0]);
@@ -55,6 +54,22 @@ void run_stride_suite(size_t elements)
     for (size_t i = 0; i < count; i++)
     {
         BenchmarkResult result = stride_benchmark(elements, strides[i]);
+		if(i == 0)
+		{
+			*best = result;
+			*worst = result;
+		}
+		else
+		{
+			if (result.bandwidth_gbps > best->bandwidth_gbps)
+			{
+				*best = result;
+			}
+			if (result.bandwidth_gbps < worst->bandwidth_gbps)
+			{
+				*worst = result;
+			}
+		}
         printf("%-10zu %-12.6f %-12.2f\n", strides[i], result.elapsed_seconds, result.bandwidth_gbps);
     }
 }

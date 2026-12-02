@@ -553,3 +553,92 @@ Applications should prefer tested library functions over custom copy implementat
 Performance is influenced not only by access patterns but also by implementation quality.
 
 Highly optimized runtime libraries often achieve throughput levels that are difficult to match with straightforward loop-based code.
+
+# Phase 6 Findings
+
+## Comparative Analysis
+
+This phase consolidates results from all previous benchmarks.
+
+The objective is to compare:
+
+- Sequential access
+- Strided access
+- Random access
+- Optimized library transfers
+
+within a single report.
+
+---
+
+## Consolidated Results
+
+```text
+Sequential Read          2.52 GB/s
+Sequential Write         1.29 GB/s
+Sequential Read/Write    3.25 GB/s
+Stride Best             4.12 GB/s
+Stride Worst            0.79 GB/s
+Random Read             0.33 GB/s
+memcpy                 28.49 GB/s
+```
+
+---
+
+## Best Case
+
+```text
+memcpy
+28.49 GB/s
+```
+
+The optimized runtime-library implementation achieved the highest observed throughput.
+
+---
+
+## Worst Case
+
+```text
+Random Read
+0.33 GB/s
+```
+
+The random benchmark produced the lowest observed throughput.
+
+---
+
+## Locality Effect
+
+Comparison:
+
+```text
+Stride Best
+vs
+Random Read
+```
+
+```text
+4.12 / 0.33
+≈ 12.62x
+```
+
+This quantifies the benefit of locality.
+
+---
+
+## Overall Spread
+
+```text
+28.49 / 0.33
+≈ 86x
+```
+
+The highest-performing benchmark delivered approximately 86 times more throughput than the lowest-performing benchmark.
+
+---
+
+## Educational Outcome
+
+Memory performance can vary dramatically even when the same hardware is used.
+
+Access patterns and implementation quality often dominate performance.

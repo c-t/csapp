@@ -34,7 +34,7 @@ The project compares sequential, strided, random, and memcpy-based access patter
 - [x] Phase 3 - Stride Benchmark
 - [x] Phase 4 - Random Access Benchmark
 - [x] Phase 5 - memcpy Benchmark
-- [ ] Phase 6 - Comparative Analysis
+- [x] Phase 6 - Comparative Analysis
 - [ ] Phase 7 - Reporting
 - [ ] Phase 8 - Optimization Recommendations
 
@@ -188,6 +188,79 @@ Measured bandwidth:
 ```
 
 The optimized `memcpy()` implementation achieved nearly **10× higher bandwidth** than the manual sequential read/write benchmark.
+
+### Comparative Analysis
+
+- Consolidated benchmark summary
+- Best and worst bandwidth identification
+- Locality impact analysis
+- Cross-benchmark comparisons
+- Performance ranking
+
+```text
+Comparative Analysis
+====================================================
+Benchmark                GB/s
+----------------------------------------------------
+Sequential Read          2.52
+Sequential Write         1.29
+Sequential Read/Write    3.25
+Stride Best             4.12
+Stride Worst            0.79
+Random Read             0.33
+memcpy                 28.49
+
+Key Findings
+----------------------------------------------------
+Best Bandwidth : 28.49 GB/s
+Worst Bandwidth: 0.33 GB/s
+Locality Impact: 12.62x
+```
+
+## Key Findings
+
+Measured bandwidth ranged from:
+
+```text
+0.33 GB/s
+```
+
+to:
+
+```text
+28.49 GB/s
+```
+
+depending on access pattern and implementation.
+
+### Best Performance
+
+```text
+memcpy
+28.49 GB/s
+```
+
+### Worst Performance
+
+```text
+Random Read
+0.33 GB/s
+```
+
+### Locality Impact
+
+```text
+Stride Best : 4.12 GB/s
+Random Read : 0.33 GB/s
+```
+
+Result:
+
+```text
+12.62x performance difference
+```
+
+due solely to memory-access locality.
 
 ## Current Status
 

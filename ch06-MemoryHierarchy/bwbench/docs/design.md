@@ -15,9 +15,10 @@ Random Benchmark
    ↓
 memcpy Benchmark
    ↓
+Comparative Analysis
+   ↓
 Reporting
 ```
-
 
 ## Planned Components
 
@@ -148,3 +149,25 @@ Outputs:
 
 - Copy bandwidth
 - Throughput measurements
+
+## Comparative Analysis
+
+Responsibilities:
+
+- Aggregate benchmark results
+- Rank benchmark performance
+- Identify best and worst cases
+- Quantify locality effects
+
+Inputs:
+
+- Sequential benchmark results
+- Stride benchmark results
+- Random benchmark results
+- memcpy benchmark results
+
+Outputs:
+
+- Comparison tables
+- Locality impact metrics
+- Performance rankings
