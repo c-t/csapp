@@ -720,3 +720,54 @@ Best Block Size : 8
 Performance reporting converts benchmark data into actionable information.
 
 Rather than reviewing multiple tables, users can focus on a concise summary of the most important findings.
+
+# Testing Findings
+
+## Test Strategy
+
+Transpose uses standalone C assertion tests for deterministic matrix correctness.
+
+The test suite covers:
+
+- Rectangular matrix dimensions
+- Naive transpose values
+- Blocked transpose values
+- Blocked output equivalence across block sizes
+
+## Test Commands
+
+Run all tests:
+
+```bash
+make test
+```
+
+Build the application and run tests:
+
+```bash
+make release
+```
+
+Remove generated binaries:
+
+```bash
+make clean
+```
+
+## Test Binaries
+
+- `test_matrix` creates a 3x4 matrix and verifies both transpose implementations produce the expected 4x3 result.
+- `test_blocked` compares blocked transposes for block sizes 1 through 8 with the naive result on a 5x7 matrix.
+
+## Future Coverage
+
+Additional tests could cover:
+
+- Invalid matrix dimensions
+- Allocation failures
+- Large matrices
+- Benchmark result initialization
+- Block-size exploration edge cases
+- Report formatting
+
+### Best Block Size

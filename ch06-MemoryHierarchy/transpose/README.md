@@ -114,6 +114,31 @@ make
 - Optimization summaries
 - Performance observations
 
+## Testing
+
+Build and run the automated unit tests:
+
+```bash
+make test
+```
+
+The test suite includes:
+
+- `test_matrix`: verifies matrix creation, rectangular-transpose dimensions, and naive/blocked output correctness
+- `test_blocked`: compares blocked transpose results against the naive implementation across multiple block sizes
+
+Run the application build and complete test suite:
+
+```bash
+make release
+```
+
+Remove generated binaries and test artifacts:
+
+```bash
+make clean
+```
+
 ## Major Findings
 
 Benchmark Results:

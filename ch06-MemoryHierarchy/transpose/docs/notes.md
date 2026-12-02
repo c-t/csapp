@@ -473,3 +473,37 @@ Goals:
 - Explain performance results
 - Suggest tuning strategies
 - Generate optimization guidance
+
+## Testing Support
+
+Automated tests are available before Phase 8 implementation.
+
+Run:
+
+```bash
+make test
+```
+
+Expected test binaries:
+
+- `test_matrix`: validates matrix dimensions and naive/blocked transpose values
+- `test_blocked`: validates blocked results for block sizes 1 through 8 against the naive implementation
+
+Run build and tests together:
+
+```bash
+make release
+```
+
+Clean generated files:
+
+```bash
+make clean
+```
+
+Validated results:
+
+```text
+test_matrix: PASS
+test_blocked: PASS
+```
