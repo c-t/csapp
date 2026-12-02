@@ -5,7 +5,8 @@ CFLAGS = -Wall -Wextra -std=c11 -Iinclude
 SRC = \
 	src/main.c \
 	src/timer.c \
-	src/report.c
+	src/report.c \
+	src/sequential.c
 
 TARGET = build/bwbench
 

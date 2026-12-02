@@ -78,3 +78,18 @@ Outputs:
 - Elapsed time
 - Bytes processed
 - Bandwidth
+
+## Sequential Benchmark
+
+Responsibilities:
+
+- Measure read bandwidth
+- Measure write bandwidth
+- Measure copy bandwidth
+- Establish streaming baseline
+
+Outputs:
+
+- Read bandwidth
+- Write bandwidth
+- Read/write bandwidth

@@ -74,13 +74,58 @@ Consistency is essential for meaningful comparisons.
 
 ---
 
+# Phase 2 Completion Notes
+
+## Accomplishments
+
+Implemented sequential memory benchmarks.
+
+Features:
+
+- Sequential read benchmark
+- Sequential write benchmark
+- Sequential read/write benchmark
+- Bandwidth measurement
+
+---
+
+## Validation
+
+Results:
+
+```text
+Sequential Read       : 2.63 GB/s
+Sequential Write      : 0.28 GB/s
+Sequential Read/Write : 3.49 GB/s
+```
+
+---
+
+## Observations
+
+Sequential access provides the baseline memory bandwidth for the system.
+
+Future benchmarks will be compared against these results.
+
+The results also demonstrate that different memory operations can exhibit different performance characteristics.
+
+---
+
+## Lessons Learned
+
+Memory-access patterns directly influence achievable bandwidth.
+
+Sequential traversal provides the most cache-friendly starting point.
+
+---
+
 ## Next Phase
 
-Phase 2 - Sequential Benchmark
+Phase 3 - Stride Benchmark
 
 Goals:
 
-- Sequential reads
-- Sequential writes
-- Streaming bandwidth measurement
-- Baseline throughput determination
+- Evaluate stride effects
+- Measure cache-line utilization
+- Compare bandwidth across strides
+- Demonstrate locality degradation

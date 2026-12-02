@@ -4,17 +4,18 @@
 
 int main(void)
 {
-    BenchmarkResult result;
+	printf("bwbench - Memory Bandwidth Benchmark\n");
+	printf("Version: %s\n", BWBENCH_VERSION);
 
-    result.name = "Phase 1 Validation";
-    result.bytes_processed = 1024ULL * 1024ULL * 1024ULL;
-    result.elapsed_seconds = 0.50;
-    result.bandwidth_gbps = calculate_bandwidth(result.bytes_processed, result.elapsed_seconds);
+	size_t elements = DEFAULT_ARRAY_SIZE;
 
-    printf("bwbench - Memory Bandwidth Benchmark\n");
-    printf("Version: %s\n", BWBENCH_VERSION);
+	BenchmarkResult read = sequential_read_benchmark(elements);
+	BenchmarkResult write = sequential_write_benchmark(elements);
+	BenchmarkResult readwrite = sequential_readwrite_benchmark(elements);
 
-    print_result(&result);
+	print_result(&read);
+	print_result(&write);
+	print_result(&readwrite);
 
     return 0;
 }

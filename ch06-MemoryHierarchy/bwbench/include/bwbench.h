@@ -4,6 +4,7 @@
 #include <stddef.h>
 
 #define BWBENCH_VERSION "0.1.0"
+#define DEFAULT_ARRAY_SIZE (64 * 1024 * 1024)
 
 typedef struct
 {
@@ -16,5 +17,8 @@ typedef struct
 double bwbench_now(void);
 double calculate_bandwidth(size_t bytes, double seconds);
 void print_result(const BenchmarkResult *result);
+BenchmarkResult sequential_read_benchmark(size_t elements);
+BenchmarkResult sequential_write_benchmark(size_t elements);
+BenchmarkResult sequential_readwrite_benchmark(size_t elements);
 
 #endif

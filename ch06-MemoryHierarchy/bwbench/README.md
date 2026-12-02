@@ -30,7 +30,7 @@ The project compares sequential, strided, random, and memcpy-based access patter
 
 - [x] Phase 0 - Investigation
 - [x] Phase 1 - Timing Infrastructure
-- [ ] Phase 2 - Sequential Benchmark
+- [x] Phase 2 - Sequential Benchmark
 - [ ] Phase 3 - Stride Benchmark
 - [ ] Phase 4 - Random Access Benchmark
 - [ ] Phase 5 - memcpy Benchmark
@@ -62,6 +62,39 @@ Elapsed Time    : 0.500000 sec
 Bandwidth       : 2.00 GB/s
 ```
 
+### Sequential Benchmark
+
+- Sequential read bandwidth measurement
+- Sequential write bandwidth measurement
+- Sequential read/write bandwidth measurement
+- Streaming access analysis
+- Baseline throughput measurement
+
+## Example output
+
+```text
+Benchmark Result
+====================================
+Name            : Sequential Read
+Bytes Processed : 536870912
+Elapsed Time    : 0.189779 sec
+Bandwidth       : 2.63 GB/s
+
+Benchmark Result
+====================================
+Name            : Sequential Write
+Bytes Processed : 536870912
+Elapsed Time    : 1.804368 sec
+Bandwidth       : 0.28 GB/s
+
+Benchmark Result
+====================================
+Name            : Sequential Read/Write
+Bytes Processed : 1073741824
+Elapsed Time    : 0.286684 sec
+Bandwidth       : 3.49 GB/s
+```
+
 ## Current Status
 
 Implemented:
@@ -69,13 +102,13 @@ Implemented:
 - Timing Infrastructure
 - Bandwidth Calculation
 - Benchmark Reporting
+- Sequential Memory Benchmarking
 
 Upcoming:
 
-- Sequential Benchmark
-- Stride Benchmark
-- Random Access Benchmark
-- memcpy Benchmark
+- Stride Analysis
+- Random Access Analysis
+- memcpy Benchmarking
 - Comparative Analysis
 
 ## References

@@ -209,3 +209,83 @@ Bandwidth : 2.00 GB/s
 All future benchmark modules will use the same measurement and reporting infrastructure.
 
 This ensures consistent comparisons across different access patterns.
+
+# Phase 2 Findings
+
+## Sequential Access Benchmark
+
+Sequential memory access represents the most cache-friendly access pattern.
+
+Modern processors and hardware prefetchers are heavily optimized for contiguous memory traversal.
+
+---
+
+## Sequential Read
+
+Example:
+
+```c
+for (i = 0; i < N; i++)
+{
+    sum += data[i];
+}
+```
+
+Characteristics:
+
+- Strong spatial locality
+- Prefetcher friendly
+- High bandwidth potential
+
+---
+
+## Sequential Write
+
+Example:
+
+```c
+for (i = 0; i < N; i++)
+{
+    data[i] = value;
+}
+```
+
+Characteristics:
+
+- Streaming writes
+- Write-combining opportunities
+- Memory-subsystem dependent
+
+---
+
+## Sequential Read/Write
+
+Example:
+
+```c
+dst[i] = src[i];
+```
+
+Characteristics:
+
+- Common real-world pattern
+- Represents copy-like workloads
+- Useful bandwidth reference
+
+---
+
+## Benchmark Results
+
+```text
+Sequential Read       : 2.63 GB/s
+Sequential Write      : 0.28 GB/s
+Sequential Read/Write : 3.49 GB/s
+```
+
+---
+
+## Observations
+
+Sequential access establishes the baseline against which all future access patterns will be compared.
+
+Later phases should demonstrate lower effective bandwidth as locality decreases.
