@@ -39,5 +39,7 @@ void run_random_benchmark(size_t elements);
 BenchmarkResult memcpy_benchmark(size_t elements);
 void run_memcpy_benchmark(size_t elements);
 void run_comparative_analysis(const AnalysisResults *results);
+void generate_bandwidth_report(const AnalysisResults *results);
+void generate_recommendations(const AnalysisResults *results);
 
 #endif

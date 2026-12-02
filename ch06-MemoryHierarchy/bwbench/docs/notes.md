@@ -329,13 +329,77 @@ Bandwidth can vary by more than an order of magnitude depending on software beha
 
 ---
 
-## Next Phase
+# Phase 7 Completion Notes
 
-Phase 7 - Reporting
+## Accomplishments
 
-Goals:
+Implemented bandwidth reporting engine.
 
-- Generate consolidated bandwidth report
-- Summarize benchmark findings
-- Highlight key conclusions
-- Produce performance overview
+Features:
+
+- Consolidated benchmark summary
+- Best and worst benchmark detection
+- Locality impact analysis
+- Performance spread calculation
+
+---
+
+## Validation
+
+Generated report:
+
+```text
+Best Bandwidth  : 29.96 GB/s
+Worst Bandwidth : 0.33 GB/s
+Locality Impact : 13.21x
+Overall Spread  : 90.72x
+```
+
+# Phase 8 Completion Notes
+
+## Accomplishments
+
+Implemented optimization recommendation engine.
+
+Features:
+
+- Locality guidance
+- Cache-efficiency recommendations
+- Access-pattern recommendations
+- Library optimization suggestions
+
+---
+
+## Validation
+
+Recommendations correctly identified:
+
+- Sequential traversal as preferred
+- Random access as costly
+- Small strides as beneficial
+- memcpy as the highest-throughput implementation
+
+---
+
+## Lessons Learned
+
+Memory bandwidth is strongly influenced by:
+
+- Spatial locality
+- Cache-line utilization
+- Access predictability
+- Implementation quality
+
+Software behavior alone produced nearly:
+
+```text
+91x
+```
+
+variation in observed throughput.
+
+---
+
+## Project Status
+
+bwbench v1.0 Complete

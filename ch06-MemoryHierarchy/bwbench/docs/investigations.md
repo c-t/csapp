@@ -642,3 +642,68 @@ The highest-performing benchmark delivered approximately 86 times more throughpu
 Memory performance can vary dramatically even when the same hardware is used.
 
 Access patterns and implementation quality often dominate performance.
+
+# Phase 7 & 8 Findings
+
+## Reporting
+
+The reporting phase consolidates benchmark observations into a concise bandwidth summary.
+
+Reported:
+
+- Best throughput
+- Worst throughput
+- Locality impact
+- Overall performance spread
+
+---
+
+## Optimization Recommendations
+
+Recommendations were generated from measured benchmark data.
+
+Recommended Practices:
+
+### Favor Contiguous Access
+
+Sequential traversal consistently outperformed random access.
+
+### Minimize Random Access
+
+Random access produced:
+
+```text
+0.33 GB/s
+```
+
+the lowest throughput observed.
+
+### Improve Cache-Line Utilization
+
+Large strides reduced effective bandwidth.
+
+### Use Optimized Runtime Routines
+
+```text
+memcpy
+```
+
+produced the highest measured throughput:
+
+```text
+29.96 GB/s
+```
+
+---
+
+## Final Observation
+
+The benchmark suite demonstrated that memory performance depends heavily on how memory is accessed.
+
+Bandwidth variation exceeded:
+
+```text
+90x
+```
+
+using identical hardware.

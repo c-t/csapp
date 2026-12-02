@@ -2,7 +2,7 @@
 
 ## Architecture
 
-# Current Architecture
+# Final Architecture
 
 ```text
 Timer
@@ -17,7 +17,9 @@ memcpy Benchmark
    ↓
 Comparative Analysis
    ↓
-Reporting
+Bandwidth Reporting
+   ↓
+Optimization Recommendations
 ```
 
 ## Planned Components
@@ -171,3 +173,30 @@ Outputs:
 - Comparison tables
 - Locality impact metrics
 - Performance rankings
+
+## Reporting Engine
+
+Responsibilities:
+
+- Summarize benchmark results
+- Highlight important findings
+- Present bandwidth comparisons
+
+Outputs:
+
+- Bandwidth reports
+- Performance summaries
+
+## Recommendation Engine
+
+Responsibilities:
+
+- Interpret benchmark results
+- Recommend optimization strategies
+- Identify inefficient access patterns
+
+Outputs:
+
+- Locality recommendations
+- Cache-efficiency guidance
+- Library-optimization guidance

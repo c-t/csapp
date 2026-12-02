@@ -35,8 +35,8 @@ The project compares sequential, strided, random, and memcpy-based access patter
 - [x] Phase 4 - Random Access Benchmark
 - [x] Phase 5 - memcpy Benchmark
 - [x] Phase 6 - Comparative Analysis
-- [ ] Phase 7 - Reporting
-- [ ] Phase 8 - Optimization Recommendations
+- [x] Phase 7 - Reporting
+- [x] Phase 8 - Optimization Recommendations
 
 ## Current Features
 
@@ -262,22 +262,74 @@ Result:
 
 due solely to memory-access locality.
 
-## Current Status
+## Implemented Features
 
-Implemented:
+### Benchmark Infrastructure
 
-- Timing Infrastructure
-- Benchmark Reporting
-- Sequential Benchmark
-- Stride Benchmark
-- Random Access Benchmark
-- memcpy Benchmark
+- Timing framework
+- Bandwidth calculations
+- Result reporting
 
-Upcoming:
+### Memory Access Benchmarks
 
-- Comparative Analysis
-- Reporting
-- Optimization Recommendations
+- Sequential Read
+- Sequential Write
+- Sequential Read/Write
+- Stride Access
+- Random Access
+- memcpy
+
+### Analysis
+
+- Comparative analysis
+- Performance reporting
+- Optimization recommendations
+
+## Major Findings
+
+### Best Bandwidth
+
+```text
+29.96 GB/s
+```
+
+Observed using:
+
+```text
+memcpy
+```
+
+### Worst Bandwidth
+
+```text
+0.33 GB/s
+```
+
+Observed using:
+
+```text
+Random Read
+```
+
+### Locality Impact
+
+```text
+13.21x
+```
+
+difference between best stride access and random access.
+
+### Overall Performance Spread
+
+```text
+90.72x
+```
+
+difference between highest and lowest measured throughput.
+
+### Key Insight
+
+Memory-access patterns and implementation quality have a profound impact on achievable memory bandwidth.
 
 ## References
 

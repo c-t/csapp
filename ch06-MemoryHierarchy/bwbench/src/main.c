@@ -37,5 +37,7 @@ int main(void)
 	};
 
 	run_comparative_analysis(&analysis);
+	generate_bandwidth_report(&analysis);
+	generate_recommendations(&analysis);
     return 0;
 }
