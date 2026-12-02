@@ -550,3 +550,51 @@ The improvement comes entirely from:
 ```text
 Better cache behavior
 ```
+
+# Phase 5 Findings
+
+## Block Size Exploration
+
+Cache blocking improves performance, but performance depends heavily on tile size.
+
+The optimal tile size is influenced by:
+
+- Cache-line size
+- L1 cache capacity
+- L2 cache capacity
+- Memory bandwidth
+- CPU architecture
+
+---
+
+## Benchmark Results
+
+```text
+Block      Time(s)      Speedup
+--------------------------------
+4          0.070409     2.89x
+8          0.062464     3.25x
+16         0.062567     3.25x
+32         0.125049     1.63x
+64         0.146904     1.38x
+```
+
+---
+
+## Best Block Size
+
+```text
+8x8
+```
+
+produced the fastest execution time.
+
+---
+
+## Observations
+
+Small tiles improve locality.
+
+Large tiles eventually exceed cache-friendly working-set sizes and lose performance.
+
+The results demonstrate that cache-aware optimization requires tuning rather than relying on a single universal configuration.

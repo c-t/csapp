@@ -298,3 +298,67 @@ Goals:
 - Identify optimal block size
 - Analyze cache behavior trends
 - Generate performance tables
+
+# Phase 5 Completion Notes
+
+## Accomplishments
+
+Implemented block-size exploration.
+
+Features:
+
+- Multi-size benchmarking
+- Speedup analysis
+- Throughput comparison
+- Optimal block-size detection
+
+---
+
+## Validation
+
+Results:
+
+```text
+Block 4  : 2.89x
+Block 8  : 3.25x
+Block 16 : 3.25x
+Block 32 : 1.63x
+Block 64 : 1.38x
+```
+
+Best:
+
+```text
+Block Size : 8
+```
+
+---
+
+## Observations
+
+The relationship between tile size and performance is not linear.
+
+Larger tiles do not necessarily improve performance.
+
+Cache capacity constraints become visible as block size increases.
+
+---
+
+## Lessons Learned
+
+Cache optimization is architecture-dependent.
+
+Performance tuning requires measurement rather than assumptions.
+
+---
+
+## Next Phase
+
+Phase 6 - Memory Access Visualization
+
+Goals:
+
+- Visualize naive access patterns
+- Visualize blocked access patterns
+- Demonstrate locality differences
+- Illustrate cache-friendly traversal

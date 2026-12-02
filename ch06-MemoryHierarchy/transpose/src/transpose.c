@@ -47,8 +47,10 @@ int main(void)
 		
 	BenchmarkResult blocked = benchmark_blocked_transpose(512, 512, DEFAULT_BLOCK_SIZE, 100);
 	print_benchmark(&blocked);
-	
+
 	print_benchmark_comparison(&naive, &blocked);
+
+	explore_block_sizes(512, 512, 100);
 
     return 0;
 }

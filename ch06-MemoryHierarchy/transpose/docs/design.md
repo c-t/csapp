@@ -119,3 +119,19 @@ Optimization Strategy:
 - Tile decomposition
 - Localized memory access
 - Cache-aware traversal
+
+## Block Size Exploration
+
+Responsibilities:
+
+- Benchmark multiple tile sizes
+- Compare performance
+- Identify optimal tile size
+- Generate tuning data
+
+Outputs:
+
+- Timing table
+- Throughput table
+- Speedup table
+- Best block size
