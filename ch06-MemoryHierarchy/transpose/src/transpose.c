@@ -49,11 +49,12 @@ int main(void)
 	print_benchmark(&blocked);
 
 	print_benchmark_comparison(&naive, &blocked);
-
-	explore_block_sizes(512, 512, 100);
+	size_t best_block =	explore_block_sizes(512, 512, 100);
 
 	visualize_naive_access(4, 4);
 	visualize_blocked_access(4, 4, 2);
+	
+	generate_performance_report(&naive, &blocked, best_block);
 	
     return 0;
 }

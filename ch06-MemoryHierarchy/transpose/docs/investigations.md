@@ -654,3 +654,69 @@ The blocked algorithm processes smaller regions before moving on.
 This keeps active data in cache longer and explains the speedup observed during benchmarking.
 
 Visualization confirms the locality improvements responsible for the performance gain.
+
+# Phase 7 Findings
+
+## Performance Reporting
+
+Raw benchmark numbers are useful but difficult to interpret at scale.
+
+Performance reports aggregate measurements into a concise summary.
+
+---
+
+## Report Goals
+
+Provide answers to:
+
+- Which implementation is faster?
+- What speedup was achieved?
+- Which block size performed best?
+- Why did the optimization help?
+
+---
+
+## Reported Metrics
+
+### Runtime
+
+Execution time of each implementation.
+
+### Throughput
+
+Processed matrix elements per second.
+
+### Speedup
+
+Relative performance improvement.
+
+Formula:
+
+```text
+Speedup =
+Naive Runtime / Blocked Runtime
+```
+
+### Best Block Size
+
+Fastest block configuration identified during exploration.
+
+---
+
+## Sample Results
+
+```text
+Naive Runtime   : 0.200991 sec
+Blocked Runtime : 0.064507 sec
+
+Speedup         : 3.12x
+Best Block Size : 8
+```
+
+---
+
+## Observations
+
+Performance reporting converts benchmark data into actionable information.
+
+Rather than reviewing multiple tables, users can focus on a concise summary of the most important findings.

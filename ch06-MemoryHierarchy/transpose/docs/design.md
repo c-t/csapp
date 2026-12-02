@@ -12,6 +12,8 @@ Benchmark Engine
 Block Size Exploration
        ↓
 Memory Access Visualization
+       ↓
+Performance Reporting
 ```
 
 ## Matrix Generator
@@ -137,3 +139,23 @@ Outputs:
 - Naive traversal views
 - Blocked traversal views
 - Tile-access diagrams
+
+## Performance Reporting
+
+Responsibilities:
+
+- Aggregate benchmark data
+- Summarize results
+- Report optimal configuration
+- Present performance improvements
+
+Inputs:
+
+- Benchmark results
+- Block-size exploration data
+
+Outputs:
+
+- Performance summary
+- Speedup metrics
+- Best configuration report	

@@ -35,7 +35,7 @@ The project compares naive matrix transposition against cache-aware blocked impl
 - [x] Phase 4 - Blocked Transpose
 - [x] Phase 5 - Block Size Exploration
 - [x] Phase 6 - Memory Access Visualization
-- [ ] Phase 7 - Performance Reporting
+- [x] Phase 7 - Performance Reporting
 - [ ] Phase 8 - Optimization Recommendations
 
 ## References
@@ -90,14 +90,6 @@ make
 - Improved cache locality
 - Performance comparison against naive transpose
 
-## Major Milestone
-
-Phase 4 demonstrated a 3.52× speedup through cache-aware blocking.
-
-This validates the central concept of the project:
-
-Better memory-access patterns can dramatically improve performance without changing algorithmic complexity.
-
 ### Block Size Exploration
 
 - Multi-size benchmarking
@@ -113,3 +105,23 @@ Better memory-access patterns can dramatically improve performance without chang
 - Tile access visualization
 - Cache-locality demonstrations
 - Educational access-pattern reporting
+
+### Performance Reporting
+
+- Consolidated performance reports
+- Speedup analysis
+- Best block-size reporting
+- Optimization summaries
+- Performance observations
+
+## Major Findings
+
+Benchmark Results:
+
+- Best Block Size: 8
+- Best Speedup: ~3.4x
+- Throughput Improvement: >3x
+
+Key Insight:
+
+Cache-aware blocking can significantly improve performance without changing algorithmic complexity.

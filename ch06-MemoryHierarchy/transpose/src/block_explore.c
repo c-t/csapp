@@ -2,7 +2,7 @@
 
 #include "transpose.h"
 
-void explore_block_sizes(size_t rows, size_t cols, int iterations)
+size_t explore_block_sizes(size_t rows, size_t cols, int iterations)
 {
     static const size_t block_sizes[] = {4, 8, 16, 32, 64};
     const size_t count = sizeof(block_sizes) / sizeof(block_sizes[0]);
@@ -42,4 +42,6 @@ void explore_block_sizes(size_t rows, size_t cols, int iterations)
         printf("Best Block Size : %zu\n", best_block);
         printf("Best Time       : %.6f sec\n", best_time);
     }
+	
+	return best_block;
 }
