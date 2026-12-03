@@ -113,3 +113,24 @@ Outputs:
 - Runtime
 - Operations/sec
 - Effective bandwidth
+
+## Stride Experiments
+
+Responsibilities:
+
+- Evaluate locality effects
+- Measure stride-dependent throughput
+- Estimate bandwidth degradation
+- Demonstrate cache-line utilization effects
+
+Inputs:
+
+- Vector length
+- Stride size
+- Iteration count
+
+Outputs:
+
+- Operations/sec
+- Bandwidth measurements
+- Stride comparison tables

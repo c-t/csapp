@@ -33,5 +33,7 @@ BenchmarkResult benchmark_vector_add(size_t length, int iterations);
 BenchmarkResult benchmark_vector_scale(size_t length, int iterations);
 BenchmarkResult benchmark_vector_dot(size_t length, int iterations);
 void print_benchmark(const BenchmarkResult *result);
+BenchmarkResult benchmark_stride_add(size_t length, size_t stride, int iterations);
+void run_stride_experiments(size_t length, int iterations);
 
 #endif

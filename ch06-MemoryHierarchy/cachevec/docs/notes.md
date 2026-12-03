@@ -191,13 +191,60 @@ Runtime alone does not fully characterize workload behavior.
 
 ---
 
+# Phase 4 Completion Notes
+
+## Accomplishments
+
+Implemented stride experiments.
+
+Features:
+
+- Variable stride testing
+- Throughput measurement
+- Bandwidth measurement
+- Cache-locality analysis
+
+---
+
+## Validation
+
+Implemented support for:
+
+```text
+Stride 1
+Stride 2
+Stride 4
+Stride 8
+Stride 16
+Stride 32
+Stride 64
+```
+
+---
+
+## Observations
+
+The benchmark infrastructure can now evaluate the effect of memory locality on vector kernels.
+
+This phase extends the benchmark engine beyond contiguous access patterns.
+
+---
+
+## Lessons Learned
+
+Cache locality is a major performance factor in vector workloads.
+
+Stride experiments provide a controlled way to observe locality degradation.
+
+---
+
 ## Next Phase
 
-Phase 4 - Stride Experiments
+Phase 5 - Loop Unrolling
 
 Goals:
 
-- Introduce non-contiguous access patterns
-- Measure locality effects
-- Evaluate bandwidth degradation
-- Compare stride performance
+- Implement unrolled kernels
+- Reduce loop overhead
+- Improve instruction throughput
+- Compare against baseline implementations

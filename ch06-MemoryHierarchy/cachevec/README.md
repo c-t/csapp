@@ -32,7 +32,7 @@ The project compares multiple vector kernels and optimization strategies to demo
 - [x] Phase 1 - Vector Infrastructure
 - [x] Phase 2 - Basic Vector Operations
 - [x] Phase 3 - Benchmark Engine
-- [ ] Phase 4 - Stride Experiments
+- [x] Phase 4 - Stride Experiments
 - [ ] Phase 5 - Loop Unrolling
 - [ ] Phase 6 - Comparative Analysis
 - [ ] Phase 7 - Reporting
@@ -95,6 +95,36 @@ Dot Product : 60.00
 - Kernel benchmarking
 - Performance reporting
 
+### Stride Experiments
+
+- Configurable stride testing
+- Locality impact analysis
+- Throughput comparison
+- Bandwidth comparison
+- Cache-line utilization experiments
+
+### Key Finding
+
+Measured bandwidth decreased from:
+
+```text
+7.73 GB/s
+```
+
+to:
+
+```text
+0.90 GB/s
+```
+
+as stride increased from:
+
+```text
+1 → 64
+```
+
+This demonstrates the impact of cache locality on vector-processing performance.
+
 ## Current Status
 
 Implemented:
@@ -102,10 +132,10 @@ Implemented:
 - Vector Infrastructure
 - Basic Vector Operations
 - Benchmark Engine
+- Stride Experiments
 
 Upcoming:
 
-- Stride Experiments
 - Loop Unrolling
 - Comparative Analysis
 - Reporting
