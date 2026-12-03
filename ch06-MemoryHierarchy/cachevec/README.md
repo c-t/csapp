@@ -33,7 +33,7 @@ The project compares multiple vector kernels and optimization strategies to demo
 - [x] Phase 2 - Basic Vector Operations
 - [x] Phase 3 - Benchmark Engine
 - [x] Phase 4 - Stride Experiments
-- [ ] Phase 5 - Loop Unrolling
+- [x] Phase 5 - Loop Unrolling
 - [ ] Phase 6 - Comparative Analysis
 - [ ] Phase 7 - Reporting
 - [ ] Phase 8 - Optimization Recommendations
@@ -125,6 +125,46 @@ as stride increased from:
 
 This demonstrates the impact of cache locality on vector-processing performance.
 
+### Loop Unrolling
+
+- Unroll ×2 implementation
+- Unroll ×4 implementation
+- Unroll ×8 implementation
+- Throughput comparison
+- Instruction-level optimization analysis
+
+## Loop Unrolling Results
+
+```text
+| Kernel 				| Ops/sec 		| GB/s 	|
+|----------				|----------:	|------:|
+| Baseline Vector Add 	| 395,926,613 	| 8.85 	|
+| Unroll ×2 			| 431,686,853 	| 9.65 	|
+| Unroll ×4 			| 452,278,482 	| 10.11 |
+| Unroll ×8 			| 479,851,364 	| 10.73 |
+```
+
+### Best Result
+
+```text
+Unroll ×8
+```
+
+### Improvement
+
+```text
+10.73 / 8.85
+≈ 1.21x
+```
+
+Approximately:
+
+```text
+21%
+```
+
+higher bandwidth than the baseline implementation.
+
 ## Current Status
 
 Implemented:
@@ -133,10 +173,10 @@ Implemented:
 - Basic Vector Operations
 - Benchmark Engine
 - Stride Experiments
+- Loop Unrolling
 
 Upcoming:
 
-- Loop Unrolling
 - Comparative Analysis
 - Reporting
 - Optimization Recommendations

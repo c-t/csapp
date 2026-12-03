@@ -345,3 +345,65 @@ Bandwidth and operation rate are not necessarily correlated.
 Vector Scale achieved the highest operation rate, while Vector Add achieved the highest measured bandwidth.
 
 This highlights the difference between computational throughput and memory throughput.
+
+# Phase 5 Findings
+
+## Loop Unrolling
+
+Loop unrolling reduces control overhead by processing multiple elements per iteration.
+
+The goal is to reduce:
+
+- Branch instructions
+- Loop bookkeeping
+- Instruction dependencies
+
+---
+
+## Results
+
+```text
+Baseline  : 395,926,613 ops/sec
+Unroll ×2 : 431,686,853 ops/sec
+Unroll ×4 : 452,278,482 ops/sec
+Unroll ×8 : 479,851,364 ops/sec
+```
+
+Bandwidth:
+
+```text
+Baseline  : 8.85 GB/s
+Unroll ×2 : 9.65 GB/s
+Unroll ×4 : 10.11 GB/s
+Unroll ×8 : 10.73 GB/s
+```
+
+---
+
+## Speedup
+
+Relative to baseline:
+
+```text
+Unroll ×2 ≈ 1.09x
+Unroll ×4 ≈ 1.14x
+Unroll ×8 ≈ 1.21x
+```
+
+---
+
+## Observations
+
+All unrolled versions outperformed the baseline implementation.
+
+Unroll ×8 produced the strongest result.
+
+The performance gains suggest that loop overhead remains a measurable component of kernel execution time.
+
+---
+
+## Educational Outcome
+
+Performance optimization is not limited to memory locality.
+
+Instruction scheduling and loop structure can also contribute meaningful improvements.

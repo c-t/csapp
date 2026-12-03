@@ -238,13 +238,71 @@ Stride experiments provide a controlled way to observe locality degradation.
 
 ---
 
+# Phase 5 Completion Notes
+
+## Accomplishments
+
+Implemented loop-unrolled vector kernels.
+
+Features:
+
+- Unroll ×2
+- Unroll ×4
+- Unroll ×8
+- Throughput analysis
+- Bandwidth analysis
+
+---
+
+## Validation
+
+Results:
+
+```text
+Baseline  : 395,926,613 ops/sec
+Unroll ×2 : 431,686,853 ops/sec
+Unroll ×4 : 452,278,482 ops/sec
+Unroll ×8 : 479,851,364 ops/sec
+```
+
+Bandwidth:
+
+```text
+Baseline  : 8.85 GB/s
+Unroll ×8 : 10.73 GB/s
+```
+
+---
+
+## Observations
+
+Unroll ×8 produced the strongest result.
+
+Measured improvement:
+
+```text
+≈ 21%
+```
+
+over the baseline implementation.
+
+---
+
+## Lessons Learned
+
+Loop structure can significantly influence throughput.
+
+Even when locality remains unchanged, reducing control overhead can improve performance.
+
+---
+
 ## Next Phase
 
-Phase 5 - Loop Unrolling
+Phase 6 - Comparative Analysis
 
 Goals:
 
-- Implement unrolled kernels
-- Reduce loop overhead
-- Improve instruction throughput
-- Compare against baseline implementations
+- Compare locality improvements
+- Compare unrolling improvements
+- Rank optimizations
+- Consolidate results

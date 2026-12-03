@@ -134,3 +134,23 @@ Outputs:
 - Operations/sec
 - Bandwidth measurements
 - Stride comparison tables
+
+## Loop Unrolling
+
+Responsibilities:
+
+- Reduce loop overhead
+- Increase instruction throughput
+- Evaluate instruction-level optimization
+
+Inputs:
+
+- Vector length
+- Iteration count
+- Unroll factor
+
+Outputs:
+
+- Throughput measurements
+- Bandwidth measurements
+- Speedup comparisons

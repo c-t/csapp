@@ -61,6 +61,7 @@ int main(void)
 	print_benchmark(&dot_result);
 
 	run_stride_experiments(1024 * 1024, 100);
+	run_unroll_experiments(1024 * 1024, 100);
 
     return 0;
 }
