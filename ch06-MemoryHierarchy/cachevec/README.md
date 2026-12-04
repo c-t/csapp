@@ -256,3 +256,19 @@ make
 ```bash
 ./build/cachevec
 ```
+
+## Test
+
+```bash
+make test
+```
+
+The test suite validates vector allocation and operations, bandwidth calculation, stride experiments, and unrolling benchmarks.
+
+## Release
+
+```bash
+make release
+```
+
+The release target builds the application, runs all tests, and performs a release run.
