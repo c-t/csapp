@@ -407,3 +407,97 @@ The performance gains suggest that loop overhead remains a measurable component 
 Performance optimization is not limited to memory locality.
 
 Instruction scheduling and loop structure can also contribute meaningful improvements.
+
+# Phase 6 Findings
+
+## Comparative Analysis
+
+This phase combines the results of earlier experiments to determine which optimization strategy produced the greatest performance benefit.
+
+---
+
+## Baseline
+
+Vector Add:
+
+```text
+8.85 GB/s
+```
+
+---
+
+## Locality Optimization
+
+Best Stride:
+
+```text
+7.98 GB/s
+```
+
+Worst Stride:
+
+```text
+0.90 GB/s
+```
+
+Impact:
+
+```text
+7.98 / 0.90
+≈ 8.87x
+```
+
+---
+
+## Loop Unrolling Optimization
+
+Baseline:
+
+```text
+8.85 GB/s
+```
+
+Best Unrolled Kernel:
+
+```text
+10.73 GB/s
+```
+
+Impact:
+
+```text
+10.73 / 8.85
+≈ 1.21x
+```
+
+---
+
+## Comparison
+
+```text
+| Optimization | Improvement |
+|--------------|-------------|
+| Locality | 8.87x |
+| Loop Unrolling | 1.21x |
+```
+
+---
+
+## Observations
+
+Both optimizations improved performance.
+
+However, locality had a substantially greater effect than instruction-level optimization.
+
+---
+
+## Educational Outcome
+
+The experiment demonstrates a fundamental performance-engineering principle:
+
+```text
+Optimize memory behavior first.
+Optimize instruction throughput second.
+```
+
+Large improvements generally come from improving data movement rather than reducing arithmetic overhead.

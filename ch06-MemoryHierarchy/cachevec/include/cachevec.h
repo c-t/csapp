@@ -20,6 +20,18 @@ typedef struct
     double bandwidth_gbps;
 } BenchmarkResult;
 
+typedef struct
+{
+    BenchmarkResult vector_add;
+    BenchmarkResult vector_scale;
+    BenchmarkResult dot_product;
+    BenchmarkResult stride_best;
+    BenchmarkResult stride_worst;
+    BenchmarkResult unroll2;
+    BenchmarkResult unroll4;
+    BenchmarkResult unroll8;
+} AnalysisResults;
+
 Vector *vector_create(size_t length);
 void vector_destroy(Vector *vector);
 void vector_fill(Vector *vector);
@@ -34,10 +46,11 @@ BenchmarkResult benchmark_vector_scale(size_t length, int iterations);
 BenchmarkResult benchmark_vector_dot(size_t length, int iterations);
 void print_benchmark(const BenchmarkResult *result);
 BenchmarkResult benchmark_stride_add(size_t length, size_t stride, int iterations);
-void run_stride_experiments(size_t length, int iterations);
+void run_stride_experiments(size_t length, int iterations, BenchmarkResult *best, BenchmarkResult *worst);
 BenchmarkResult benchmark_unroll2(size_t length, int iterations);
 BenchmarkResult benchmark_unroll4(size_t length, int iterations);
 BenchmarkResult benchmark_unroll8(size_t length, int iterations);
-void run_unroll_experiments(size_t length, int iterations);
+void run_unroll_experiments(size_t length, int iterations, BenchmarkResult *u2, BenchmarkResult *u4, BenchmarkResult *u8);
+void run_comparative_analysis(const AnalysisResults *results);
 
 #endif

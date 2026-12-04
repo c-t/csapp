@@ -306,3 +306,69 @@ Goals:
 - Compare unrolling improvements
 - Rank optimizations
 - Consolidate results
+
+# Phase 6 Completion Notes
+
+## Accomplishments
+
+Implemented comparative analysis.
+
+Features:
+
+- Locality comparison
+- Unrolling comparison
+- Optimization ranking
+- Impact measurement
+
+---
+
+## Validation
+
+Results:
+
+```text
+Stride Best : 7.98 GB/s
+Stride Worst: 0.90 GB/s
+
+Locality Impact:
+8.87x
+```
+
+Results:
+
+```text
+Baseline Add : 8.85 GB/s
+Unroll ×8    : 10.73 GB/s
+
+Unrolling Impact:
+1.21x
+```
+
+---
+
+## Observations
+
+Locality produced significantly larger gains than loop unrolling.
+
+The measured difference demonstrates that memory behavior dominates performance for these vector workloads.
+
+---
+
+## Lessons Learned
+
+Optimization techniques are not equally valuable.
+
+Improving cache efficiency frequently delivers larger gains than reducing loop overhead.
+
+---
+
+## Next Phase
+
+Phase 7 - Reporting
+
+Goals:
+
+- Generate performance reports
+- Summarize optimization findings
+- Present project conclusions
+- Produce executive summaries

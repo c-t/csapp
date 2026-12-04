@@ -7,7 +7,6 @@ static void fill_vectors(Vector *a, Vector *b)
     vector_fill(b);
 }
 
-
 BenchmarkResult benchmark_unroll2(size_t length, int iterations)
 {
     BenchmarkResult result = {0};
@@ -147,17 +146,17 @@ BenchmarkResult benchmark_unroll8(size_t length, int iterations)
     return result;
 }
 
-void run_unroll_experiments(size_t length, int iterations)
+void run_unroll_experiments(size_t length, int iterations, BenchmarkResult *u2, BenchmarkResult *u4, BenchmarkResult *u8)
 {
-    BenchmarkResult u2 = benchmark_unroll2(length, iterations);
-    BenchmarkResult u4 = benchmark_unroll4( length, iterations);
-    BenchmarkResult u8 = benchmark_unroll8(length, iterations);
-
+    *u2 = benchmark_unroll2(length, iterations);
+    *u4 = benchmark_unroll4(length, iterations);
+    *u8 = benchmark_unroll8(length, iterations);
+	
     printf("\nLoop Unrolling Experiments\n");
     printf("====================================================\n");
     printf("%-12s %-15s %-10s\n", "Kernel", "Ops/sec", "GB/s");
     printf("----------------------------------------------------\n");
-    printf("%-12s %-15.0f %-10.2f\n", "Unroll x2", u2.operations_per_second, u2.bandwidth_gbps);
-    printf("%-12s %-15.0f %-10.2f\n", "Unroll x4", u4.operations_per_second, u4.bandwidth_gbps);
-    printf("%-12s %-15.0f %-10.2f\n", "Unroll x8", u8.operations_per_second, u8.bandwidth_gbps);
+    printf("%-12s %-15.0f %-10.2f\n", "Unroll x2", u2->operations_per_second, u2->bandwidth_gbps);
+    printf("%-12s %-15.0f %-10.2f\n", "Unroll x4", u4->operations_per_second, u4->bandwidth_gbps);
+    printf("%-12s %-15.0f %-10.2f\n", "Unroll x8", u8->operations_per_second, u8->bandwidth_gbps);
 }

@@ -34,9 +34,9 @@ The project compares multiple vector kernels and optimization strategies to demo
 - [x] Phase 3 - Benchmark Engine
 - [x] Phase 4 - Stride Experiments
 - [x] Phase 5 - Loop Unrolling
-- [ ] Phase 6 - Comparative Analysis
+- [x] Phase 6 - Comparative Analysis
 - [ ] Phase 7 - Reporting
-- [ ] Phase 8 - Optimization Recommendations
+- [ ] Phase 8 - Optimization Recommendations	
 
 ### Vector Infrastructure
 
@@ -165,6 +165,39 @@ Approximately:
 
 higher bandwidth than the baseline implementation.
 
+## Comparative Analysis
+
+```text
+| Optimization 			| Bandwidth 	|
+|-----------------------|--------------:|
+| Vector Add Baseline 	| 8.85 GB/s 	|
+| Stride Best 			| 7.98 GB/s 	|
+| Stride Worst 			| 0.90 GB/s 	|
+| Unroll ×2 			| 9.65 GB/s 	|
+| Unroll ×4 			| 10.11 GB/s 	|
+| Unroll ×8 			| 10.73 GB/s 	|
+```
+
+### Optimization Impact
+
+Locality Impact:
+
+```text
+7.98 / 0.90
+≈ 8.87x
+```
+
+Loop-Unrolling Impact:
+
+```text
+10.73 / 8.85
+≈ 1.21x
+```
+
+### Key Finding
+
+Memory locality produced a much larger optimization benefit than loop unrolling.
+
 ## Current Status
 
 Implemented:
@@ -174,10 +207,10 @@ Implemented:
 - Benchmark Engine
 - Stride Experiments
 - Loop Unrolling
+- Comparative Analysis
 
 Upcoming:
 
-- Comparative Analysis
 - Reporting
 - Optimization Recommendations
 

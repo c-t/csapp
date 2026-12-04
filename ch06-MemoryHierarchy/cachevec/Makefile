@@ -7,7 +7,8 @@ SRC = \
     src/vector.c \
 	src/benchmark.c \
 	src/stride.c \
-	src/unroll.c
+	src/unroll.c \
+	src/report.c
 
 TARGET = build/cachevec
 

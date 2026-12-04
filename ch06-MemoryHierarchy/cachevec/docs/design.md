@@ -154,3 +154,24 @@ Outputs:
 - Throughput measurements
 - Bandwidth measurements
 - Speedup comparisons
+
+## Comparative Analysis
+
+Responsibilities:
+
+- Aggregate optimization results
+- Compare locality improvements
+- Compare unrolling improvements
+- Rank optimization effectiveness
+
+Inputs:
+
+- Benchmark results
+- Stride results
+- Unrolling results
+
+Outputs:
+
+- Comparison tables
+- Optimization rankings
+- Impact calculations

@@ -59,7 +59,7 @@ BenchmarkResult benchmark_stride_add(size_t length, size_t stride, int iteration
     return result;
 }
 
-void run_stride_experiments(size_t length, int iterations)
+void run_stride_experiments(size_t length, int iterations, BenchmarkResult* best, BenchmarkResult* worst)
 {
     const size_t strides[] =
     {
@@ -79,9 +79,28 @@ void run_stride_experiments(size_t length, int iterations)
     printf("%-10s %-15s %-12s\n", "Stride", "Ops/sec", "GB/s");
     printf("----------------------------------------------------\n");
 
+	*best = (BenchmarkResult){0};
+	*worst = (BenchmarkResult){0};
+
     for (size_t i = 0; i < count; i++)
     {
-        BenchmarkResult result = benchmark_stride_add( length, strides[i], iterations);
-        printf("%-10zu %-15.0f %-12.2f\n", strides[i], result.operations_per_second, result.bandwidth_gbps);
+		BenchmarkResult result = benchmark_stride_add( length, strides[i], iterations);
+		printf("%-10zu %-15.0f %-12.2f\n", strides[i], result.operations_per_second, result.bandwidth_gbps);
+		if (i == 0)
+		{
+			*best = result;
+			*worst = result;
+		}
+		else
+		{
+			if (result.bandwidth_gbps > best->bandwidth_gbps)
+			{
+				*best = result;
+			}
+			if (result.bandwidth_gbps < worst->bandwidth_gbps)
+			{
+				*worst = result;
+			}
+		} 
     }
 }
