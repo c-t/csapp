@@ -73,6 +73,8 @@ int main(void)
     };
 
     run_comparative_analysis(&analysis);
+    run_reporting(&analysis);
+    run_optimization_recommendations(&analysis);
 
     vector_destroy(a);
     vector_destroy(b);

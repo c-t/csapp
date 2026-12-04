@@ -52,5 +52,9 @@ BenchmarkResult benchmark_unroll4(size_t length, int iterations);
 BenchmarkResult benchmark_unroll8(size_t length, int iterations);
 void run_unroll_experiments(size_t length, int iterations, BenchmarkResult *u2, BenchmarkResult *u4, BenchmarkResult *u8);
 void run_comparative_analysis(const AnalysisResults *results);
+void run_reporting(const AnalysisResults *results);
+void run_optimization_recommendations(const AnalysisResults *results);
+void print_performance_report(const AnalysisResults *results);
+void print_optimization_recommendations(const AnalysisResults *results);
 
 #endif

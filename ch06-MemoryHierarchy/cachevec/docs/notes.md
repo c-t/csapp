@@ -372,3 +372,67 @@ Goals:
 - Summarize optimization findings
 - Present project conclusions
 - Produce executive summaries
+
+# Phase 7 Completion Notes
+
+## Accomplishments
+
+Implemented a structured performance reporting feature.
+
+Features:
+
+- Kernel summary tables
+- Operations-per-second reporting
+- Bandwidth reporting
+- Stride and unrolling result aggregation
+- Executive performance summaries
+- Safe impact-ratio calculation
+
+---
+
+## Validation
+
+The report includes vector-add, vector-scale, dot-product, stride, and unroll results.
+
+The executive summary identifies the locality and loop-unrolling impacts and states which produced the larger measured benefit.
+
+---
+
+## Lessons Learned
+
+A report should summarize both raw measurements and conclusions.
+
+Performance data is easier to use when benchmark tables are paired with an executive summary.
+
+---
+
+# Phase 8 Completion Notes
+
+## Accomplishments
+
+Implemented optimization recommendation output.
+
+Features:
+
+- Sequential-access recommendation
+- Large-stride avoidance
+- Automatic selection of the strongest unrolled implementation
+- SIMD follow-up guidance
+- Cache-blocking guidance
+- Conditional priority recommendation for locality improvements
+
+---
+
+## Validation
+
+The recommendation engine dynamically identifies Unroll x8 when it provides the highest measured bandwidth among the tested unrolled kernels.
+
+It also recommends prioritizing layout and traversal changes when poor locality causes substantially lower bandwidth.
+
+---
+
+## Lessons Learned
+
+Recommendations should derive from measured results rather than static assumptions.
+
+Memory locality, traversal patterns, and cache behavior should be addressed before relying on micro-optimizations.

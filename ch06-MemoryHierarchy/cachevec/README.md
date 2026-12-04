@@ -35,8 +35,8 @@ The project compares multiple vector kernels and optimization strategies to demo
 - [x] Phase 4 - Stride Experiments
 - [x] Phase 5 - Loop Unrolling
 - [x] Phase 6 - Comparative Analysis
-- [ ] Phase 7 - Reporting
-- [ ] Phase 8 - Optimization Recommendations	
+- [x] Phase 7 - Reporting
+- [x] Phase 8 - Optimization Recommendations	
 
 ### Vector Infrastructure
 
@@ -208,11 +208,34 @@ Implemented:
 - Stride Experiments
 - Loop Unrolling
 - Comparative Analysis
-
-Upcoming:
-
 - Reporting
 - Optimization Recommendations
+
+## Reporting
+
+The reporting feature generates detailed output on vector operations, benchmarking results, stride experiment outcomes, and loop unrolling effects.
+
+### Sample Report
+
+```text
+Cachevec Report
+====================
+
+Vector Operations:
+- Addition, Scaling, Dot Product
+
+Benchmark Results:
+- Ops/sec, GB/s
+
+Stride Experiment Results:
+- Stride Size, Bandwidth, Cache Utilization
+
+Loop Unrolling Effects:
+- Unroll Factor, Ops/sec, GB/s
+
+Optimization Recommendations:
+- Based on comparative analysis
+```
 
 ## References
 
