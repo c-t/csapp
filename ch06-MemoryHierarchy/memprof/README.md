@@ -26,7 +26,7 @@ identify high-use regions and unfreed allocations.
 
 - [x] Phase 0 - Investigation
 - [x] Phase 1 - Allocation Tracking
-- [ ] Phase 2 - Allocation Records
+- [x] Phase 2 - Allocation Records
 - [ ] Phase 3 - Heap Statistics
 - [ ] Phase 4 - Allocation-Site Analysis
 - [ ] Phase 5 - Leak Detection
@@ -73,7 +73,22 @@ Implemented a dynamic tracker for allocation and release events:
 The tracker observes allocation events; it does not replace `malloc`/`free` or
 intercept allocations automatically. Register addresses after successful
 allocation and remove them before calling `free`. The demo uses real allocations
-and reports event counts. Allocation sizes and sites are planned for Phase 2.
+and reports event counts. Phase 2 adds allocation sizes and sites to the records.
+
+## Phase 2 - Allocation Records
+
+Each allocation now creates a persistent record containing:
+
+- Numeric address snapshot
+- Requested byte size
+- Copied allocation-site label
+- Monotonically increasing sequence number
+- Active or released state
+
+Releasing an allocation marks its record released instead of removing its
+history. Reused addresses create new records. The tracker exposes indexed record
+access and maintains the existing active-allocation queries. Site strings remain
+valid until the tracker is destroyed.
 
 ## Run
 
@@ -87,8 +102,9 @@ and reports event counts. Allocation sizes and sites are planned for Phase 2.
 make test
 ```
 
-The tracker tests cover allocation/release lifecycle, repeated addresses,
-duplicate and unknown events, and invalid arguments.
+The tracker tests cover allocation/release lifecycle, record metadata, copied
+site labels, repeated addresses, retained history, capacity growth, duplicate
+and unknown events, and invalid arguments.
 
 ## References
 

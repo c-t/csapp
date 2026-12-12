@@ -1,3 +1,4 @@
+#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -16,9 +17,31 @@ static void release_all(memprof_tracker_t *tracker, void **allocations,
     }
 }
 
+static int print_records(const memprof_tracker_t *tracker)
+{
+    size_t index;
+
+    puts("\nAllocation Records");
+    for (index = 0; index < memprof_record_count(tracker); ++index) {
+        memprof_allocation_record_t record;
+
+        if (!memprof_get_record(tracker, index, &record)) {
+            fprintf(stderr, "Unable to read allocation record %zu\n", index);
+            return -1;
+        }
+
+        printf("#%zu 0x%" PRIxPTR " | %zu bytes | site=%s | %s\n",
+               record.sequence, record.address, record.size, record.site,
+               record.active ? "active" : "released");
+    }
+
+    return 0;
+}
+
 int main(void)
 {
     const size_t allocation_sizes[] = {128, 256, 64};
+    const char *allocation_sites[] = {"parser", "cache", "workspace"};
     void *allocations[sizeof(allocation_sizes) / sizeof(allocation_sizes[0])] = {
         NULL
     };
@@ -44,7 +67,9 @@ int main(void)
             return EXIT_FAILURE;
         }
 
-        status = memprof_track_allocation(&tracker, allocations[index]);
+        status = memprof_track_allocation(&tracker, allocations[index],
+                                          allocation_sizes[index],
+                                          allocation_sites[index]);
         if (status != MEMPROF_STATUS_OK) {
             fprintf(stderr, "Unable to track allocation: %s\n",
                     memprof_status_string(status));
@@ -55,8 +80,9 @@ int main(void)
             return EXIT_FAILURE;
         }
 
-        printf("ALLOC %p | active allocations: %zu\n", allocations[index],
-               memprof_tracked_count(&tracker));
+        printf("ALLOC %p (%zu bytes, site=%s) | active allocations: %zu\n",
+               allocations[index], allocation_sizes[index],
+               allocation_sites[index], memprof_tracked_count(&tracker));
     }
 
     status = memprof_track_release(&tracker, allocations[1]);
@@ -78,6 +104,10 @@ int main(void)
                 sizeof(allocations) / sizeof(allocations[0]));
     printf("Cleanup complete | active allocations: %zu\n",
            memprof_tracked_count(&tracker));
+    if (print_records(&tracker) != 0) {
+        memprof_tracker_destroy(&tracker);
+        return EXIT_FAILURE;
+    }
     memprof_tracker_destroy(&tracker);
     return EXIT_SUCCESS;
 }

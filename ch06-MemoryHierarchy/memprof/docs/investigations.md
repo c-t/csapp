@@ -58,18 +58,23 @@ Requested bytes differ from system-level RSS:
 Each allocation can be represented by:
 
 ```c
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+
 typedef struct {
-    void *address;
+    uintptr_t address;
     size_t size;
     const char *site;
-    long sequence;
-    int active;
+    size_t sequence;
+    bool active;
 } allocation_record_t;
 ```
 
-The address identifies the allocation for matching with `free`. The size
-supports active-byte totals. The site identifies the source location or logical
-allocation label. The sequence provides a stable ordering.
+The tracker uses the address while the allocation is active and retains its
+numeric snapshot after release. The size supports active-byte totals. The site
+identifies the source location or logical allocation label. The sequence
+provides a stable ordering.
 
 ## Allocation-Site Analysis
 
@@ -153,5 +158,18 @@ The tracker stores only active addresses at this stage:
 - Duplicate active addresses and untracked releases are reported as errors.
 - Reusing an address after its earlier allocation was released is valid.
 
-This keeps lifecycle behavior deterministic and testable. Sizes, allocation
-sites, and historical records remain future work.
+This keeps lifecycle behavior deterministic and testable. At the end of Phase
+1, sizes, allocation sites, and historical records were still future work.
+
+## Phase 2 Findings
+
+Retaining released records enables history and address-reuse analysis without
+keeping stale C pointers in the tracker:
+
+- Store the address as a `uintptr_t` snapshot.
+- Copy each allocation-site label into tracker-owned storage.
+- Mark the active record released before the caller frees the allocation.
+- Append a new sequence-numbered record when an address is reused.
+
+The active count is derived from record state; allocation records are not
+removed until tracker destruction.

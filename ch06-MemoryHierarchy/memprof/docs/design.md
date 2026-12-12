@@ -112,8 +112,7 @@ Phase 8 - MemProf v1.0
 
 `memprof_tracker_t` owns a dynamically growing list of currently tracked
 addresses. `memprof_track_allocation` adds a new address, and
-`memprof_track_release` removes a previously tracked address while preserving
-the order of the remaining entries.
+`memprof_track_release` removes a previously tracked address.
 
 The tracker rejects null addresses, duplicate active addresses, and releases
 for addresses it does not currently track. Tracking status is returned to the
@@ -123,3 +122,15 @@ The tracker stores no allocation sizes or call-site metadata yet; those belong
 to Phase 2. Callers remain responsible for performing the actual allocation
 and deallocation. They must remove an address from the tracker before freeing
 it, so no stale pointer remains in the active-address list.
+
+## Phase 2 Implementation
+
+The tracker now retains one record for each allocation event. A record stores a
+numeric address snapshot, requested size, an owned copy of the allocation-site
+label, a one-based sequence number, and whether the allocation is still active.
+Release events mark the matching active record as released without discarding
+its history. Reusing an address after release appends a new record.
+
+Record access returns a copy of the record. Its site string is owned by the
+tracker and remains valid until `memprof_tracker_destroy`. Active allocation
+count and address queries continue to consider active records only.

@@ -76,3 +76,29 @@ make release
 
 The tracker records addresses only. Allocation sizes, sites, and historical
 record retention are deferred to Phase 2 and later phases.
+
+## Phase 2 Completion Notes
+
+### Accomplishments
+
+- Replaced the active-address list with retained allocation records.
+- Added requested size, copied site label, sequence, and active state.
+- Preserved released records and allowed later reuse of the same address.
+- Added record-count and indexed record-access APIs.
+- Updated the demo to show allocation metadata and record lifecycle.
+- Extended tests for copied labels, address reuse, retained history, and growth.
+
+### Validation
+
+Run:
+
+```bash
+make test
+make release
+```
+
+### Ownership
+
+The tracker owns copied site strings. Returned record copies refer to those
+strings, which remain valid until the tracker is destroyed. Callers must still
+mark an allocation released before freeing its address.
