@@ -45,7 +45,7 @@ for job-control behavior.
 4. **Phase 3 - Built-ins and lifecycle**: implement `cd`, `exit`, `help`,
    EOF handling, and cleanup/error paths. Complete.
 5. **Phase 4 - Interactive behavior**: add a clear prompt, usage guidance,
-   and a small reproducible demonstration.
+   and a small reproducible demonstration. Complete.
 6. **Phase 5 - Tests**: cover parsing, built-ins, successful and failed
    commands, child status, and repeated command execution.
 7. **Phase 6 - minish v1.0**: integrate documentation, tests, CLI behavior,

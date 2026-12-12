@@ -11,7 +11,7 @@ sequence.
 - [x] Phase 1 - Input loop and command parsing
 - [x] Phase 2 - Foreground command execution
 - [x] Phase 3 - Built-ins and lifecycle errors
-- [ ] Phase 4 - Interactive behavior and demonstration
+- [x] Phase 4 - Interactive behavior and demonstration
 - [ ] Phase 5 - Parser and process tests
 - [ ] Phase 6 - minish v1.0
 
@@ -52,6 +52,30 @@ The built-ins `cd`, `exit`, and `help` now run in the shell process.
 defaults to the most recent command status. Invalid arguments are reported
 without terminating the shell. The interactive banner points users to
 `help`; Ctrl-D also exits.
+
+## Phase 4: interactive use and demo
+
+The prompt and startup message appear only when both input and output are
+terminals. EOF at an interactive prompt moves to a fresh line before the
+shell exits. `help` documents command syntax, quoting, built-ins, and
+unsupported shell features.
+
+From the minish directory, run the deterministic example session with:
+
+```bash
+make demo
+```
+
+The input is in [samples/demo.in](samples/demo.in). It demonstrates built-in
+help and directory changes, child execution and status reporting, and
+continued operation after a nonzero child exit.
+
+```bash
+cd ch08-ExceptionalControlFlow/minish
+make demo
+```
+
+The regular build and test commands are:
 
 ```bash
 cd ch08-ExceptionalControlFlow/minish

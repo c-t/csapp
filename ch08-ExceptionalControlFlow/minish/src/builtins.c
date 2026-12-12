@@ -28,12 +28,17 @@ static int report_stderr(const char *format, ...)
 static int print_help(void)
 {
     static const char help_text[] =
+        "Usage:\n"
+        "  Enter one command per line; arguments split on spaces and tabs.\n"
+        "  Single or double quotes group text; backslash escapes the next\n"
+        "  character except inside single quotes.\n"
         "Built-ins:\n"
         "  cd [directory]  change directory (defaults to HOME)\n"
         "  exit [status]   exit with status 0-255 (defaults to last status)\n"
         "  help            display this help\n"
-        "Other commands run in the foreground. Pipelines, redirection,\n"
-        "expansions, background jobs, and job control are not supported.\n";
+        "Other commands run in the foreground. Use exit or Ctrl-D to quit.\n"
+        "Pipelines, redirection, expansions, background jobs, and job control\n"
+        "are not supported.\n";
 
     errno = 0;
     if (fputs(help_text, stdout) == EOF || fflush(stdout) == EOF) {

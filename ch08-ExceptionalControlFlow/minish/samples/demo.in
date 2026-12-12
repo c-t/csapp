@@ -1,0 +1,7 @@
+help
+cd /
+/bin/pwd
+/bin/echo "External commands run as child processes."
+/bin/false
+/bin/echo "minish continues after a nonzero exit."
+exit 0

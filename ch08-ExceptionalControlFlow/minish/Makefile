@@ -7,8 +7,9 @@ TARGET := $(BUILD_DIR)/minish
 TEST_TARGET := $(BUILD_DIR)/test_parser
 EXECUTOR_TEST_TARGET := $(BUILD_DIR)/test_executor
 BUILTIN_TEST_TARGET := $(BUILD_DIR)/test_builtins
+DEMO_INPUT := samples/demo.in
 
-.PHONY: all run test release clean
+.PHONY: all run demo test release clean
 
 all: $(TARGET)
 
@@ -35,6 +36,12 @@ $(BUILTIN_TEST_TARGET): tests/test_builtins.c src/builtins.c src/parser.c \
 run: $(TARGET)
 	./$(TARGET)
 
+demo: $(TARGET)
+	@echo "Demo commands:"
+	@sed 's/^/  /' $(DEMO_INPUT)
+	@echo "Demo output:"
+	./$(TARGET) < $(DEMO_INPUT)
+
 test: $(TEST_TARGET) $(EXECUTOR_TEST_TARGET) $(BUILTIN_TEST_TARGET) $(TARGET)
 	./$(TEST_TARGET)
 	./$(EXECUTOR_TEST_TARGET)
@@ -56,7 +63,10 @@ test: $(TEST_TARGET) $(EXECUTOR_TEST_TARGET) $(BUILTIN_TEST_TARGET) $(TARGET)
 		| ./$(TARGET) > $(BUILD_DIR)/builtins-test.out 2>&1; \
 		test $$? -eq 7
 	grep -Fxq '/' $(BUILD_DIR)/builtins-test.out
+	grep -Fq 'Usage:' $(BUILD_DIR)/builtins-test.out
 	grep -Fq 'Built-ins:' $(BUILD_DIR)/builtins-test.out
+	grep -Fq 'Single or double quotes group text' \
+		$(BUILD_DIR)/builtins-test.out
 	grep -Fq 'minish: cd:' $(BUILD_DIR)/builtins-test.out
 	grep -Fq 'recovered' $(BUILD_DIR)/builtins-test.out
 	@if grep -Fq 'should-not-run' $(BUILD_DIR)/builtins-test.out; then \
@@ -73,9 +83,16 @@ test: $(TEST_TARGET) $(EXECUTOR_TEST_TARGET) $(BUILTIN_TEST_TARGET) $(TARGET)
 		$(BUILD_DIR)/exit-validation-test.out
 	printf '/bin/false\nexit\n' | ./$(TARGET) > /dev/null 2>&1; \
 		test $$? -eq 1
+	./$(TARGET) < $(DEMO_INPUT) > $(BUILD_DIR)/demo-test.out 2>&1
+	grep -Fxq '/' $(BUILD_DIR)/demo-test.out
+	grep -Fq 'External commands run as child processes.' \
+		$(BUILD_DIR)/demo-test.out
+	grep -Fq 'exited with status 1' $(BUILD_DIR)/demo-test.out
+	grep -Fq 'minish continues after a nonzero exit.' \
+		$(BUILD_DIR)/demo-test.out
 
 release: all test
-	@echo "minish Phase 3 checks passed"
+	@echo "minish Phase 4 checks passed"
 
 clean:
 	rm -rf $(BUILD_DIR)

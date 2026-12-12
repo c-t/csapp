@@ -66,6 +66,20 @@ status. `exit` frees parsed command storage before leaving the loop.
 - Added CLI checks for parent-directory changes, `$HOME`, help output, failed
   `cd`, invalid `exit` arguments, and no processing after `exit`.
 
+## Phase 4
+
+Improved interactive use by showing the banner and prompt only when both
+standard input and output are terminals, and printing a newline after
+interactive EOF. Expanded `help` with parser rules, usage, and feature
+boundaries. Added `make demo`, driven by `samples/demo.in`, to demonstrate
+built-ins, child status reporting, and recovery after a failed command.
+
+### Validation
+
+- Added a demo smoke test for directory changes, child output, failure
+  reporting, and continued execution.
+- Verified the normal test and release targets still work.
+
 ### Next phase
 
-Improve interactive guidance and provide a reproducible demonstration.
+Complete the focused test suite and release checks.

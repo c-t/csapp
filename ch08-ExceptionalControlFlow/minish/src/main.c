@@ -14,11 +14,11 @@ int main(void)
     char *line = NULL;
     size_t capacity = 0;
     ssize_t length;
-    int interactive = isatty(STDIN_FILENO);
+    int interactive = isatty(STDIN_FILENO) && isatty(STDOUT_FILENO);
     int exit_status = EXIT_SUCCESS;
 
     if (interactive &&
-        puts("minish Phase 3: type help for commands; use exit or Ctrl-D.")
+        puts("minish Phase 4: type help for usage; use exit or Ctrl-D.")
             == EOF) {
         perror("minish: startup message");
         free(line);
@@ -43,6 +43,11 @@ int main(void)
         errno = 0;
         length = getline(&line, &capacity, stdin);
         if (length < 0) {
+            if (interactive &&
+                (fputc('\n', stdout) == EOF || fflush(stdout) == EOF)) {
+                perror("minish: end-of-input display");
+                exit_status = EXIT_FAILURE;
+            }
             if (ferror(stdin)) {
                 perror("minish: input");
                 exit_status = EXIT_FAILURE;
