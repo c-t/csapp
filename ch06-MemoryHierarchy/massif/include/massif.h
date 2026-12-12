@@ -69,7 +69,7 @@ typedef struct {
 
 massif_status_t massif_tracker_init(massif_tracker_t *tracker);
 void massif_tracker_destroy(massif_tracker_t *tracker);
-/* Call after allocation succeeds and before freeing the address. */
+/* Call after allocation succeeds; the context label is copied on success. */
 massif_status_t massif_track_allocation(massif_tracker_t *tracker,
                                         void *address, size_t requested_bytes,
                                         const char *context);
@@ -83,6 +83,7 @@ massif_status_t massif_take_snapshot(massif_tracker_t *tracker,
 size_t massif_snapshot_count(const massif_tracker_t *tracker);
 bool massif_get_snapshot(const massif_tracker_t *tracker, size_t index,
                          massif_snapshot_t *snapshot);
+/* Returned context labels remain valid until tracker destruction. */
 bool massif_get_snapshot_context(const massif_tracker_t *tracker,
                                  size_t snapshot_index, size_t context_index,
                                  massif_context_usage_t *context);

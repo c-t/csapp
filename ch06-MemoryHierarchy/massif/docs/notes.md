@@ -48,3 +48,14 @@ escaped in output; missing snapshots and I/O failures are handled explicitly.
 
 - Tests check empty and populated reports, context-label escaping, null
   arguments, and write failures when `/dev/full` is available.
+
+## Phase 5
+
+Added a repeatable profile built from three real heap allocations, six
+snapshots, and explicit release events. The CLI runs the profile by default or
+with `demo`, and provides a `help` mode.
+
+### Validation
+
+- Tests assert the complete snapshot/context profile, final zero live usage,
+  the 5120-byte peak, CLI help/demo execution, and invalid-command rejection.

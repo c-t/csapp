@@ -129,3 +129,13 @@ Valgrind Massif or an operating-system memory monitor.
   breakdowns; zero-context and no-snapshot cases are explicit.
 - Labels are escaped in output, and report writes and flushes return errors to
   the caller rather than claiming success after an I/O failure.
+
+## Phase 5 Findings
+
+- A fixed sequence of real heap allocations and releases makes the profile
+  reproducible while exercising growth, shrinkage, context attribution, and
+  return to zero live usage.
+- The default and explicit `demo` CLI modes run the same profile; help is
+  available without initializing the tracker.
+- Workload allocation and tracker errors are returned explicitly, and active
+  blocks are released during error cleanup whenever tracker state permits.

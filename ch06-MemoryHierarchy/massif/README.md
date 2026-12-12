@@ -27,7 +27,7 @@ which logical allocation contexts account for that usage.
 - [x] Phase 2 - Snapshots and Peak Usage
 - [x] Phase 3 - Context Attribution
 - [x] Phase 4 - Timeline and Report
-- [ ] Phase 5 - Workloads and CLI
+- [x] Phase 5 - Workloads and CLI
 - [ ] Phase 6 - Massif v1.0
 
 ## Scope
@@ -127,9 +127,24 @@ labels are escaped so control characters cannot disrupt the report layout.
 Runs without snapshots are reported explicitly, and invalid tracker state or
 stream failures return an error status.
 
+## Phase 5 - Workloads and CLI
+
+The deterministic demo allocates and releases real heap blocks, recording six
+snapshots across the `input`, `cache`, and `scratch` contexts. Its peak
+requested heap usage is 5120 bytes; the final heap is empty. Run it with
+`./build/massif` or `./build/massif demo`; `help` prints usage. The demo
+requires an initialized tracker with no active allocations or prior
+snapshots.
+
 ## Build and Run
 
-Build and run commands will be added with the CLI phase.
+```bash
+make
+./build/massif
+./build/massif demo
+./build/massif help
+make test
+```
 
 ## References
 

@@ -76,3 +76,12 @@ run with no snapshots is represented explicitly.
 Report generation validates snapshot totals against context summaries before
 writing. Invalid tracker state and stream write/flush failures are returned as
 explicit statuses; the function does not close the caller's stream.
+
+## Phase 5 - Workloads and CLI
+
+The deterministic demo uses real heap allocations in three named contexts and
+captures six snapshots as the blocks are allocated and released. It finishes
+with no active allocation and demonstrates a 5120-byte peak. The CLI runs this
+profile by default or through the `demo` command; `help` prints usage. The
+workload requires an initialized tracker with no active allocations or
+snapshots.
