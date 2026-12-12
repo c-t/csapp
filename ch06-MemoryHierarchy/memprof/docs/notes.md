@@ -51,3 +51,28 @@ Later phases will use explicit profiling events suitable for deterministic tests
 - Call-stack attribution
 - Lifetime histograms
 - Heap-usage timelines
+
+## Phase 1 Completion Notes
+
+### Accomplishments
+
+- Added a dynamically growing active-address tracker.
+- Added allocation and release event APIs.
+- Added queries for active addresses and active allocation count.
+- Added explicit statuses for invalid, duplicate, and untracked events.
+- Added a demo that tracks real allocations and releases.
+- Added assert-based lifecycle tests and `make test` / `make release` targets.
+
+### Validation
+
+Run:
+
+```bash
+make test
+make release
+```
+
+### Design Boundary
+
+The tracker records addresses only. Allocation sizes, sites, and historical
+record retention are deferred to Phase 2 and later phases.

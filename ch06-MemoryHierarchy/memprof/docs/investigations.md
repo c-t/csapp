@@ -141,3 +141,17 @@ MemProf should answer:
 - Which allocation sites retain the most memory?
 - Which allocations remain unreleased?
 - How does heap usage change over time?
+
+## Phase 1 Findings
+
+Allocation lifecycle tracking can be implemented independently of allocator
+interception by accepting explicit allocation and release events from callers.
+The tracker stores only active addresses at this stage:
+
+- Successful allocation events add an address.
+- Release events remove a previously tracked address before it is freed.
+- Duplicate active addresses and untracked releases are reported as errors.
+- Reusing an address after its earlier allocation was released is valid.
+
+This keeps lifecycle behavior deterministic and testable. Sizes, allocation
+sites, and historical records remain future work.

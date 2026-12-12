@@ -25,7 +25,7 @@ identify high-use regions and unfreed allocations.
 ## Progress
 
 - [x] Phase 0 - Investigation
-- [ ] Phase 1 - Allocation Tracking
+- [x] Phase 1 - Allocation Tracking
 - [ ] Phase 2 - Allocation Records
 - [ ] Phase 3 - Heap Statistics
 - [ ] Phase 4 - Allocation-Site Analysis
@@ -60,11 +60,35 @@ Allocation Record
 make
 ```
 
+## Phase 1 - Allocation Tracking
+
+Implemented a dynamic tracker for allocation and release events:
+
+- Register a non-NULL address after a successful allocation
+- Remove an address before freeing its allocation
+- Query whether an address is currently tracked
+- Query the number of active tracked allocations
+- Return explicit statuses for duplicate, unknown, and invalid events
+
+The tracker observes allocation events; it does not replace `malloc`/`free` or
+intercept allocations automatically. Register addresses after successful
+allocation and remove them before calling `free`. The demo uses real allocations
+and reports event counts. Allocation sizes and sites are planned for Phase 2.
+
 ## Run
 
 ```bash
 ./build/memprof
 ```
+
+## Test
+
+```bash
+make test
+```
+
+The tracker tests cover allocation/release lifecycle, repeated addresses,
+duplicate and unknown events, and invalid arguments.
 
 ## References
 
