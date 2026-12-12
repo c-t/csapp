@@ -8,6 +8,7 @@
 #define NUMALAB_SYSFS_NODE_DIRECTORY "/sys/devices/system/node"
 #define NUMALAB_PROC_STATUS_PATH "/proc/self/status"
 #define NUMALAB_MAX_BUFFER_SIZE (256U * 1024U * 1024U)
+#define NUMALAB_MAX_WORKLOAD_ITERATIONS 1000U
 
 typedef enum {
     NUMALAB_STATUS_OK = 0,
@@ -53,6 +54,8 @@ typedef struct {
     unsigned int node_id;
     bool policy_applied;
     bool touched;
+    bool placement_verified;
+    bool placement_matches;
 } numalab_buffer_t;
 
 typedef struct {
@@ -61,6 +64,13 @@ typedef struct {
     size_t pages_on_other_nodes;
     bool matches_requested_node;
 } numalab_placement_t;
+
+typedef struct {
+    uint64_t bytes_read;
+    uint64_t bytes_written;
+    uint64_t checksum;
+    size_t iterations;
+} numalab_workload_result_t;
 
 #define NUMALAB_AFFINITY_INITIALIZER {NULL, 0}
 
@@ -104,8 +114,11 @@ numalab_status_t numalab_buffer_bind_node(numalab_buffer_t *buffer,
 numalab_status_t numalab_buffer_touch(numalab_buffer_t *buffer,
                                       numalab_error_t *error);
 numalab_status_t numalab_buffer_verify_placement(
-    const numalab_buffer_t *buffer, numalab_placement_t *placement,
+    numalab_buffer_t *buffer, numalab_placement_t *placement,
     numalab_error_t *error);
+numalab_status_t numalab_buffer_run_streaming_workload(
+    numalab_buffer_t *buffer, size_t iterations,
+    numalab_workload_result_t *result, numalab_error_t *error);
 numalab_status_t numalab_buffer_destroy(numalab_buffer_t *buffer,
                                         numalab_error_t *error);
 const char *numalab_status_string(numalab_status_t status);

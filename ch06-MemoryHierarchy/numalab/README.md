@@ -18,7 +18,7 @@ the benchmark CPU's local NUMA node with memory placed on a different node.
 - [x] Phase 1 - NUMA Topology Discovery
 - [x] Phase 2 - CPU Affinity and Memory Policy
 - [x] Phase 3 - Memory Allocation and Placement Verification
-- [ ] Phase 4 - Local/Remote Memory Workload
+- [x] Phase 4 - Local/Remote Memory Workload
 - [ ] Phase 5 - Timing and Repeated Trials
 - [ ] Phase 6 - Comparative Analysis
 - [ ] Phase 7 - Reporting
@@ -95,6 +95,15 @@ The current host has one accessible NUMA node. Local placement can be queried
 when the kernel permits it, but a remote placement mismatch cannot be
 demonstrated on this host.
 
+## Phase 4: Local/Remote Memory Workload
+
+The streaming workload reads and updates every byte of the requested buffer in
+order for up to 1,000 iterations. It returns read/write byte counts and a
+checksum of the values read. It refuses to run until placement has been
+verified and all pages match the requested node. This provides identical work
+for future local and remote comparisons; timing and comparative analysis are
+left to later phases.
+
 ## Build and Run
 
 ```bash
@@ -104,9 +113,9 @@ make test
 make release
 ```
 
-Topology discovery, CPU affinity, memory policy, bounded allocation, and
-placement verification are implemented. The access workload and measurements
-are still pending.
+Topology discovery, CPU affinity, memory policy, bounded allocation, placement
+verification, and the sequential streaming workload are implemented. Timing
+and comparative analysis are still pending.
 
 ## References
 

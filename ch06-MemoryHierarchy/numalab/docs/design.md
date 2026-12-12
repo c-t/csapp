@@ -69,10 +69,15 @@ Implemented in Phase 3:
 
 ### Local/Remote Workload
 
-- Use the same CPU, buffer size, access pattern, and iteration count for both
-  placements.
-- Keep the working set configurable and make cache effects visible.
-- Verify workload output so the compiler cannot remove the measured accesses.
+Implemented in Phase 4:
+
+- Stream sequentially through every byte, reading and updating the buffer.
+- Bound iteration count and return logical read/write byte counts and a
+  checksum of read values.
+- Reject execution unless page placement was verified and matches the
+  requested node.
+- Reuse this identical access pattern for local and remote placements; timing
+  is left to Phase 5.
 
 ### Timing and Analysis
 
@@ -99,7 +104,7 @@ Phase 2 - CPU Affinity and Memory Policy (implemented)
 
 Phase 3 - Memory Allocation and Placement Verification (implemented)
 
-Phase 4 - Local/Remote Memory Workload
+Phase 4 - Local/Remote Memory Workload (implemented)
 
 Phase 5 - Timing and Repeated Trials
 

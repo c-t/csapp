@@ -1,5 +1,21 @@
 # NUMALab Development Notes
 
+## Phase 4
+
+Implemented a sequential read-modify-write pass over the requested buffer
+bytes. Iterations are capped at 1,000; results report logical bytes read and
+written and an accumulated checksum. The workload refuses to run unless
+placement was queried and every page matched the requested node.
+
+Tests check deterministic data updates, checksum and byte counts, iteration
+bounds, and rejection of unverified or mismatched placement.
+
+### Validation
+
+- `make -C ch06-MemoryHierarchy/numalab clean release` builds with strict C11
+  warnings and runs topology, control, buffer, and workload tests.
+- Timing and local-versus-remote comparison remain for later phases.
+
 ## Phase 3
 
 Implemented a zero-initialized buffer lifecycle: bounded anonymous mapping,

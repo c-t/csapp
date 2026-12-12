@@ -49,6 +49,10 @@ is accepted only when every queried page is on the requested node; permission
 or kernel restrictions prevent verification rather than producing a
 success-shaped result.
 
+Phase 4 uses a sequential read-modify-write pass over the buffer and records
+the logical transfer counts and checksum. The workload is shared by future
+local and remote trials and is gated on successful placement verification.
+
 ## Planned Experiment
 
 For a selected CPU on node A:

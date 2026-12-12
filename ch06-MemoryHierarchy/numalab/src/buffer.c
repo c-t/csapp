@@ -29,7 +29,8 @@ static bool buffer_is_empty(const numalab_buffer_t *buffer)
     return buffer->address == NULL && buffer->size == 0 &&
            buffer->mapped_size == 0 && buffer->page_size == 0 &&
            buffer->page_count == 0 && buffer->node_id == 0 &&
-           !buffer->policy_applied && !buffer->touched;
+           !buffer->policy_applied && !buffer->touched &&
+           !buffer->placement_verified && !buffer->placement_matches;
 }
 
 static bool buffer_has_valid_mapping(const numalab_buffer_t *buffer)
@@ -144,7 +145,7 @@ numalab_status_t numalab_buffer_touch(numalab_buffer_t *buffer,
 }
 
 numalab_status_t numalab_buffer_verify_placement(
-    const numalab_buffer_t *buffer, numalab_placement_t *placement,
+    numalab_buffer_t *buffer, numalab_placement_t *placement,
     numalab_error_t *error)
 {
     numalab_placement_t observed = {0};
@@ -161,6 +162,8 @@ numalab_status_t numalab_buffer_verify_placement(
         return fail(NUMALAB_STATUS_INVALID_ARGUMENT, error, EINVAL);
     }
     *placement = (numalab_placement_t){0};
+    buffer->placement_verified = false;
+    buffer->placement_matches = false;
     if (buffer->page_count > SIZE_MAX / sizeof(*pages) ||
         buffer->page_count > SIZE_MAX / sizeof(*page_status)) {
         return fail(NUMALAB_STATUS_OUT_OF_MEMORY, error, EOVERFLOW);
@@ -222,6 +225,8 @@ numalab_status_t numalab_buffer_verify_placement(
     observed.matches_requested_node =
         observed.pages_on_requested_node == observed.page_count;
     *placement = observed;
+    buffer->placement_verified = true;
+    buffer->placement_matches = observed.matches_requested_node;
     if (!observed.matches_requested_node) {
         return fail(NUMALAB_STATUS_PLACEMENT_MISMATCH, error, EXDEV);
     }
