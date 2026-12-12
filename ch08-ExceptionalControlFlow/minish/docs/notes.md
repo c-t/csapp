@@ -94,7 +94,19 @@ and completion of the reproducible demo.
 - Parser, executor, and built-in tests also pass with AddressSanitizer and
   UndefinedBehaviorSanitizer.
 
+## Phase 6
+
+Integrated the v1.0 CLI and release surface. `--help` documents invocation,
+`--version` reports the single `MINISH_VERSION` definition, and no options
+starts the shell. Unknown options and extra arguments fail with usage
+information. The release target verifies version/help output and invalid
+invocations in addition to the complete functional suite.
+
+### Validation
+
+- `make release` passes the strict build, unit tests, CLI checks, and demo
+  smoke test.
+
 ### Next phase
 
-Integrate documentation, CLI behavior, tests, and release checks for minish
-v1.0.
+minish v1.0 is ready.

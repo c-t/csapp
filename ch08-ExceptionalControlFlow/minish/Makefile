@@ -4,6 +4,7 @@ CFLAGS ?= -std=c11 -Wall -Wextra -Werror -pedantic -O2
 
 BUILD_DIR := build
 TARGET := $(BUILD_DIR)/minish
+VERSION_HEADER := include/minish.h
 TEST_TARGET := $(BUILD_DIR)/test_parser
 EXECUTOR_TEST_TARGET := $(BUILD_DIR)/test_executor
 BUILTIN_TEST_TARGET := $(BUILD_DIR)/test_builtins
@@ -17,7 +18,8 @@ $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
 $(TARGET): src/main.c src/parser.c src/executor.c src/builtins.c \
-		include/parser.h include/executor.h include/builtins.h | $(BUILD_DIR)
+		include/parser.h include/executor.h include/builtins.h \
+		$(VERSION_HEADER) | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) $(CFLAGS) src/main.c src/parser.c src/executor.c \
 		src/builtins.c -o $@
 
@@ -93,9 +95,20 @@ test: $(TEST_TARGET) $(EXECUTOR_TEST_TARGET) $(BUILTIN_TEST_TARGET) $(TARGET)
 	grep -Fq 'exited with status 1' $(BUILD_DIR)/demo-test.out
 	grep -Fq 'minish continues after a nonzero exit.' \
 		$(BUILD_DIR)/demo-test.out
+	./$(TARGET) --help > $(BUILD_DIR)/help-test.out
+	grep -Fq 'minish v1.0' $(BUILD_DIR)/help-test.out
+	grep -Fq 'Usage:' $(BUILD_DIR)/help-test.out
+	grep -Fq "Use the built-in 'help'" $(BUILD_DIR)/help-test.out
+	@version=`./$(TARGET) --version` && test "$$version" = "minish v1.0"
+	@if ./$(TARGET) --invalid >/dev/null 2>&1; then \
+		echo "Unknown minish option unexpectedly succeeded"; exit 1; \
+	fi
+	@if ./$(TARGET) unexpected extra >/dev/null 2>&1; then \
+		echo "Extra minish arguments unexpectedly succeeded"; exit 1; \
+	fi
 
 release: all test
-	@echo "minish Phase 5 checks passed"
+	@echo "minish v1.0 release checks passed"
 
 clean:
 	rm -rf $(BUILD_DIR)

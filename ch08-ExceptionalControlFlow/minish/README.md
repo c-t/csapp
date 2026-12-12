@@ -13,7 +13,7 @@ sequence.
 - [x] Phase 3 - Built-ins and lifecycle errors
 - [x] Phase 4 - Interactive behavior and demonstration
 - [x] Phase 5 - Parser and process tests
-- [ ] Phase 6 - minish v1.0
+- [x] Phase 6 - minish v1.0
 
 ## Proposed scope
 
@@ -87,3 +87,21 @@ make test
 `make test` covers parsing and cleanup, built-in validation, repeated
 foreground child execution, child exit/signal status, error recovery, and the
 demonstration input.
+
+## minish v1.0
+
+With no options, `build/minish` reads commands from standard input. The
+command-line options are:
+
+```text
+minish --help
+minish --version
+```
+
+Unknown options and extra arguments are rejected with a usage message. Build
+and verify the release with:
+
+```bash
+cd ch08-ExceptionalControlFlow/minish
+make release
+```

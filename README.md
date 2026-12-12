@@ -39,6 +39,11 @@ systems.
 - [transpose](ch06-MemoryHierarchy/transpose) — compare naive and blocked
   matrix transposition.
 
+### Chapter 8: Exceptional Control Flow
+
+- [minish](ch08-ExceptionalControlFlow/minish) — v1.0 foreground command
+  shell for exploring parsing, process creation, execution, and built-ins.
+
 ### Chapter 9: Virtual Memory
 
 - [AddrTx](ch09-VirtualMemory/addrtx) — decompose virtual addresses and inspect
