@@ -512,6 +512,8 @@ const char *memprof_status_string(memprof_status_t status)
         return "statistics overflow";
     case MEMPROF_STATUS_INVALID_STATE:
         return "tracker state is inconsistent";
+    case MEMPROF_STATUS_IO_ERROR:
+        return "report output error";
     }
 
     return "unknown status";

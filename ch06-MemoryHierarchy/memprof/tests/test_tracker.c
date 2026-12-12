@@ -371,6 +371,46 @@ static void test_snapshots(void)
     memprof_tracker_destroy(&tracker);
 }
 
+static void test_report_output(void)
+{
+    int released;
+    int active;
+    char output[4096];
+    size_t output_size;
+    FILE *stream = tmpfile();
+    memprof_tracker_t tracker;
+    memprof_snapshot_t snapshot;
+
+    assert(stream != NULL);
+    assert(memprof_tracker_init(&tracker) == MEMPROF_STATUS_OK);
+    assert(memprof_write_report(NULL, &tracker) ==
+           MEMPROF_STATUS_INVALID_ARGUMENT);
+    assert(memprof_write_report(stream, NULL) ==
+           MEMPROF_STATUS_INVALID_ARGUMENT);
+    assert(memprof_track_allocation(&tracker, &released, 16, "released") ==
+           MEMPROF_STATUS_OK);
+    assert(memprof_track_allocation(&tracker, &active, 32, "active") ==
+           MEMPROF_STATUS_OK);
+    assert(memprof_take_snapshot(&tracker, &snapshot) == MEMPROF_STATUS_OK);
+    assert(memprof_track_release(&tracker, &released) == MEMPROF_STATUS_OK);
+    assert(memprof_write_report(stream, &tracker) == MEMPROF_STATUS_OK);
+    assert(fflush(stream) == 0);
+    rewind(stream);
+    output_size = fread(output, 1, sizeof(output) - 1, stream);
+    assert(!ferror(stream));
+    output[output_size] = '\0';
+    assert(strstr(output, "MemProf Report") != NULL);
+    assert(strstr(output, "Heap Statistics") != NULL);
+    assert(strstr(output, "Allocation Site Analysis") != NULL);
+    assert(strstr(output, "Largest active site: active (32 bytes)") != NULL);
+    assert(strstr(output, "Outstanding Allocations (Potential Leaks)") != NULL);
+    assert(strstr(output, "Count: 1 | Bytes: 32") != NULL);
+    assert(strstr(output, "site=active") != NULL);
+    assert(strstr(output, "Heap Snapshots") != NULL);
+    assert(fclose(stream) == 0);
+    memprof_tracker_destroy(&tracker);
+}
+
 static void test_statistics_overflow(void)
 {
     int first;
@@ -414,6 +454,7 @@ int main(void)
     test_largest_site_tie();
     test_leak_detection();
     test_snapshots();
+    test_report_output();
     test_statistics_overflow();
     puts("test_tracker: PASS");
     return EXIT_SUCCESS;

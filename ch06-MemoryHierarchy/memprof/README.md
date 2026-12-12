@@ -31,7 +31,7 @@ identify high-use regions and unfreed allocations.
 - [x] Phase 4 - Allocation-Site Analysis
 - [x] Phase 5 - Leak Detection
 - [x] Phase 6 - Snapshots and Peak Usage
-- [ ] Phase 7 - Reporting
+- [x] Phase 7 - Reporting
 - [ ] Phase 8 - MemProf v1.0
 
 ## Planned Scope
@@ -126,6 +126,13 @@ within the snapshot interval. Each snapshot also records allocation count and
 requested bytes added since the prior snapshot. The first snapshot measures
 from tracker initialization. Snapshots can be queried by sequence.
 
+## Phase 7 - Reporting
+
+`memprof_write_report` writes one consolidated report to a caller-provided
+`FILE *`, including allocation history, heap statistics, site analysis,
+potential leaks, and snapshots. It returns explicit status codes for invalid
+inputs, inconsistent tracker data, and output errors.
+
 ## Run
 
 ```bash
@@ -141,7 +148,8 @@ make test
 The tracker tests cover allocation/release lifecycle, record metadata, copied
 site labels, site aggregation and ranking, repeated addresses, retained history,
 leak summaries and entries, snapshot deltas and interval peaks, capacity growth,
-snapshot history growth, duplicate and unknown events, and invalid arguments.
+snapshot history growth, report sections, duplicate and unknown events, and
+invalid arguments.
 
 ## References
 

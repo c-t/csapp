@@ -3,6 +3,7 @@
 
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdio.h>
 #include <stdint.h>
 
 typedef enum {
@@ -12,7 +13,8 @@ typedef enum {
     MEMPROF_STATUS_ADDRESS_NOT_TRACKED,
     MEMPROF_STATUS_OUT_OF_MEMORY,
     MEMPROF_STATUS_OVERFLOW,
-    MEMPROF_STATUS_INVALID_STATE
+    MEMPROF_STATUS_INVALID_STATE,
+    MEMPROF_STATUS_IO_ERROR
 } memprof_status_t;
 
 typedef struct {
@@ -103,6 +105,8 @@ memprof_status_t memprof_take_snapshot(memprof_tracker_t *tracker,
 size_t memprof_snapshot_count(const memprof_tracker_t *tracker);
 bool memprof_get_snapshot(const memprof_tracker_t *tracker, size_t index,
                           memprof_snapshot_t *snapshot);
+memprof_status_t memprof_write_report(FILE *stream,
+                                      const memprof_tracker_t *tracker);
 const char *memprof_status_string(memprof_status_t status);
 
 #endif

@@ -3,8 +3,8 @@ CFLAGS ?= -std=c11 -Wall -Wextra -Werror -pedantic -O2
 BUILD_DIR := build
 TARGET := $(BUILD_DIR)/memprof
 TEST_TARGET := $(BUILD_DIR)/test_tracker
-SOURCES := src/main.c src/tracker.c
-TEST_SOURCES := tests/test_tracker.c src/tracker.c
+SOURCES := src/main.c src/tracker.c src/report.c
+TEST_SOURCES := tests/test_tracker.c src/tracker.c src/report.c
 
 .PHONY: all test release clean
 

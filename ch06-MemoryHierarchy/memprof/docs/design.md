@@ -177,3 +177,11 @@ snapshot also records allocation and requested-byte deltas since the previous
 snapshot, the lifetime peak, and the interval peak. The first interval begins at
 tracker initialization; after taking a snapshot, the next interval starts at
 the current active-byte count. Indexed access preserves snapshot history.
+
+## Phase 7 Implementation
+
+`memprof_write_report` writes a consolidated report to a caller-owned `FILE *`.
+It includes allocation records, global heap statistics, per-site summaries,
+potential leaks, and snapshot history. Output failures and inconsistent tracker
+data are returned as explicit statuses; the function does not silently omit a
+failed section.

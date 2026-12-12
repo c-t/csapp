@@ -228,3 +228,11 @@ snapshot stores:
 The first snapshot measures totals from tracker initialization. The interval
 peak begins at current active bytes after every snapshot, so decreases followed
 by growth are captured without resetting the lifetime peak.
+
+## Phase 7 Findings
+
+A single report combines the retained allocation history with current
+statistics, site summaries, outstanding allocations, and snapshot timeline.
+Writing to a caller-provided stream keeps formatting reusable by the CLI and
+future consumers. Invalid inputs, inconsistent tracker state, and stream errors
+are surfaced through explicit return statuses.

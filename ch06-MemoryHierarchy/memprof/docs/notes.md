@@ -181,3 +181,23 @@ Run:
 make test
 make release
 ```
+
+## Phase 7 Completion Notes
+
+### Accomplishments
+
+- Added a reusable report writer targeting a caller-provided `FILE *`.
+- Consolidated allocation records, heap metrics, site analysis, potential leaks,
+  and snapshots into one report.
+- Moved report formatting out of the demo and into `src/report.c`.
+- Added explicit handling for output errors and inconsistent tracker state.
+- Added report-content tests using a temporary stream.
+
+### Validation
+
+Run:
+
+```bash
+make test
+make release
+```
