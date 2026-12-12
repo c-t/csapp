@@ -16,7 +16,27 @@ excluded from the first release.
 - The later `jobctl` tool owns job-control experiments.
 - Implementation and build instructions begin in Phase 1.
 
+## Phase 1
+
+Implemented a line-oriented input loop and parser-only CLI. It prints parsed
+arguments in an escaped form and does not execute commands.
+
+### Parser behavior
+
+- Splits on spaces and tabs outside quotes.
+- Allows single- and double-quoted segments to be combined with unquoted text.
+- Preserves empty quoted arguments.
+- Treats backslash as escaping the next character outside single quotes.
+- Reports unmatched quotes and trailing escapes, then continues with the next
+  input line.
+- Ignores empty lines and whitespace-only input.
+
+### Validation
+
+- Added unit tests for whitespace, token boundaries, quote concatenation,
+  empty arguments, escapes, malformed input, null termination, and cleanup.
+- Added a CLI smoke test for parsed output and recovery after a quoting error.
+
 ### Next phase
 
-Implement the input loop and command parser, with tests for quoting and
-malformed input.
+Implement foreground command execution with `fork`, `execvp`, and `waitpid`.

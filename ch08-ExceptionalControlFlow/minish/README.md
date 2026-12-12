@@ -8,11 +8,11 @@ sequence.
 ## Progress
 
 - [x] Phase 0 - Investigation and design boundaries
-- [ ] Phase 1 - Input loop and command parsing
+- [x] Phase 1 - Input loop and command parsing
 - [ ] Phase 2 - Foreground command execution
 - [ ] Phase 3 - Built-ins and lifecycle errors
 - [ ] Phase 4 - Interactive behavior and demonstration
-- [ ] Phase 5 - Concurrency and process tests
+- [ ] Phase 5 - Parser and process tests
 - [ ] Phase 6 - minish v1.0
 
 ## Proposed scope
@@ -30,5 +30,20 @@ behavior.
 See the [investigation](docs/investigations.md), [design](docs/design.md),
 and [phase notes](docs/notes.md).
 
-Implementation has not started yet. Build and run instructions will be added
-with the first executable phase.
+## Phase 1: parse-only shell
+
+Phase 1 reads one line at a time, tokenizes arguments, and displays the parsed
+argument vector. It does not execute commands yet. Use a terminal for the
+prompt and phase notice, or pipe lines in for non-interactive testing.
+
+```bash
+cd ch08-ExceptionalControlFlow/minish
+make
+make run
+make test
+```
+
+Parsing splits on unquoted spaces and tabs, supports adjacent quoted and
+unquoted text, preserves empty quoted arguments, and treats backslash as an
+escape outside single quotes. Unmatched quotes and trailing escapes are
+reported, and the input loop continues.
