@@ -34,7 +34,7 @@ Implemented a line-oriented input loop and tokenizer.
 
 - Added unit tests for whitespace, token boundaries, quote concatenation,
   empty arguments, escapes, malformed input, null termination, and cleanup.
-- Added a CLI smoke test for parsed output and recovery after a quoting error.
+- Added parser error recovery to the CLI tests.
 
 ## Phase 2
 
@@ -52,7 +52,20 @@ command's status, mapping signal termination to 128 plus the signal number.
 - Added a CLI test proving a missing command and a nonzero exit do not prevent
   the next command from running.
 
+## Phase 3
+
+Implemented parent-process built-ins: `cd [directory]` (defaulting to
+`$HOME`), `exit [status]` (0-255, defaulting to the last status), and `help`.
+Invalid usage and `cd` errors report a nonzero command status but leave the
+input loop active. Parser errors set status 2; EOF returns the latest command
+status. `exit` frees parsed command storage before leaving the loop.
+
+### Validation
+
+- Added built-in dispatch and exit-status tests.
+- Added CLI checks for parent-directory changes, `$HOME`, help output, failed
+  `cd`, invalid `exit` arguments, and no processing after `exit`.
+
 ### Next phase
 
-Implement `cd`, `exit`, and `help` in the shell process, with lifecycle error
-handling.
+Improve interactive guidance and provide a reproducible demonstration.

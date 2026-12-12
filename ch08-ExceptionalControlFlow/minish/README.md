@@ -10,7 +10,7 @@ sequence.
 - [x] Phase 0 - Investigation and design boundaries
 - [x] Phase 1 - Input loop and command parsing
 - [x] Phase 2 - Foreground command execution
-- [ ] Phase 3 - Built-ins and lifecycle errors
+- [x] Phase 3 - Built-ins and lifecycle errors
 - [ ] Phase 4 - Interactive behavior and demonstration
 - [ ] Phase 5 - Parser and process tests
 - [ ] Phase 6 - minish v1.0
@@ -42,8 +42,16 @@ Malformed quoting is reported without ending the input loop.
 Parsed commands now run as foreground child processes. `minish` uses
 `fork`/`execvp`/`waitpid`, reports each child's exit status or terminating
 signal, and continues after command-not-found and nonzero-exit results. On
-EOF, its exit status is the last command's status. The interactive banner
-reminds users that built-ins arrive in Phase 3; use Ctrl-D to exit for now.
+EOF, its exit status is the last command's status.
+
+## Phase 3: built-ins and lifecycle
+
+The built-ins `cd`, `exit`, and `help` now run in the shell process.
+`cd [directory]` changes the shell's working directory; bare `cd` uses
+`$HOME`. `exit [status]` accepts decimal digits from 0 through 255 and
+defaults to the most recent command status. Invalid arguments are reported
+without terminating the shell. The interactive banner points users to
+`help`; Ctrl-D also exits.
 
 ```bash
 cd ch08-ExceptionalControlFlow/minish

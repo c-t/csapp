@@ -15,6 +15,8 @@ wait for it, and report its result.
 - Ignore empty lines and report malformed quoting without terminating the
   shell.
 - Dispatch `cd`, `exit`, and `help` in the shell process.
+- Let `cd` accept an optional directory (defaulting to `HOME`) and `exit`
+  accept an optional status from 0 through 255 (defaulting to the last status).
 - Run other commands with `fork`, `execvp`, and `waitpid`.
 - Return to the prompt after a foreground command exits or fails.
 - Treat EOF as a normal request to exit.
@@ -41,7 +43,7 @@ for job-control behavior.
    status reporting, and command-not-found handling. Complete. The shell
    returns the last foreground command's exit status at EOF.
 4. **Phase 3 - Built-ins and lifecycle**: implement `cd`, `exit`, `help`,
-   EOF handling, and cleanup/error paths.
+   EOF handling, and cleanup/error paths. Complete.
 5. **Phase 4 - Interactive behavior**: add a clear prompt, usage guidance,
    and a small reproducible demonstration.
 6. **Phase 5 - Tests**: cover parsing, built-ins, successful and failed

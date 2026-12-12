@@ -1,5 +1,6 @@
 #define _POSIX_C_SOURCE 200809L
 
+#include "builtins.h"
 #include "executor.h"
 #include "parser.h"
 
@@ -17,7 +18,7 @@ int main(void)
     int exit_status = EXIT_SUCCESS;
 
     if (interactive &&
-        puts("minish Phase 2: foreground commands only; press Ctrl-D to exit.")
+        puts("minish Phase 3: type help for commands; use exit or Ctrl-D.")
             == EOF) {
         perror("minish: startup message");
         free(line);
@@ -27,6 +28,7 @@ int main(void)
     for (;;) {
         minish_command command = {0, NULL};
         minish_parse_status parse_status;
+        minish_builtin_result builtin_result;
         int command_status;
 
         if (interactive) {
@@ -60,6 +62,23 @@ int main(void)
                     minish_parse_status_message(parse_status));
             if (parse_status == MINISH_PARSE_OUT_OF_MEMORY) {
                 exit_status = EXIT_FAILURE;
+                break;
+            }
+            exit_status = 2;
+            continue;
+        }
+
+        if (minish_run_builtin(&command, exit_status, &builtin_result) != 0) {
+            perror("minish: built-in");
+            minish_command_free(&command);
+            exit_status = EXIT_FAILURE;
+            break;
+        }
+        if (builtin_result.handled) {
+            exit_status = builtin_result.command_status;
+            minish_command_free(&command);
+            if (builtin_result.exit_requested) {
+                exit_status = builtin_result.exit_status;
                 break;
             }
             continue;
