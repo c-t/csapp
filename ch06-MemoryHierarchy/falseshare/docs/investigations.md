@@ -1,5 +1,19 @@
 # FalseShare Phase 0 Investigation
 
+## Phase 6: Comparative Analysis Findings
+
+- Throughput uses the total updates across all workers divided by median
+  elapsed time; it is therefore comparable across configurations with
+  different worker counts.
+- Padded speedup is defined as packed median time divided by padded median
+  time, making values above 1 indicate a faster padded measurement.
+- Scaling efficiency uses the matching layout's single-worker throughput as
+  its baseline and is intentionally not capped at 100%.
+- Zero-duration measurements cannot produce meaningful ratios and are returned
+  as analysis errors rather than silently substituted values.
+- Derived metrics are descriptive only; system load, scheduling, cache
+  topology, and thread lifecycle overhead can affect them.
+
 ## Phase 5: Scaling and Repeated-Trial Findings
 
 - Per-worker-count medians reduce sensitivity to isolated noisy samples; they

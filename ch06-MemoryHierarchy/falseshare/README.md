@@ -34,7 +34,7 @@ coherence protocol transfers ownership of the shared line between cores.
 - [x] Phase 3 - Padded Counter Workload
 - [x] Phase 4 - Timing and Benchmark Engine
 - [x] Phase 5 - Thread Scaling and Repeated Trials
-- [ ] Phase 6 - Comparative Analysis
+- [x] Phase 6 - Comparative Analysis
 - [ ] Phase 7 - Reporting
 - [ ] Phase 8 - FalseShare v1.0
 
@@ -112,6 +112,17 @@ and worker count; for an even trial count, the median is the integer average of
 the two middle samples. The demo uses worker counts 1, 2, and 4 with five
 trials. Its measurements include allocation and thread lifecycle costs and are
 not guaranteed to favor either layout.
+
+## Phase 6: Comparative Analysis
+
+The analysis consumes Phase 5 median measurements and requires a one-worker
+baseline. For each configuration it reports packed and padded throughput
+(total worker increments per second), padded speedup (`packed median / padded
+median`, so values above 1 favor padding), and each layout's scaling efficiency
+relative to its one-worker throughput. Efficiency is not capped, so observed
+superlinear values remain visible. Zero-duration medians are rejected because
+the derived ratios would be undefined. These metrics describe the measured
+machine and run; they are not claims that padding always improves performance.
 
 ## Build
 

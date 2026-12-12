@@ -4,7 +4,8 @@ THREAD_FLAGS := -pthread
 BUILD_DIR := build
 TARGET := $(BUILD_DIR)/falseshare
 TEST_TARGET := $(BUILD_DIR)/test_workload
-SOURCES := src/main.c src/workload.c src/packed.c src/padded.c src/benchmark.c
+SOURCES := src/main.c src/workload.c src/packed.c src/padded.c \
+	src/benchmark.c src/analysis.c
 TEST_SOURCES := tests/test_workload.c src/workload.c
 PACKED_TEST_TARGET := $(BUILD_DIR)/test_packed
 PACKED_TEST_SOURCES := tests/test_packed.c src/workload.c src/packed.c
@@ -13,6 +14,8 @@ PADDED_TEST_SOURCES := tests/test_padded.c src/workload.c src/padded.c
 BENCHMARK_TEST_TARGET := $(BUILD_DIR)/test_benchmark
 BENCHMARK_TEST_SOURCES := tests/test_benchmark.c src/workload.c src/packed.c \
 	src/padded.c src/benchmark.c
+ANALYSIS_TEST_TARGET := $(BUILD_DIR)/test_analysis
+ANALYSIS_TEST_SOURCES := tests/test_analysis.c src/workload.c src/analysis.c
 
 .PHONY: all test release clean
 
@@ -36,11 +39,15 @@ $(PADDED_TEST_TARGET): $(PADDED_TEST_SOURCES) include/falseshare.h | $(BUILD_DIR
 $(BENCHMARK_TEST_TARGET): $(BENCHMARK_TEST_SOURCES) include/falseshare.h | $(BUILD_DIR)
 	$(CC) $(CFLAGS) $(THREAD_FLAGS) $(BENCHMARK_TEST_SOURCES) -o $@
 
-test: $(TEST_TARGET) $(PACKED_TEST_TARGET) $(PADDED_TEST_TARGET) $(BENCHMARK_TEST_TARGET)
+$(ANALYSIS_TEST_TARGET): $(ANALYSIS_TEST_SOURCES) include/falseshare.h | $(BUILD_DIR)
+	$(CC) $(CFLAGS) $(THREAD_FLAGS) $(ANALYSIS_TEST_SOURCES) -o $@
+
+test: $(TEST_TARGET) $(PACKED_TEST_TARGET) $(PADDED_TEST_TARGET) $(BENCHMARK_TEST_TARGET) $(ANALYSIS_TEST_TARGET)
 	./$(TEST_TARGET)
 	./$(PACKED_TEST_TARGET)
 	./$(PADDED_TEST_TARGET)
 	./$(BENCHMARK_TEST_TARGET)
+	./$(ANALYSIS_TEST_TARGET)
 
 release: all test
 	./$(TARGET)

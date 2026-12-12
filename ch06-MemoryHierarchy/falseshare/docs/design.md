@@ -105,6 +105,18 @@ The demo exercises worker counts 1, 2, and 4 with five trials. Result summaries
 remain independent per worker count; comparative analysis is deferred to Phase
 6.
 
+### Comparative Analysis
+
+Implemented in Phase 6 over the Phase 5 medians:
+
+- Computes packed and padded total-update throughput for each worker count.
+- Computes padded speedup as packed median time divided by padded median time.
+- Computes per-layout scaling efficiency relative to the single-worker
+  throughput; the analysis requires a one-worker result as its baseline.
+- Rejects zero-duration medians rather than producing undefined ratios.
+- Preserves measured results without capping superlinear efficiencies or
+  assuming that padding wins.
+
 ### Correctness Validation
 
 Responsibilities:
@@ -112,15 +124,6 @@ Responsibilities:
 - Check every worker's final counter
 - Detect incomplete workload execution
 - Keep correctness failures separate from performance results
-
-### Comparative Analysis
-
-Responsibilities:
-
-- Compare packed and padded timings
-- Calculate throughput and relative speedup
-- Compare results across thread counts
-- Avoid assuming a particular result in advance
 
 ### Reporting
 

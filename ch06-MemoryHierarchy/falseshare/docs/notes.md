@@ -1,5 +1,17 @@
 # FalseShare Development Notes
 
+## Phase 6
+
+Added analysis for per-layout update throughput, padded-vs-packed speedup, and
+scaling efficiency relative to the single-worker baseline. The demo now
+displays these metrics alongside the medians. Added deterministic tests for the
+calculation formulas and invalid/zero-time inputs.
+
+Validation:
+
+- `make clean && make release` builds with strict C11 warnings, runs all five
+  test executables, and exercises the analysis demo.
+
 ## Phase 5
 
 Added repeated-trial scaling across caller-provided worker-count configurations.

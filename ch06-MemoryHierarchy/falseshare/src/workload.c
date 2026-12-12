@@ -255,6 +255,8 @@ const char *falseshare_status_string(falseshare_status_t status)
         return "monotonic clock error";
     case FALSESHARE_STATUS_VALIDATION_ERROR:
         return "workload result validation failed";
+    case FALSESHARE_STATUS_ANALYSIS_ERROR:
+        return "comparative analysis failed";
     }
 
     return "unknown status";

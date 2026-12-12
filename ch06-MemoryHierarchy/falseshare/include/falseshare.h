@@ -13,7 +13,8 @@ typedef enum {
     FALSESHARE_STATUS_THREAD_ERROR,
     FALSESHARE_STATUS_WORKER_ERROR,
     FALSESHARE_STATUS_CLOCK_ERROR,
-    FALSESHARE_STATUS_VALIDATION_ERROR
+    FALSESHARE_STATUS_VALIDATION_ERROR,
+    FALSESHARE_STATUS_ANALYSIS_ERROR
 } falseshare_status_t;
 
 typedef struct {
@@ -33,6 +34,17 @@ typedef struct {
     uint64_t packed_median_ns;
     uint64_t padded_median_ns;
 } falseshare_scaling_result_t;
+
+typedef struct {
+    size_t worker_count;
+    uint64_t packed_median_ns;
+    uint64_t padded_median_ns;
+    long double packed_updates_per_second;
+    long double padded_updates_per_second;
+    long double padded_speedup;
+    long double packed_scaling_efficiency;
+    long double padded_scaling_efficiency;
+} falseshare_analysis_result_t;
 
 typedef int (*falseshare_worker_fn)(size_t worker_index, void *context);
 
@@ -59,6 +71,11 @@ falseshare_status_t falseshare_benchmark_scaling(
     const size_t *worker_counts, size_t worker_count_count,
     uint64_t iterations, size_t trial_count,
     falseshare_scaling_result_t *results, falseshare_error_t *error);
+/* measurements and results must each hold result_count entries. */
+falseshare_status_t falseshare_analyze_scaling(
+    const falseshare_scaling_result_t *measurements, size_t result_count,
+    uint64_t iterations, falseshare_analysis_result_t *results,
+    falseshare_error_t *error);
 const char *falseshare_status_string(falseshare_status_t status);
 
 #endif
