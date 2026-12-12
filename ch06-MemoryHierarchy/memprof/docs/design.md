@@ -160,3 +160,12 @@ record at that site; the tracker owns the label until destruction.
 Ties retain first-seen order. A site with active zero-byte allocations is still
 eligible; if no site has active allocations, the largest-site query returns
 false.
+
+## Phase 5 Implementation
+
+`memprof_get_leak_summary` snapshots the active allocation count and bytes.
+`memprof_get_leak_record` enumerates active records in allocation-sequence
+order, allowing callers to inspect each outstanding address, size, and site.
+The tracker treats these as potential leaks; ownership intent is outside the
+event data it receives. The demo reports the snapshot before explicitly
+cleaning up its sample allocations.

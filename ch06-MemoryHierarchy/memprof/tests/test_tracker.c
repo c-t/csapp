@@ -145,6 +145,7 @@ static void test_invalid_and_duplicate_events(void)
     memprof_tracker_t tracker;
     memprof_heap_stats_t stats;
     memprof_site_stats_t site_stats;
+    memprof_leak_summary_t leak_summary;
 
     assert(memprof_tracker_init(NULL) == MEMPROF_STATUS_INVALID_ARGUMENT);
     assert(memprof_tracker_init(&tracker) == MEMPROF_STATUS_OK);
@@ -154,6 +155,9 @@ static void test_invalid_and_duplicate_events(void)
     assert(!memprof_get_site_stats(&tracker, 0,
                                    &(memprof_site_stats_t){0}));
     assert(!memprof_get_largest_active_site(&tracker, &site_stats));
+    assert(!memprof_get_leak_summary(NULL, &leak_summary));
+    assert(!memprof_get_leak_summary(&tracker, NULL));
+    assert(!memprof_get_leak_record(&tracker, 0, NULL));
     assert(memprof_track_allocation(NULL, &allocation, 1, "test") ==
            MEMPROF_STATUS_INVALID_ARGUMENT);
     assert(memprof_track_allocation(&tracker, NULL, 1, "test") ==
@@ -258,6 +262,48 @@ static void test_largest_site_tie(void)
     memprof_tracker_destroy(&tracker);
 }
 
+static void test_leak_detection(void)
+{
+    int released;
+    int outstanding;
+    int zero_size;
+    memprof_tracker_t tracker;
+    memprof_leak_summary_t summary;
+    memprof_allocation_record_t record;
+
+    assert(memprof_tracker_init(&tracker) == MEMPROF_STATUS_OK);
+    assert(memprof_track_allocation(&tracker, &released, 64, "temporary") ==
+           MEMPROF_STATUS_OK);
+    assert(memprof_track_allocation(&tracker, &outstanding, 128, "buffer") ==
+           MEMPROF_STATUS_OK);
+    assert(memprof_track_allocation(&tracker, &zero_size, 0, "empty") ==
+           MEMPROF_STATUS_OK);
+    assert(memprof_track_release(&tracker, &released) == MEMPROF_STATUS_OK);
+
+    assert(memprof_get_leak_summary(&tracker, &summary));
+    assert(summary.outstanding_allocations == 2);
+    assert(summary.outstanding_bytes == 128);
+    assert(memprof_get_leak_record(&tracker, 0, &record));
+    assert(record.address == (uintptr_t)&outstanding);
+    assert(record.size == 128);
+    assert(strcmp(record.site, "buffer") == 0);
+    assert(record.active);
+    assert(memprof_get_leak_record(&tracker, 1, &record));
+    assert(record.address == (uintptr_t)&zero_size);
+    assert(record.size == 0);
+    assert(strcmp(record.site, "empty") == 0);
+    assert(record.active);
+    assert(!memprof_get_leak_record(&tracker, 2, &record));
+
+    assert(memprof_track_release(&tracker, &outstanding) == MEMPROF_STATUS_OK);
+    assert(memprof_track_release(&tracker, &zero_size) == MEMPROF_STATUS_OK);
+    assert(memprof_get_leak_summary(&tracker, &summary));
+    assert(summary.outstanding_allocations == 0);
+    assert(summary.outstanding_bytes == 0);
+    assert(!memprof_get_leak_record(&tracker, 0, &record));
+    memprof_tracker_destroy(&tracker);
+}
+
 static void test_statistics_overflow(void)
 {
     int first;
@@ -299,6 +345,7 @@ int main(void)
     test_invalid_and_duplicate_events();
     test_tracker_growth();
     test_largest_site_tie();
+    test_leak_detection();
     test_statistics_overflow();
     puts("test_tracker: PASS");
     return EXIT_SUCCESS;

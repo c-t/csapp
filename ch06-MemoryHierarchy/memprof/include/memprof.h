@@ -44,6 +44,11 @@ typedef struct {
 } memprof_site_stats_t;
 
 typedef struct {
+    size_t outstanding_allocations;
+    size_t outstanding_bytes;
+} memprof_leak_summary_t;
+
+typedef struct {
     memprof_allocation_record_t *records;
     size_t record_count;
     size_t record_capacity;
@@ -76,6 +81,11 @@ bool memprof_get_site_stats(const memprof_tracker_t *tracker, size_t index,
                             memprof_site_stats_t *stats);
 bool memprof_get_largest_active_site(const memprof_tracker_t *tracker,
                                      memprof_site_stats_t *stats);
+bool memprof_get_leak_summary(const memprof_tracker_t *tracker,
+                              memprof_leak_summary_t *summary);
+/* Enumerates active records in allocation sequence order. */
+bool memprof_get_leak_record(const memprof_tracker_t *tracker, size_t index,
+                             memprof_allocation_record_t *record);
 const char *memprof_status_string(memprof_status_t status);
 
 #endif

@@ -201,3 +201,16 @@ first appearance and reports, per site:
 
 The largest-active-site query ranks by current active bytes and resolves ties
 using first-seen order. Site labels are matched exactly and case-sensitively.
+
+## Phase 5 Findings
+
+An allocation still marked active at the end of a profiling interval is
+outstanding, but it is not necessarily a leak: the program may intentionally
+retain it. MemProf therefore reports potential leaks from available event data:
+
+- Outstanding allocation count and total bytes
+- Each active allocation's address, size, site, and sequence
+- Active allocations in original allocation order
+
+The demo captures this summary before cleanup, while callers can release
+allocations and query again to confirm the outstanding count returns to zero.

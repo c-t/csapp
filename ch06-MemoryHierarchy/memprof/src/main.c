@@ -89,6 +89,35 @@ static int print_site_stats(const memprof_tracker_t *tracker)
     return 0;
 }
 
+static int print_leaks(const memprof_tracker_t *tracker)
+{
+    memprof_leak_summary_t summary;
+    size_t index;
+
+    if (!memprof_get_leak_summary(tracker, &summary)) {
+        fprintf(stderr, "Unable to read leak summary\n");
+        return -1;
+    }
+
+    puts("\nOutstanding Allocations (Potential Leaks)");
+    printf("Count: %zu | Bytes: %zu\n", summary.outstanding_allocations,
+           summary.outstanding_bytes);
+    for (index = 0; index < summary.outstanding_allocations; ++index) {
+        memprof_allocation_record_t record;
+
+        if (!memprof_get_leak_record(tracker, index, &record)) {
+            fprintf(stderr, "Unable to read outstanding allocation %zu\n",
+                    index);
+            return -1;
+        }
+
+        printf("#%zu 0x%" PRIxPTR " | %zu bytes | site=%s\n",
+               record.sequence, record.address, record.size, record.site);
+    }
+
+    return 0;
+}
+
 int main(void)
 {
     const size_t allocation_sizes[] = {128, 256, 64};
@@ -152,7 +181,7 @@ int main(void)
     allocations[1] = NULL;
 
     if (print_records(&tracker) != 0 || print_heap_stats(&tracker) != 0 ||
-        print_site_stats(&tracker) != 0) {
+        print_site_stats(&tracker) != 0 || print_leaks(&tracker) != 0) {
         release_all(&tracker, allocations,
                     sizeof(allocations) / sizeof(allocations[0]));
         memprof_tracker_destroy(&tracker);

@@ -29,7 +29,7 @@ identify high-use regions and unfreed allocations.
 - [x] Phase 2 - Allocation Records
 - [x] Phase 3 - Heap Statistics
 - [x] Phase 4 - Allocation-Site Analysis
-- [ ] Phase 5 - Leak Detection
+- [x] Phase 5 - Leak Detection
 - [ ] Phase 6 - Snapshots and Peak Usage
 - [ ] Phase 7 - Reporting
 - [ ] Phase 8 - MemProf v1.0
@@ -110,6 +110,14 @@ requested, bytes currently active, and bytes released. Site summaries preserve
 first-seen order, and the tracker can identify the site with the most active
 bytes. Site labels use exact, case-sensitive string matching.
 
+## Phase 5 - Leak Detection
+
+The tracker can summarize and enumerate allocations still active at a profiling
+snapshot. The summary includes outstanding allocation count and bytes; each
+entry includes its address, size, site, and sequence. These are potential leaks:
+the tracker observes explicit allocation/release events but cannot determine
+whether an outstanding allocation is intentionally retained.
+
 ## Run
 
 ```bash
@@ -124,7 +132,8 @@ make test
 
 The tracker tests cover allocation/release lifecycle, record metadata, copied
 site labels, site aggregation and ranking, repeated addresses, retained history,
-capacity growth, duplicate and unknown events, and invalid arguments.
+leak summaries and entries, capacity growth, duplicate and unknown events, and
+invalid arguments.
 
 ## References
 

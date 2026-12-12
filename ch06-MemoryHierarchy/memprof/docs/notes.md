@@ -141,3 +141,22 @@ Run:
 make test
 make release
 ```
+
+## Phase 5 Completion Notes
+
+### Accomplishments
+
+- Added outstanding-allocation count and byte summaries.
+- Added indexed enumeration of active allocations in sequence order.
+- Included address, size, site, and sequence in leak entries.
+- Updated the demo to report potential leaks before its cleanup pass.
+- Added tests for released, active, and zero-byte outstanding allocations.
+
+### Validation
+
+Run:
+
+```bash
+make test
+make release
+```

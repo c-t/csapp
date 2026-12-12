@@ -353,6 +353,43 @@ bool memprof_get_largest_active_site(const memprof_tracker_t *tracker,
     return true;
 }
 
+bool memprof_get_leak_summary(const memprof_tracker_t *tracker,
+                              memprof_leak_summary_t *summary)
+{
+    if (tracker == NULL || summary == NULL) {
+        return false;
+    }
+
+    summary->outstanding_allocations = tracker->stats.active_allocations;
+    summary->outstanding_bytes = tracker->stats.active_bytes;
+    return true;
+}
+
+bool memprof_get_leak_record(const memprof_tracker_t *tracker, size_t index,
+                             memprof_allocation_record_t *record)
+{
+    size_t record_index;
+    size_t leak_index = 0;
+
+    if (tracker == NULL || record == NULL) {
+        return false;
+    }
+
+    for (record_index = 0; record_index < tracker->record_count;
+         ++record_index) {
+        if (!tracker->records[record_index].active) {
+            continue;
+        }
+        if (leak_index == index) {
+            *record = tracker->records[record_index];
+            return true;
+        }
+        ++leak_index;
+    }
+
+    return false;
+}
+
 const char *memprof_status_string(memprof_status_t status)
 {
     switch (status) {
