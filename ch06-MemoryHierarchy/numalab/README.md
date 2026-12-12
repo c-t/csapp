@@ -22,7 +22,7 @@ the benchmark CPU's local NUMA node with memory placed on a different node.
 - [x] Phase 5 - Timing and Repeated Trials
 - [x] Phase 6 - Comparative Analysis
 - [x] Phase 7 - Reporting
-- [ ] Phase 8 - NUMALab v1.0
+- [x] Phase 8 - NUMALab v1.0
 
 ## Experiment Model
 
@@ -140,14 +140,22 @@ in Phase 8.
 ```bash
 make
 ./build/numalab
+./build/numalab demo
+./build/numalab help
+./build/numalab topology
+./build/numalab version
+./build/numalab benchmark --size 8388608 --iterations 1 --warmups 1 --trials 5
 make test
 make release
 ```
 
-Topology discovery, CPU affinity, memory policy, bounded allocation, placement
-verification, the sequential streaming workload, and repeated-trial timing
-and local/remote comparative analysis are implemented, along with reporting.
-The v1.0 command-line interface is still pending.
+With no command, NUMALab runs the default benchmark. Options include buffer
+size in bytes, workload iterations, warmups, measured trials, source CPU, and
+remote memory node. The CLI bounds the combined read/write transfer to 8 GiB
+per run. `version` prints the v1.0 release; `topology` prints discovered
+resources. Benchmark and report output explicitly mark unsupported or
+unavailable cases. This host has one NUMA node and rejects `mbind`, so it
+cannot produce a local/remote performance comparison.
 
 ## References
 

@@ -69,7 +69,29 @@ run: all
 	./$(TARGET)
 
 release: all test
-	./$(TARGET)
+	./$(TARGET) version
+	./$(TARGET) help
+	./$(TARGET) topology >/dev/null
+	./$(TARGET) benchmark --size 4096 --iterations 1 --warmups 0 --trials 1 >/dev/null
+	./$(TARGET) --size 4096 --iterations 1 --warmups 0 --trials 1 >/dev/null
+	./$(TARGET) >/dev/null
+	@if ./$(TARGET) unknown >/dev/null 2>&1; then \
+		echo "Invalid command unexpectedly succeeded"; \
+		exit 1; \
+	fi
+	@if ./$(TARGET) benchmark --trials 0 >/dev/null 2>&1; then \
+		echo "Invalid benchmark options unexpectedly succeeded"; \
+		exit 1; \
+	fi
+	@if ./$(TARGET) benchmark --cpu 4294967295 >/dev/null 2>&1; then \
+		echo "Disallowed CPU unexpectedly succeeded"; \
+		exit 1; \
+	fi
+	@if ./$(TARGET) benchmark --size 268435456 --iterations 1000 \
+		--warmups 10 --trials 100 >/dev/null 2>&1; then \
+		echo "Unbounded total transfer unexpectedly succeeded"; \
+		exit 1; \
+	fi
 
 clean:
 	rm -rf $(BUILD_DIR)

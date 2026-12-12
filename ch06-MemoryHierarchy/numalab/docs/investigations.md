@@ -65,6 +65,10 @@ Phase 7 formats those results alongside source CPU/node, target memory node,
 placement verification, trial settings, and explicit unavailable/error
 statuses. It also reports when a comparison could not be made.
 
+Phase 8 wires the experiment into the `benchmark`, `topology`, `help`, and
+`version` commands, while keeping parameter bounds and NUMA system failures
+visible in the report.
+
 ## Planned Experiment
 
 For a selected CPU on node A:

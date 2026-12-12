@@ -1,5 +1,22 @@
 # NUMALab Development Notes
 
+## Phase 8
+
+Integrated topology discovery, CPU affinity, bound buffer allocation,
+placement verification, streaming workload, repeated timing, analysis, and
+reporting into the v1.0 CLI. Commands include default/explicit benchmark,
+topology, help, and version; benchmark parameters are range-checked before
+execution. Unavailable NUMA operations are reported rather than silently
+substituted.
+
+### Validation
+
+- `make -C ch06-MemoryHierarchy/numalab clean release` builds with strict C11
+  warnings, runs all unit tests, checks CLI modes and rejects invalid commands
+  and option ranges.
+- The default benchmark reports the local `mbind` failure and unavailable
+  remote case on this single-node host.
+
 ## Phase 7
 
 Implemented report formatting for verified local/remote benchmark cases and

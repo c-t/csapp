@@ -129,7 +129,7 @@ Phase 6 - Comparative Analysis (implemented)
 
 Phase 7 - Reporting (implemented)
 
-Phase 8 - NUMALab v1.0
+Phase 8 - NUMALab v1.0 (implemented)
 
 ## Design Boundaries
 
