@@ -16,7 +16,7 @@ the benchmark CPU's local NUMA node with memory placed on a different node.
 
 - [x] Phase 0 - Investigation and Design
 - [x] Phase 1 - NUMA Topology Discovery
-- [ ] Phase 2 - CPU Affinity and Memory Policy
+- [x] Phase 2 - CPU Affinity and Memory Policy
 - [ ] Phase 3 - Memory Allocation and Placement Verification
 - [ ] Phase 4 - Local/Remote Memory Workload
 - [ ] Phase 5 - Timing and Repeated Trials
@@ -69,6 +69,18 @@ topology fixtures. The demo reads the host defaults and reports whether a
 remote memory candidate is visible. This host currently exposes only one NUMA
 node, so no remote benchmark is available here.
 
+## Phase 2: CPU Affinity and Memory Policy
+
+The Linux control API can pin the calling thread to an allowed CPU while
+retaining its original affinity for explicit restoration. It can also request
+`MPOL_BIND` for a page-aligned mapped memory range and a selected NUMA node.
+Apply the memory policy before touching pages; the request does not migrate
+pages already resident in the range. Kernel, permission, and cpuset failures
+are returned to the caller rather than silently ignored.
+
+The policy API is ready for the allocation and page-placement work in Phase 3.
+This host has one accessible memory node, so it cannot validate remote binding.
+
 ## Build and Run
 
 ```bash
@@ -78,8 +90,9 @@ make test
 make release
 ```
 
-Topology discovery is implemented; affinity, memory policy, page placement,
-and measurements are still pending.
+Topology discovery, CPU affinity, and range memory-policy requests are
+implemented. Allocation, placement verification, and measurements are still
+pending.
 
 ## References
 

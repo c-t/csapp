@@ -37,6 +37,12 @@ CPU affinity and memory placement are separate controls. A valid comparison
 must record both, touch the pages only after applying the intended policy, and
 verify page locations before accepting timing data.
 
+Phase 2 implements thread affinity through `sched_getaffinity` and
+`sched_setaffinity`, saving the original mask for restoration. Memory placement
+requests use `mbind` with `MPOL_BIND` on a page-aligned range. The call is made
+before first-touch and does not migrate pages already resident in that range.
+Permission and kernel failures remain visible to callers.
+
 ## Planned Experiment
 
 For a selected CPU on node A:

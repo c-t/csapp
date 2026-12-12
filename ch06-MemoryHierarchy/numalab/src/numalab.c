@@ -8,7 +8,7 @@ const char *numalab_status_string(numalab_status_t status)
     case NUMALAB_STATUS_INVALID_ARGUMENT:
         return "invalid argument";
     case NUMALAB_STATUS_NOT_SUPPORTED:
-        return "NUMA topology is unavailable";
+        return "NUMA operation is not supported";
     case NUMALAB_STATUS_SYSTEM_ERROR:
         return "system interface error";
     case NUMALAB_STATUS_OUT_OF_MEMORY:

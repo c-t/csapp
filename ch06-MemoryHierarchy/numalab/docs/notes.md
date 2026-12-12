@@ -1,5 +1,22 @@
 # NUMALab Development Notes
 
+## Phase 2
+
+Implemented calling-thread CPU affinity with saved-mask restoration and a
+Linux `mbind` wrapper that requests `MPOL_BIND` for a mapped memory range.
+Memory ranges must start on a page boundary and policy should be applied
+before first touch; existing resident pages are not migrated.
+
+Control tests verify affinity pinning/restoration and memory-policy argument
+validation. An actual policy request is also exercised, accepting an explicit
+kernel/system error because container policy can deny `mbind`.
+
+### Validation
+
+- `make -C ch06-MemoryHierarchy/numalab clean release` builds with strict C11
+  warnings and runs topology and control tests.
+- Live remote memory policy remains untestable on this single-node host.
+
 ## Phase 1
 
 Implemented Linux NUMA topology discovery. The API reads online node IDs,

@@ -48,9 +48,14 @@ Implemented in Phase 1:
 
 ### CPU Affinity and Memory Policy
 
-- Select and pin the benchmark thread to a CPU on the source node.
-- Request the buffer's memory policy for a selected target node.
+Implemented in Phase 2:
+
+- Pin the calling benchmark thread to one CPU while saving its prior affinity
+  for explicit restoration.
+- Request `MPOL_BIND` for a page-aligned mapped range and one target node.
 - Surface permission, cpuset, kernel, and policy failures.
+- Apply memory policy before first-touch; this operation does not move
+  resident pages.
 
 ### Allocation and Placement Verification
 
@@ -86,7 +91,7 @@ Phase 0 - Investigation and Design
 
 Phase 1 - NUMA Topology Discovery
 
-Phase 2 - CPU Affinity and Memory Policy
+Phase 2 - CPU Affinity and Memory Policy (implemented)
 
 Phase 3 - Memory Allocation and Placement Verification
 
