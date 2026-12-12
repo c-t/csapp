@@ -35,7 +35,7 @@ coherence protocol transfers ownership of the shared line between cores.
 - [x] Phase 4 - Timing and Benchmark Engine
 - [x] Phase 5 - Thread Scaling and Repeated Trials
 - [x] Phase 6 - Comparative Analysis
-- [ ] Phase 7 - Reporting
+- [x] Phase 7 - Reporting
 - [ ] Phase 8 - FalseShare v1.0
 
 ## Planned Experiment
@@ -123,6 +123,15 @@ relative to its one-worker throughput. Efficiency is not capped, so observed
 superlinear values remain visible. Zero-duration medians are rejected because
 the derived ratios would be undefined. These metrics describe the measured
 machine and run; they are not claims that padding always improves performance.
+
+## Phase 7: Reporting
+
+The report writer presents the run configuration, worker-count rows, median
+times, throughput, padded speedup, and per-layout scaling efficiency. It
+defines how to interpret the speedup, identifies the 64-byte cache-line value
+as an assumption, and notes that allocation and thread lifecycle costs are
+included in timing. Reports are written to a caller-provided `FILE *`; the demo
+writes to standard output. Write and flush errors are returned explicitly.
 
 ## Build
 

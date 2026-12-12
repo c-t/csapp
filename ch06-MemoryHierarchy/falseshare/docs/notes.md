@@ -1,5 +1,17 @@
 # FalseShare Development Notes
 
+## Phase 7
+
+Implemented a reusable `FILE *` report writer and routed the demo output
+through it. Reports include configuration, measurements, analysis definitions,
+and system-dependent caveats. Added tests for report contents and invalid
+inputs.
+
+Validation:
+
+- `make clean && make release` builds with strict C11 warnings, runs all six
+  test executables, and writes the demo report to standard output.
+
 ## Phase 6
 
 Added analysis for per-layout update throughput, padded-vs-packed speedup, and

@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 
 #define FALSESHARE_CACHE_LINE_SIZE 64U
 
@@ -14,7 +15,8 @@ typedef enum {
     FALSESHARE_STATUS_WORKER_ERROR,
     FALSESHARE_STATUS_CLOCK_ERROR,
     FALSESHARE_STATUS_VALIDATION_ERROR,
-    FALSESHARE_STATUS_ANALYSIS_ERROR
+    FALSESHARE_STATUS_ANALYSIS_ERROR,
+    FALSESHARE_STATUS_REPORT_ERROR
 } falseshare_status_t;
 
 typedef struct {
@@ -75,6 +77,11 @@ falseshare_status_t falseshare_benchmark_scaling(
 falseshare_status_t falseshare_analyze_scaling(
     const falseshare_scaling_result_t *measurements, size_t result_count,
     uint64_t iterations, falseshare_analysis_result_t *results,
+    falseshare_error_t *error);
+/* Writes and flushes a human-readable report to output. */
+falseshare_status_t falseshare_write_report(
+    FILE *output, uint64_t iterations, size_t trial_count,
+    const falseshare_analysis_result_t *results, size_t result_count,
     falseshare_error_t *error);
 const char *falseshare_status_string(falseshare_status_t status);
 

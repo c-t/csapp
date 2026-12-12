@@ -257,6 +257,8 @@ const char *falseshare_status_string(falseshare_status_t status)
         return "workload result validation failed";
     case FALSESHARE_STATUS_ANALYSIS_ERROR:
         return "comparative analysis failed";
+    case FALSESHARE_STATUS_REPORT_ERROR:
+        return "report output failed";
     }
 
     return "unknown status";

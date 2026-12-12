@@ -127,11 +127,14 @@ Responsibilities:
 
 ### Reporting
 
-Responsibilities:
+Implemented in Phase 7 as a `FILE *` report writer used by the demo:
 
-- Summarize configuration and measurements
-- Present per-layout and per-thread results
-- Explain the cache-line placement experiment
+- Summarizes iterations, worker counts, warm-up/trial settings, and the cache
+  line assumption.
+- Presents per-layout medians, throughput, padded speedup, and scaling
+  efficiency for each worker count.
+- Explains metric interpretation and measurement caveats.
+- Returns output and flush errors instead of silently reporting success.
 
 ## Planned Phases
 

@@ -1,5 +1,17 @@
 # FalseShare Phase 0 Investigation
 
+## Phase 7: Reporting Findings
+
+- The report includes enough configuration to interpret the per-worker results:
+  iterations, worker counts, warm-ups, trial count, and the cache-line
+  assumption.
+- It reports medians and analysis metrics without declaring a universal
+  performance winner.
+- A `FILE *` interface lets the caller choose standard output or a file while
+  allowing write and flush failures to be surfaced.
+- The explanation distinguishes padded speedup from scaling efficiency and
+  notes that thread and allocation overhead is part of each timed run.
+
 ## Phase 6: Comparative Analysis Findings
 
 - Throughput uses the total updates across all workers divided by median
