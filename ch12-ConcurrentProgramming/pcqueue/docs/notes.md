@@ -4,7 +4,8 @@
 
 The project is scoped as a bounded, blocking FIFO for multiple producers and
 consumers. The synchronization design uses a mutex and condition variables;
-the payload representation and stop-item encoding remain open for Phase 1.
+the initial investigation left the payload and shutdown protocol open for
+later phases.
 
 ### Decisions and constraints
 
@@ -32,11 +33,9 @@ previously initialized resources on failure.
 ## Phase 2
 
 Added a four-producer/four-consumer workload over a capacity-seven queue.
-Each producer publishes a unique, disjoint range of IDs, and each consumer
-removes a fixed quota. A mutex-protected `seen` array verifies exact
-once-only delivery after all workers join; the queue is also checked empty.
-This keeps lifecycle handling bounded without introducing close semantics
-before Phase 3.
+Each producer publishes a unique, disjoint range of IDs. A mutex-protected
+`seen` array verifies exact once-only delivery after all workers join; the
+queue is also checked empty.
 
 ### Validation
 
@@ -44,6 +43,21 @@ before Phase 3.
 - The MPMC case delivers all 10,000 IDs exactly once and leaves the queue
   empty.
 
+## Phase 3
+
+Added `pcqueue_close`: it prevents new pushes, broadcasts to blocked
+producers and consumers, and lets consumers drain queued items before
+returning `ECANCELED` on an empty closed queue. The MPMC workload joins
+producers before closing and consumers afterward; worker errors are preserved
+in their contexts and checked after joining. A worker operation failure
+closes the queue to wake peers. Added tests for idempotent close, draining,
+and operations after close.
+
+### Validation
+
+- `make clean all test` passes with strict C11 warnings.
+- The shutdown and MPMC tests pass under ThreadSanitizer.
+
 ### Next phase
 
-Implement orderly shutdown and explicit error handling for worker lifecycle.
+Add reporting and a standalone workload demonstration.

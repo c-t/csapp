@@ -10,7 +10,6 @@ enum {
     PRODUCER_COUNT = 4,
     CONSUMER_COUNT = 4,
     ITEMS_PER_PRODUCER = ITEM_COUNT / PRODUCER_COUNT,
-    ITEMS_PER_CONSUMER = ITEM_COUNT / CONSUMER_COUNT,
     MPMC_QUEUE_CAPACITY = 7
 };
 
@@ -22,20 +21,35 @@ typedef struct {
     pcqueue_t *queue;
     size_t first_item;
     size_t item_count;
+    int error;
+    int close_error;
 } producer_context_t;
 
 typedef struct {
     pcqueue_t *queue;
     unsigned char *seen;
     size_t item_count;
-    size_t items_to_consume;
     pthread_mutex_t *seen_mutex;
+    int error;
+    int close_error;
 } consumer_context_t;
 
 _Static_assert(ITEM_COUNT % PRODUCER_COUNT == 0,
                "items must divide evenly among producers");
-_Static_assert(ITEM_COUNT % CONSUMER_COUNT == 0,
-               "items must divide evenly among consumers");
+
+static void stop_queue_after_error(pcqueue_t *queue, int *worker_error,
+                                  int *close_error, int error)
+{
+    *worker_error = error;
+    *close_error = pcqueue_close(queue);
+}
+
+static void record_first_error(int *result, int error)
+{
+    if (*result == 0 && error != 0) {
+        *result = error;
+    }
+}
 
 static void *produce_sequence(void *argument)
 {
@@ -69,8 +83,13 @@ static void *produce_unique_items(void *argument)
 
     for (offset = 0; offset < context->item_count; ++offset) {
         int item = (int)(context->first_item + offset);
+        int error = pcqueue_push(context->queue, item);
 
-        assert(pcqueue_push(context->queue, item) == 0);
+        if (error != 0) {
+            stop_queue_after_error(context->queue, &context->error,
+                                   &context->close_error, error);
+            break;
+        }
     }
     return NULL;
 }
@@ -78,18 +97,42 @@ static void *produce_unique_items(void *argument)
 static void *consume_and_record_items(void *argument)
 {
     consumer_context_t *context = argument;
-    size_t index;
 
-    for (index = 0; index < context->items_to_consume; ++index) {
+    for (;;) {
         int item;
+        int error = pcqueue_pop(context->queue, &item);
 
-        assert(pcqueue_pop(context->queue, &item) == 0);
-        assert(item >= 0);
-        assert((size_t)item < context->item_count);
-        assert(pthread_mutex_lock(context->seen_mutex) == 0);
-        assert(context->seen[item] == 0);
+        if (error == ECANCELED) {
+            break;
+        }
+        if (error != 0) {
+            stop_queue_after_error(context->queue, &context->error,
+                                   &context->close_error, error);
+            break;
+        }
+        if (item < 0 || (size_t)item >= context->item_count) {
+            if (context->error == 0) {
+                context->error = ERANGE;
+            }
+            continue;
+        }
+
+        error = pthread_mutex_lock(context->seen_mutex);
+        if (error != 0) {
+            stop_queue_after_error(context->queue, &context->error,
+                                   &context->close_error, error);
+            break;
+        }
+        if (context->seen[item] != 0 && context->error == 0) {
+            context->error = EEXIST;
+        }
         context->seen[item] = 1;
-        assert(pthread_mutex_unlock(context->seen_mutex) == 0);
+        error = pthread_mutex_unlock(context->seen_mutex);
+        if (error != 0) {
+            stop_queue_after_error(context->queue, &context->error,
+                                   &context->close_error, error);
+            break;
+        }
     }
     return NULL;
 }
@@ -143,7 +186,7 @@ static void test_single_producer_consumer(void)
     assert(pcqueue_destroy(&queue) == 0);
 }
 
-static void test_multiple_producers_and_consumers(void)
+static int run_multiple_producers_and_consumers(void)
 {
     pcqueue_t queue;
     pthread_t producers[PRODUCER_COUNT];
@@ -152,43 +195,118 @@ static void test_multiple_producers_and_consumers(void)
     consumer_context_t consumer_contexts[CONSUMER_COUNT];
     unsigned char seen[ITEM_COUNT] = {0};
     pthread_mutex_t seen_mutex;
+    size_t producers_started = 0;
+    size_t consumers_started = 0;
     size_t size;
     size_t index;
+    int error;
+    int result = 0;
 
-    assert(pcqueue_init(&queue, MPMC_QUEUE_CAPACITY) == 0);
-    assert(pthread_mutex_init(&seen_mutex, NULL) == 0);
+    error = pcqueue_init(&queue, MPMC_QUEUE_CAPACITY);
+    if (error != 0) {
+        return error;
+    }
+    error = pthread_mutex_init(&seen_mutex, NULL);
+    if (error != 0) {
+        (void)pcqueue_destroy(&queue);
+        return error;
+    }
 
     for (index = 0; index < CONSUMER_COUNT; ++index) {
         consumer_contexts[index].queue = &queue;
         consumer_contexts[index].seen = seen;
         consumer_contexts[index].item_count = ITEM_COUNT;
-        consumer_contexts[index].items_to_consume = ITEMS_PER_CONSUMER;
         consumer_contexts[index].seen_mutex = &seen_mutex;
-        assert(pthread_create(&consumers[index], NULL, consume_and_record_items,
-                              &consumer_contexts[index]) == 0);
+        consumer_contexts[index].error = 0;
+        consumer_contexts[index].close_error = 0;
+        error = pthread_create(&consumers[index], NULL,
+                               consume_and_record_items,
+                               &consumer_contexts[index]);
+        if (error != 0) {
+            record_first_error(&result, error);
+            break;
+        }
+        ++consumers_started;
     }
 
-    for (index = 0; index < PRODUCER_COUNT; ++index) {
+    for (index = 0; result == 0 && index < PRODUCER_COUNT; ++index) {
         producer_contexts[index].queue = &queue;
         producer_contexts[index].first_item = index * ITEMS_PER_PRODUCER;
         producer_contexts[index].item_count = ITEMS_PER_PRODUCER;
-        assert(pthread_create(&producers[index], NULL, produce_unique_items,
-                              &producer_contexts[index]) == 0);
+        producer_contexts[index].error = 0;
+        producer_contexts[index].close_error = 0;
+        error = pthread_create(&producers[index], NULL, produce_unique_items,
+                               &producer_contexts[index]);
+        if (error != 0) {
+            record_first_error(&result, error);
+            break;
+        }
+        ++producers_started;
     }
 
-    for (index = 0; index < PRODUCER_COUNT; ++index) {
-        assert(pthread_join(producers[index], NULL) == 0);
+    for (index = 0; index < producers_started; ++index) {
+        error = pthread_join(producers[index], NULL);
+        assert(error == 0);
+        record_first_error(&result, error);
+        record_first_error(&result, producer_contexts[index].error);
+        record_first_error(&result, producer_contexts[index].close_error);
     }
-    for (index = 0; index < CONSUMER_COUNT; ++index) {
-        assert(pthread_join(consumers[index], NULL) == 0);
+    error = pcqueue_close(&queue);
+    record_first_error(&result, error);
+    for (index = 0; index < consumers_started; ++index) {
+        error = pthread_join(consumers[index], NULL);
+        assert(error == 0);
+        record_first_error(&result, error);
+        record_first_error(&result, consumer_contexts[index].error);
+        record_first_error(&result, consumer_contexts[index].close_error);
     }
 
-    for (index = 0; index < ITEM_COUNT; ++index) {
-        assert(seen[index] == 1);
+    if (result == 0) {
+        for (index = 0; index < ITEM_COUNT; ++index) {
+            if (seen[index] != 1) {
+                record_first_error(&result, EIO);
+                break;
+            }
+        }
     }
-    assert(pcqueue_size(&queue, &size) == 0);
-    assert(size == 0);
-    assert(pthread_mutex_destroy(&seen_mutex) == 0);
+
+    error = pcqueue_size(&queue, &size);
+    record_first_error(&result, error);
+    if (error == 0 && size != 0) {
+        record_first_error(&result, EIO);
+    }
+
+    error = pthread_mutex_destroy(&seen_mutex);
+    record_first_error(&result, error);
+    error = pcqueue_destroy(&queue);
+    record_first_error(&result, error);
+    return result;
+}
+
+static void test_multiple_producers_and_consumers(void)
+{
+    int error = run_multiple_producers_and_consumers();
+
+    assert(error == 0);
+}
+
+static void test_close_drains_and_rejects_operations(void)
+{
+    pcqueue_t queue;
+    int item;
+
+    assert(pcqueue_init(&queue, 2) == 0);
+    assert(pcqueue_push(&queue, 17) == 0);
+    assert(pcqueue_push(&queue, 23) == 0);
+    assert(pcqueue_close(&queue) == 0);
+    assert(pcqueue_close(&queue) == 0);
+
+    assert(pcqueue_push(&queue, 42) == ECANCELED);
+    assert(pcqueue_pop(&queue, &item) == 0);
+    assert(item == 17);
+    assert(pcqueue_pop(&queue, &item) == 0);
+    assert(item == 23);
+    assert(pcqueue_pop(&queue, &item) == ECANCELED);
     assert(pcqueue_destroy(&queue) == 0);
 }
 
@@ -213,6 +331,7 @@ static void test_invalid_arguments(void)
     assert(pcqueue_init(NULL, 1) == EINVAL);
     assert(pcqueue_init(&queue, 0) == EINVAL);
     assert(pcqueue_init(&queue, SIZE_MAX) == EOVERFLOW);
+    assert(pcqueue_close(NULL) == EINVAL);
 
     assert(pcqueue_init(&queue, 2) == 0);
     assert(pcqueue_push(NULL, 1) == EINVAL);
@@ -223,6 +342,7 @@ static void test_invalid_arguments(void)
     assert(pcqueue_destroy(NULL) == EINVAL);
     assert(pcqueue_destroy(&queue) == 0);
     assert(pcqueue_destroy(&queue) == EINVAL);
+    assert(pcqueue_close(&queue) == EINVAL);
 }
 
 int main(void)
@@ -230,6 +350,7 @@ int main(void)
     test_fifo_and_wraparound();
     test_single_producer_consumer();
     test_multiple_producers_and_consumers();
+    test_close_drains_and_rejects_operations();
     test_single_slot_capacity();
     test_invalid_arguments();
     return 0;

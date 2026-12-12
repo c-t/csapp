@@ -10,7 +10,7 @@ not a general-purpose queue library.
 - [x] Phase 0 - Investigation and design boundaries
 - [x] Phase 1 - Bounded queue core
 - [x] Phase 2 - Concurrent producer-consumer workload
-- [ ] Phase 3 - Shutdown and error handling
+- [x] Phase 3 - Shutdown and error handling
 - [ ] Phase 4 - Reporting and demonstration
 - [ ] Phase 5 - Concurrency tests
 - [ ] Phase 6 - pcqueue v1.0
@@ -42,14 +42,24 @@ single-producer/single-consumer delivery over a capacity-one queue.
 ## Phase 2 - Concurrent workload
 
 The test workload runs four producers and four consumers against a
-capacity-seven queue. Each producer publishes a disjoint range of item IDs,
-and each consumer removes a fixed share of the total. Consumers record item
-IDs under a separate mutex; after all workers join, the test verifies that
-every ID appeared exactly once and that the queue is empty. Fixed per-worker
-quotas allow this phase to finish without a close API or stop-item protocol.
+capacity-seven queue. Each producer publishes a disjoint range of item IDs.
+Consumers record item IDs under a separate mutex. After all workers join, the
+test verifies that every ID appeared exactly once and that the queue is
+empty. Phase 3 adds close-driven consumer termination.
 
-Shutdown behavior, richer error handling, reporting, and demonstration remain
-for later phases.
+## Phase 3 - Shutdown and error handling
+
+`pcqueue_close` prevents new pushes, wakes blocked producers and consumers,
+and allows consumers to drain items already queued. Pushes after close and
+pops after the closed queue becomes empty return `ECANCELED`. Close is
+idempotent. The MPMC workload now joins all producers, closes the queue, and
+lets consumers exit when it is closed and drained. Worker errors are recorded
+and checked after joins; an operation failure closes the queue to release
+other blocked workers.
+
+Callers must still stop and join every thread using the queue before
+`pcqueue_destroy`; destroy does not implicitly close or join workers.
+Reporting and a standalone demonstration remain for later phases.
 
 ## Planned scope
 
@@ -73,6 +83,7 @@ make test
 ```
 
 `make` builds `build/libpcqueue.a`; `make test` runs the sequential,
-single-producer/single-consumer, and multi-producer/multi-consumer checks.
+single-producer/single-consumer, multi-producer/multi-consumer, and shutdown
+checks.
 There is no demo executable or CLI yet; those are planned for later phases.
 Use `make clean` to remove generated files.

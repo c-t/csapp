@@ -63,6 +63,7 @@ int pcqueue_push(pcqueue_t *queue, int item)
     int error;
     int signal_error;
     int unlock_error;
+    size_t previous_tail;
 
     if (queue == NULL || !queue->initialized) {
         return EINVAL;
@@ -73,18 +74,27 @@ int pcqueue_push(pcqueue_t *queue, int item)
         return error;
     }
 
-    while (queue->count == queue->capacity) {
+    while (queue->count == queue->capacity && !queue->closed) {
         error = pthread_cond_wait(&queue->not_full, &queue->mutex);
         if (error != 0) {
             return unlock_preserving_error(&queue->mutex, error);
         }
     }
 
+    if (queue->closed) {
+        return unlock_preserving_error(&queue->mutex, ECANCELED);
+    }
+
+    previous_tail = queue->tail;
     queue->items[queue->tail] = item;
     queue->tail = (queue->tail + 1) % queue->capacity;
     ++queue->count;
 
     signal_error = pthread_cond_signal(&queue->not_empty);
+    if (signal_error != 0) {
+        queue->tail = previous_tail;
+        --queue->count;
+    }
     unlock_error = pthread_mutex_unlock(&queue->mutex);
     if (signal_error != 0) {
         return signal_error;
@@ -97,6 +107,8 @@ int pcqueue_pop(pcqueue_t *queue, int *item_out)
     int error;
     int signal_error;
     int unlock_error;
+    size_t previous_head;
+    int item;
 
     if (queue == NULL || !queue->initialized || item_out == NULL) {
         return EINVAL;
@@ -107,21 +119,62 @@ int pcqueue_pop(pcqueue_t *queue, int *item_out)
         return error;
     }
 
-    while (queue->count == 0) {
+    while (queue->count == 0 && !queue->closed) {
         error = pthread_cond_wait(&queue->not_empty, &queue->mutex);
         if (error != 0) {
             return unlock_preserving_error(&queue->mutex, error);
         }
     }
 
-    *item_out = queue->items[queue->head];
+    if (queue->count == 0) {
+        return unlock_preserving_error(&queue->mutex, ECANCELED);
+    }
+
+    previous_head = queue->head;
+    item = queue->items[queue->head];
     queue->head = (queue->head + 1) % queue->capacity;
     --queue->count;
 
     signal_error = pthread_cond_signal(&queue->not_full);
+    if (signal_error != 0) {
+        queue->head = previous_head;
+        ++queue->count;
+    } else {
+        *item_out = item;
+    }
     unlock_error = pthread_mutex_unlock(&queue->mutex);
     if (signal_error != 0) {
         return signal_error;
+    }
+    return unlock_error;
+}
+
+int pcqueue_close(pcqueue_t *queue)
+{
+    int error;
+    int not_empty_error;
+    int not_full_error;
+    int unlock_error;
+
+    if (queue == NULL || !queue->initialized) {
+        return EINVAL;
+    }
+
+    error = pthread_mutex_lock(&queue->mutex);
+    if (error != 0) {
+        return error;
+    }
+
+    queue->closed = true;
+    not_empty_error = pthread_cond_broadcast(&queue->not_empty);
+    not_full_error = pthread_cond_broadcast(&queue->not_full);
+    unlock_error = pthread_mutex_unlock(&queue->mutex);
+
+    if (not_empty_error != 0) {
+        return not_empty_error;
+    }
+    if (not_full_error != 0) {
+        return not_full_error;
     }
     return unlock_error;
 }

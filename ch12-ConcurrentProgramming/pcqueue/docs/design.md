@@ -52,26 +52,38 @@ zero capacity and values whose allocation size would overflow, and unwinds
 resources if a later initialization step fails.
 
 The caller must stop and join all users before destroying the queue. The
-current core has no close operation; stop-item representation and the
-producer/consumer shutdown protocol remain for a later phase.
+close operation wakes blocked workers, but the caller remains responsible for
+joining them before destruction.
 
 ## Phase 2 workload
 
 The workload starts four producers and four consumers over a capacity-seven
-queue. Producers own disjoint contiguous ID ranges; each consumer removes a
-fixed quota so the workload can finish without a queue-close operation.
+queue. Producers own disjoint contiguous ID ranges.
 Consumers update a shared `seen` array under a separate mutex. After joining
 all workers, the test verifies every expected ID was observed once and the
 queue is empty. The test makes no assertion about inter-thread ordering.
+
+## Phase 3 shutdown
+
+`pcqueue_close` marks the queue closed and broadcasts both condition
+variables. New pushes return `ECANCELED`; consumers can drain queued items,
+then receive `ECANCELED` once the closed queue is empty. Repeated close calls
+are harmless. The workload joins producers before closing, then joins
+consumers after they have drained the queue. On a worker operation error, the
+worker closes the queue so blocked peers can exit; errors are stored in
+per-thread contexts and checked after joining.
+
+Closing does not replace joining workers. The caller must stop and join every
+queue user before destroying the synchronization objects.
 
 ## Validation
 
 The Phase 1 tests verify initialization errors, sequential FIFO behavior,
 wraparound, single-slot capacity, size reporting, invalid API arguments, and
 ordered delivery between one producer and one consumer. The Phase 2 workload
-verifies exact multi-worker delivery without assuming a deterministic thread
-interleaving. Later tests will exercise blocking boundaries and additional
-concurrent cases.
+and Phase 3 close/drain behavior verify exact multi-worker delivery without
+assuming a deterministic thread interleaving. Later tests will exercise
+blocking boundaries and additional concurrent cases.
 
 ## Non-goals
 

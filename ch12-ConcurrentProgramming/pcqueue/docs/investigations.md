@@ -36,19 +36,16 @@ may still be using them.
 
 Condition variables express the `not_empty` and `not_full` predicates while a
 mutex protects the queue state. Waiters check predicates in loops while
-holding the mutex. A future close operation can set a closed state and
-broadcast to wake blocked producers and consumers; this requires explicit
-predicate and wakeup logic.
+holding the mutex. Closing sets a closed state and broadcasts to wake blocked
+producers and consumers; this requires explicit predicate and wakeup logic.
 
 ## Recommended baseline
 
 Use the mutex-and-condition-variable model for the queue core. It lets
 producers and consumers wait directly on queue predicates and avoids
 maintaining separate semaphore permit counts alongside occupancy. Keep queue
-operations blocking. For the demo, join all producers before placing one stop
-item per consumer; consumers exit when they receive their stop item. This
-keeps termination explicit without adding a separate queue-close API to the
-initial core.
+operations blocking. Join all producers before closing; consumers then drain
+queued items and exit once the closed queue is empty.
 
 Phase 1 uses integer items. This keeps copying and ownership simple while the
 queue invariants are being established. A generic pointer payload could be
@@ -100,7 +97,8 @@ central to the first synchronization exercise.
    work item IDs. Complete with four producers, four consumers, and exact
    once-only accounting.
 4. **Phase 3 - Lifecycle**: implement orderly worker termination, error
-   handling, and safe synchronization cleanup.
+   handling, and safe synchronization cleanup. Complete with queue close,
+   drain, and worker error reporting.
 5. **Phase 4 - Demonstration**: report requested, enqueued, and consumed work
    without claiming deterministic scheduling order.
 6. **Phase 5 - Tests**: cover queue boundaries, blocking, wraparound, and
@@ -130,7 +128,9 @@ central to the first synchronization exercise.
   synchronized size queries, invalid arguments, and ordered delivery between
   one producer and one consumer.
 - The Phase 2 workload verifies unique item delivery across four producers
-  and four consumers; workers use fixed quotas, so shutdown protocol remains
-  open for a later phase.
+  and four consumers.
+- The Phase 3 close protocol rejects new pushes, drains existing items, and
+  wakes consumers so they can terminate; callers still join workers before
+  destroying the queue.
 - Explicit full/empty blocking tests and broader concurrent test coverage
   remain open for subsequent phases.
