@@ -48,6 +48,13 @@ systems.
 - [TLBSim](ch09-VirtualMemory/tlbsim) — simulate TLB lookup, replacement,
   locality, and hit/miss behavior.
 
+### Chapter 12: Concurrent Programming
+
+- [Chapter 12 roadmap](ch12-ConcurrentProgramming/README.md) — planned
+  concurrency tools and implementation order.
+- [pcqueue](ch12-ConcurrentProgramming/pcqueue) — Phase 0 investigation for a
+  bounded producer-consumer queue.
+
 ## Build, run, and test
 
 Each project is self-contained and has its own `Makefile`; there is no
