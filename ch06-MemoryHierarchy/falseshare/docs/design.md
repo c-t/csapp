@@ -77,12 +77,17 @@ demo verifies equivalent counts without making a performance claim.
 
 ### Timing and Benchmark Engine
 
-Responsibilities:
+Implemented in Phase 4 for one worker-count and iteration configuration:
 
-- Measure elapsed time with a monotonic clock
-- Warm up workloads
-- Run repeated trials
-- Report a robust measurement statistic
+- Executes one untimed warm-up per layout.
+- Measures one complete packed and padded workload invocation using
+  `CLOCK_MONOTONIC`.
+- Validates every worker's final count and returns elapsed nanoseconds.
+- Reports clock and validation failures distinctly.
+
+The duration includes allocation and thread lifecycle costs. Thread scaling and
+repeated trials are handled in Phase 5; Phase 4 results are not statistical
+summaries.
 
 ### Correctness Validation
 

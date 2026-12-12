@@ -11,14 +11,22 @@ typedef enum {
     FALSESHARE_STATUS_INVALID_ARGUMENT,
     FALSESHARE_STATUS_OUT_OF_MEMORY,
     FALSESHARE_STATUS_THREAD_ERROR,
-    FALSESHARE_STATUS_WORKER_ERROR
+    FALSESHARE_STATUS_WORKER_ERROR,
+    FALSESHARE_STATUS_CLOCK_ERROR,
+    FALSESHARE_STATUS_VALIDATION_ERROR
 } falseshare_status_t;
 
 typedef struct {
     size_t worker_index;
-    /* A pthread error code or the nonzero status returned by the worker. */
+    /* A system error code, worker status, or validation error code. */
     int error_code;
 } falseshare_error_t;
+
+typedef struct {
+    /* Wall-clock duration of each complete workload invocation. */
+    uint64_t packed_elapsed_ns;
+    uint64_t padded_elapsed_ns;
+} falseshare_benchmark_result_t;
 
 typedef int (*falseshare_worker_fn)(size_t worker_index, void *context);
 
@@ -35,6 +43,11 @@ falseshare_status_t falseshare_run_padded(size_t worker_count,
                                           uint64_t iterations,
                                           uint64_t *final_counts,
                                           falseshare_error_t *error);
+/* Requires positive worker_count and iterations; result changes on success. */
+falseshare_status_t falseshare_benchmark(size_t worker_count,
+                                         uint64_t iterations,
+                                         falseshare_benchmark_result_t *result,
+                                         falseshare_error_t *error);
 const char *falseshare_status_string(falseshare_status_t status);
 
 #endif

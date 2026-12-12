@@ -32,7 +32,7 @@ coherence protocol transfers ownership of the shared line between cores.
 - [x] Phase 1 - Thread Workload Infrastructure
 - [x] Phase 2 - Packed Counter Workload
 - [x] Phase 3 - Padded Counter Workload
-- [ ] Phase 4 - Timing and Benchmark Engine
+- [x] Phase 4 - Timing and Benchmark Engine
 - [ ] Phase 5 - Thread Scaling and Repeated Trials
 - [ ] Phase 6 - Comparative Analysis
 - [ ] Phase 7 - Reporting
@@ -89,8 +89,19 @@ and increments per worker as the packed case. Each counter occupies an
 independently 64-byte-aligned slot, allocated with C11 `aligned_alloc`, to
 separate worker update targets under the experiment's documented 64-byte
 cache-line assumption. This is an explicit layout assumption, not runtime
-hardware detection. The demo displays both final counts; timing comparison is
-deferred to later phases.
+hardware detection. The Phase 3 demo displayed both final counts; timing is
+introduced in Phase 4.
+
+## Phase 4: Timing and Benchmark Engine
+
+The benchmark runs one untimed warm-up for each layout, then times one full
+packed and padded workload invocation with POSIX `CLOCK_MONOTONIC`. It validates
+that every worker completed the requested increments before returning elapsed
+times in nanoseconds. Timings include counter allocation, thread creation,
+work, joins, and cleanup. Positive worker and iteration counts are required;
+repeated trials and thread-count scaling are deferred to Phase 5. A single
+measurement is illustrative and does not establish that either layout is
+consistently faster.
 
 ## Build
 

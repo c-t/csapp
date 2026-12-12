@@ -9,44 +9,33 @@ static const uint64_t DEMO_ITERATIONS = UINT64_C(100000);
 
 int main(void)
 {
-    uint64_t packed_counts[DEMO_WORKER_COUNT];
-    uint64_t padded_counts[DEMO_WORKER_COUNT];
+    falseshare_benchmark_result_t result;
     falseshare_error_t error;
     falseshare_status_t status;
-    size_t index;
 
-    status = falseshare_run_packed(DEMO_WORKER_COUNT, DEMO_ITERATIONS,
-                                   packed_counts, &error);
+    status = falseshare_benchmark(DEMO_WORKER_COUNT, DEMO_ITERATIONS,
+                                  &result, &error);
     if (status != FALSESHARE_STATUS_OK) {
-        fprintf(stderr, "Unable to run packed workload: %s",
+        fprintf(stderr, "Unable to run benchmark: %s",
                 falseshare_status_string(status));
         if (error.error_code != 0) {
-            fprintf(stderr, " (worker %zu, code %d)", error.worker_index,
-                    error.error_code);
-        }
-        fputc('\n', stderr);
-        return EXIT_FAILURE;
-    }
-    status = falseshare_run_padded(DEMO_WORKER_COUNT, DEMO_ITERATIONS,
-                                   padded_counts, &error);
-    if (status != FALSESHARE_STATUS_OK) {
-        fprintf(stderr, "Unable to run padded workload: %s",
-                falseshare_status_string(status));
-        if (error.error_code != 0) {
-            fprintf(stderr, " (worker %zu, code %d)", error.worker_index,
-                    error.error_code);
+            if (error.worker_index == SIZE_MAX) {
+                fprintf(stderr, " (code %d)", error.error_code);
+            } else {
+                fprintf(stderr, " (worker %zu, code %d)", error.worker_index,
+                        error.error_code);
+            }
         }
         fputc('\n', stderr);
         return EXIT_FAILURE;
     }
 
-    printf("FalseShare counter workloads\n"
-           "Workers: %d, increments per worker: %" PRIu64 "\n",
-           DEMO_WORKER_COUNT, DEMO_ITERATIONS);
-    for (index = 0; index < DEMO_WORKER_COUNT; ++index) {
-        printf("Worker %zu packed: %" PRIu64 ", padded: %" PRIu64 "\n",
-               index, packed_counts[index], padded_counts[index]);
-    }
+    printf("FalseShare benchmark (one warm-up, one measured run per layout)\n"
+           "Workers: %d, increments per worker: %" PRIu64 "\n"
+           "Packed elapsed: %" PRIu64 " ns\n"
+           "Padded elapsed: %" PRIu64 " ns\n",
+           DEMO_WORKER_COUNT, DEMO_ITERATIONS, result.packed_elapsed_ns,
+           result.padded_elapsed_ns);
 
     return EXIT_SUCCESS;
 }

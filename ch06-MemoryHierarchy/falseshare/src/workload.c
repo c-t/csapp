@@ -251,6 +251,10 @@ const char *falseshare_status_string(falseshare_status_t status)
         return "thread infrastructure error";
     case FALSESHARE_STATUS_WORKER_ERROR:
         return "worker callback failed";
+    case FALSESHARE_STATUS_CLOCK_ERROR:
+        return "monotonic clock error";
+    case FALSESHARE_STATUS_VALIDATION_ERROR:
+        return "workload result validation failed";
     }
 
     return "unknown status";

@@ -1,5 +1,16 @@
 # FalseShare Development Notes
 
+## Phase 4
+
+Added a monotonic-clock benchmark that warms each layout once, measures one run
+per layout, and validates every final worker count. Updated the demo to report
+the elapsed times and added tests for result population and invalid arguments.
+
+Validation:
+
+- `make clean && make release` builds with strict C11 warnings, runs all four
+  test executables, and exercises the benchmark demo.
+
 ## Phase 3
 
 Implemented aligned, padded atomic counters using C11 `aligned_alloc`. The

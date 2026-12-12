@@ -1,5 +1,16 @@
 # FalseShare Phase 0 Investigation
 
+## Phase 4: Timing Findings
+
+- POSIX `CLOCK_MONOTONIC` measures elapsed wall-clock nanoseconds without
+  depending on changes to calendar time.
+- Each layout receives one untimed warm-up, followed by one measured run.
+- The engine validates all per-worker counts before reporting the measurements.
+- Timed calls include counter allocation, thread creation, joining, and
+  cleanup; these costs are part of the current workload API.
+- A single packed-then-padded sample is only illustrative. Phase 5 will add
+  repeated trials and thread-count scaling before comparing performance.
+
 ## Phase 3: Padded Counter Findings
 
 - Each padded counter is aligned to the documented 64-byte cache-line
