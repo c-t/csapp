@@ -171,5 +171,19 @@ keeping stale C pointers in the tracker:
 - Mark the active record released before the caller frees the allocation.
 - Append a new sequence-numbered record when an address is reused.
 
-The active count is derived from record state; allocation records are not
-removed until tracker destruction.
+In Phase 2, the active count was derived from record state. Phase 3 maintains
+that count incrementally; records are retained until tracker destruction.
+
+## Phase 3 Findings
+
+Maintaining aggregate statistics at the event boundary makes reads constant
+time and keeps the demo independent from a reporting pass. The tracked totals
+include:
+
+- Allocation and release event counts
+- Requested and released byte totals
+- Current allocation count and active bytes
+- Peak active bytes
+
+Counter and byte additions are checked before mutating tracker state. A rejected
+overflow leaves the allocation history and all statistics unchanged.

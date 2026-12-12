@@ -10,7 +10,9 @@ typedef enum {
     MEMPROF_STATUS_INVALID_ARGUMENT,
     MEMPROF_STATUS_DUPLICATE_ADDRESS,
     MEMPROF_STATUS_ADDRESS_NOT_TRACKED,
-    MEMPROF_STATUS_OUT_OF_MEMORY
+    MEMPROF_STATUS_OUT_OF_MEMORY,
+    MEMPROF_STATUS_OVERFLOW,
+    MEMPROF_STATUS_INVALID_STATE
 } memprof_status_t;
 
 typedef struct {
@@ -23,9 +25,20 @@ typedef struct {
 } memprof_allocation_record_t;
 
 typedef struct {
+    size_t total_allocations;
+    size_t total_releases;
+    size_t total_bytes_requested;
+    size_t total_bytes_released;
+    size_t active_allocations;
+    size_t active_bytes;
+    size_t peak_active_bytes;
+} memprof_heap_stats_t;
+
+typedef struct {
     memprof_allocation_record_t *records;
     size_t record_count;
     size_t record_capacity;
+    memprof_heap_stats_t stats;
 } memprof_tracker_t;
 
 memprof_status_t memprof_tracker_init(memprof_tracker_t *tracker);
@@ -43,6 +56,8 @@ size_t memprof_record_count(const memprof_tracker_t *tracker);
 /* Copies a record; its site string remains valid until tracker destruction. */
 bool memprof_get_record(const memprof_tracker_t *tracker, size_t index,
                         memprof_allocation_record_t *record);
+bool memprof_get_heap_stats(const memprof_tracker_t *tracker,
+                            memprof_heap_stats_t *stats);
 const char *memprof_status_string(memprof_status_t status);
 
 #endif

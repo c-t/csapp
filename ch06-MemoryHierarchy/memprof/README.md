@@ -27,7 +27,7 @@ identify high-use regions and unfreed allocations.
 - [x] Phase 0 - Investigation
 - [x] Phase 1 - Allocation Tracking
 - [x] Phase 2 - Allocation Records
-- [ ] Phase 3 - Heap Statistics
+- [x] Phase 3 - Heap Statistics
 - [ ] Phase 4 - Allocation-Site Analysis
 - [ ] Phase 5 - Leak Detection
 - [ ] Phase 6 - Snapshots and Peak Usage
@@ -89,6 +89,19 @@ Releasing an allocation marks its record released instead of removing its
 history. Reused addresses create new records. The tracker exposes indexed record
 access and maintains the existing active-allocation queries. Site strings remain
 valid until the tracker is destroyed.
+
+## Phase 3 - Heap Statistics
+
+The tracker maintains and exposes:
+
+- Total allocations and releases
+- Total bytes requested and released
+- Current active allocation count and bytes
+- Peak active bytes
+
+Statistics update only when an event is successfully recorded. Allocation
+counter and byte-total overflow is reported without adding a partial record.
+The demo prints both the allocation history and aggregate heap statistics.
 
 ## Run
 

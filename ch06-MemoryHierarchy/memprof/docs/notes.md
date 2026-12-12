@@ -102,3 +102,23 @@ make release
 The tracker owns copied site strings. Returned record copies refer to those
 strings, which remain valid until the tracker is destroyed. Callers must still
 mark an allocation released before freeing its address.
+
+## Phase 3 Completion Notes
+
+### Accomplishments
+
+- Added heap statistics for allocation/release counts and byte totals.
+- Added active allocation count and active bytes.
+- Added peak active-byte tracking.
+- Added a statistics snapshot API and demo output.
+- Rejected counter and byte-total overflow without partially recording events.
+- Added tests for normal statistics transitions and overflow behavior.
+
+### Validation
+
+Run:
+
+```bash
+make test
+make release
+```

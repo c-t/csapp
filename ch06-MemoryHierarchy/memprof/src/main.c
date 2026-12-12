@@ -38,6 +38,26 @@ static int print_records(const memprof_tracker_t *tracker)
     return 0;
 }
 
+static int print_heap_stats(const memprof_tracker_t *tracker)
+{
+    memprof_heap_stats_t stats;
+
+    if (!memprof_get_heap_stats(tracker, &stats)) {
+        fprintf(stderr, "Unable to read heap statistics\n");
+        return -1;
+    }
+
+    puts("\nHeap Statistics");
+    printf("Total allocations     : %zu\n", stats.total_allocations);
+    printf("Total releases        : %zu\n", stats.total_releases);
+    printf("Total bytes requested : %zu\n", stats.total_bytes_requested);
+    printf("Total bytes released  : %zu\n", stats.total_bytes_released);
+    printf("Active allocations    : %zu\n", stats.active_allocations);
+    printf("Active bytes          : %zu\n", stats.active_bytes);
+    printf("Peak active bytes     : %zu\n", stats.peak_active_bytes);
+    return 0;
+}
+
 int main(void)
 {
     const size_t allocation_sizes[] = {128, 256, 64};
@@ -104,7 +124,7 @@ int main(void)
                 sizeof(allocations) / sizeof(allocations[0]));
     printf("Cleanup complete | active allocations: %zu\n",
            memprof_tracked_count(&tracker));
-    if (print_records(&tracker) != 0) {
+    if (print_records(&tracker) != 0 || print_heap_stats(&tracker) != 0) {
         memprof_tracker_destroy(&tracker);
         return EXIT_FAILURE;
     }

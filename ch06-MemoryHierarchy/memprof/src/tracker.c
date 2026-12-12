@@ -79,6 +79,7 @@ memprof_status_t memprof_tracker_init(memprof_tracker_t *tracker)
     tracker->records = NULL;
     tracker->record_count = 0;
     tracker->record_capacity = 0;
+    tracker->stats = (memprof_heap_stats_t){0};
     return MEMPROF_STATUS_OK;
 }
 
@@ -97,6 +98,7 @@ void memprof_tracker_destroy(memprof_tracker_t *tracker)
     tracker->records = NULL;
     tracker->record_count = 0;
     tracker->record_capacity = 0;
+    tracker->stats = (memprof_heap_stats_t){0};
 }
 
 memprof_status_t memprof_track_allocation(memprof_tracker_t *tracker,
@@ -115,8 +117,11 @@ memprof_status_t memprof_track_allocation(memprof_tracker_t *tracker,
     if (find_active_address(tracker, address_value) != tracker->record_count) {
         return MEMPROF_STATUS_DUPLICATE_ADDRESS;
     }
-    if (tracker->record_count == SIZE_MAX) {
-        return MEMPROF_STATUS_OUT_OF_MEMORY;
+    if (tracker->stats.total_allocations == SIZE_MAX ||
+        tracker->stats.active_allocations == SIZE_MAX ||
+        size > SIZE_MAX - tracker->stats.total_bytes_requested ||
+        size > SIZE_MAX - tracker->stats.active_bytes) {
+        return MEMPROF_STATUS_OVERFLOW;
     }
 
     status = reserve_record(tracker);
@@ -136,6 +141,13 @@ memprof_status_t memprof_track_allocation(memprof_tracker_t *tracker,
         tracker->record_count + 1;
     tracker->records[tracker->record_count].active = true;
     ++tracker->record_count;
+    ++tracker->stats.total_allocations;
+    ++tracker->stats.active_allocations;
+    tracker->stats.total_bytes_requested += size;
+    tracker->stats.active_bytes += size;
+    if (tracker->stats.active_bytes > tracker->stats.peak_active_bytes) {
+        tracker->stats.peak_active_bytes = tracker->stats.active_bytes;
+    }
     return MEMPROF_STATUS_OK;
 }
 
@@ -153,7 +165,22 @@ memprof_status_t memprof_track_release(memprof_tracker_t *tracker,
         return MEMPROF_STATUS_ADDRESS_NOT_TRACKED;
     }
 
+    if (tracker->stats.total_releases == SIZE_MAX ||
+        tracker->records[index].size >
+            SIZE_MAX - tracker->stats.total_bytes_released) {
+        return MEMPROF_STATUS_OVERFLOW;
+    }
+    if (tracker->stats.active_allocations == 0 ||
+        tracker->stats.active_bytes < tracker->records[index].size ||
+        tracker->stats.active_allocations > tracker->stats.total_allocations) {
+        return MEMPROF_STATUS_INVALID_STATE;
+    }
+
     tracker->records[index].active = false;
+    ++tracker->stats.total_releases;
+    --tracker->stats.active_allocations;
+    tracker->stats.active_bytes -= tracker->records[index].size;
+    tracker->stats.total_bytes_released += tracker->records[index].size;
     return MEMPROF_STATUS_OK;
 }
 
@@ -166,20 +193,7 @@ bool memprof_is_tracked(const memprof_tracker_t *tracker, const void *address)
 
 size_t memprof_tracked_count(const memprof_tracker_t *tracker)
 {
-    size_t index;
-    size_t count = 0;
-
-    if (tracker == NULL) {
-        return 0;
-    }
-
-    for (index = 0; index < tracker->record_count; ++index) {
-        if (tracker->records[index].active) {
-            ++count;
-        }
-    }
-
-    return count;
+    return tracker == NULL ? 0 : tracker->stats.active_allocations;
 }
 
 size_t memprof_record_count(const memprof_tracker_t *tracker)
@@ -198,6 +212,17 @@ bool memprof_get_record(const memprof_tracker_t *tracker, size_t index,
     return true;
 }
 
+bool memprof_get_heap_stats(const memprof_tracker_t *tracker,
+                            memprof_heap_stats_t *stats)
+{
+    if (tracker == NULL || stats == NULL) {
+        return false;
+    }
+
+    *stats = tracker->stats;
+    return true;
+}
+
 const char *memprof_status_string(memprof_status_t status)
 {
     switch (status) {
@@ -211,6 +236,10 @@ const char *memprof_status_string(memprof_status_t status)
         return "address not tracked";
     case MEMPROF_STATUS_OUT_OF_MEMORY:
         return "out of memory";
+    case MEMPROF_STATUS_OVERFLOW:
+        return "statistics overflow";
+    case MEMPROF_STATUS_INVALID_STATE:
+        return "tracker state is inconsistent";
     }
 
     return "unknown status";

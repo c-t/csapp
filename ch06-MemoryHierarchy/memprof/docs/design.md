@@ -133,4 +133,16 @@ its history. Reusing an address after release appends a new record.
 
 Record access returns a copy of the record. Its site string is owned by the
 tracker and remains valid until `memprof_tracker_destroy`. Active allocation
-count and address queries continue to consider active records only.
+address queries match active records only. Phase 3 maintains the active count
+incrementally in the heap statistics.
+
+## Phase 3 Implementation
+
+`memprof_heap_stats_t` maintains allocation and release counts, requested and
+released byte totals, current active count and bytes, and peak active bytes.
+Successful allocation and release events update the record and statistics
+together. `memprof_get_heap_stats` returns a snapshot by value.
+
+Allocation updates reject counter or byte-total overflow before appending a
+record. Release updates validate the active-byte invariants before changing the
+record state. Failed updates leave records and statistics unchanged.
