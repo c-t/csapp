@@ -1,0 +1,10 @@
+Packed layout:
+  Distinct worker counters occupy nearby memory and may share cache lines.
+
+Padded layout:
+  Distinct worker counters occupy separate cache-line-sized slots.
+
+Both workloads:
+  Same worker count
+  Same counter type
+  Same increments per worker

@@ -1,0 +1,72 @@
+# FalseShare
+
+FalseShare is an educational benchmark for demonstrating false sharing in
+multithreaded programs. It compares independent counters placed close together
+with counters padded onto separate cache lines.
+
+## Overview
+
+False sharing occurs when threads update different variables that occupy the
+same cache-coherence line. The variables are logically independent, but the
+coherence protocol transfers ownership of the shared line between cores.
+
+## Goals
+
+- Understand cache-coherence granularity
+- Distinguish false sharing from true data sharing
+- Compare packed and cache-line-padded counters
+- Measure the impact of thread count and workload size
+- Explain variability in concurrent benchmarks
+
+## Learning Objectives
+
+- Cache-line behavior
+- Cache-coherence ownership and invalidation
+- Multithreaded workload design
+- Atomic operations and data-race correctness
+- Benchmark repeatability and interpretation
+
+## Progress
+
+- [x] Phase 0 - Investigation
+- [ ] Phase 1 - Thread Workload Infrastructure
+- [ ] Phase 2 - Packed Counter Workload
+- [ ] Phase 3 - Padded Counter Workload
+- [ ] Phase 4 - Timing and Benchmark Engine
+- [ ] Phase 5 - Thread Scaling and Repeated Trials
+- [ ] Phase 6 - Comparative Analysis
+- [ ] Phase 7 - Reporting
+- [ ] Phase 8 - FalseShare v1.0
+
+## Planned Experiment
+
+```text
+Packed Counters                 Padded Counters
+Thread 0 -> counter 0           Thread 0 -> cache line 0
+Thread 1 -> counter 1           Thread 1 -> cache line 1
+Thread 2 -> counter 2           Thread 2 -> cache line 2
+       Shared line                    Separate lines
+```
+
+Both workloads will use the same number of threads, increments, and counter
+type. Only counter placement should differ. The benchmark will report
+measurements, not assume padded counters are always faster on every system.
+
+## Build
+
+```bash
+make
+```
+
+## Run
+
+```bash
+./build/falseshare
+```
+
+## References
+
+- CS:APP Chapter 6
+- Cache-coherence protocols
+- Linux `perf c2c` false-sharing analysis
+- POSIX threads

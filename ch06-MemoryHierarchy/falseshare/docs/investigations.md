@@ -1,0 +1,107 @@
+# FalseShare Phase 0 Investigation
+
+## Problem Statement
+
+Multithreaded programs can suffer poor scaling even when threads update
+different variables and do not logically share data. If those variables occupy
+the same cache-coherence line, writes by one core can invalidate copies held by
+other cores.
+
+This behavior is called **false sharing**: the program's data ownership is
+independent, but the hardware maintains coherence at cache-line granularity.
+
+## Cache-Coherence Background
+
+Caches transfer and track data in cache lines rather than individual
+independent variables. A common line size is 64 bytes, though systems differ.
+When a core writes to a line, the coherence protocol may require exclusive
+ownership and invalidate other cached copies.
+
+Two threads updating distinct counters in one line can therefore cause the line
+to move between cores repeatedly. Counters on separate lines avoid that
+particular ownership conflict.
+
+## False Sharing vs. True Sharing
+
+### False Sharing
+
+- Threads update different variables.
+- The variables happen to occupy the same cache line.
+- The program has no logical dependency between those variables.
+- Coherence traffic is caused by physical placement.
+
+### True Sharing
+
+- Threads read or write the same variable or data structure.
+- Synchronization and ownership are required by the program itself.
+- Padding does not remove the logical communication.
+
+FalseShare will isolate false sharing by giving every worker a distinct counter.
+
+## Planned Workload
+
+### Packed Counters
+
+Store independent per-thread counters close together so multiple write targets
+fit on a cache line. Each worker repeatedly updates only its assigned counter.
+
+### Padded Counters
+
+Give each worker a cache-line-aligned, cache-line-sized counter slot. The
+worker's counter value, type, and iteration count remain the same as in the
+packed case.
+
+The comparison should change layout only. A 64-byte line is a reasonable
+educational default, but it is not universal; the implementation should make
+the assumption visible and avoid presenting it as hardware detection.
+
+## Correctness
+
+Each worker writes a distinct counter. Atomic increments are a straightforward
+way to ensure each iteration performs a memory update and remains data-race
+free, even if the compiler cannot otherwise observe the writes. The same atomic
+type and memory order must be used for both layouts.
+
+After joining all workers, validate each counter against its expected increment
+count. Correctness checks are required independently of timing results.
+
+## Measurement Considerations
+
+Results can vary with:
+
+- Number of available physical and logical cores
+- Thread scheduling and CPU migration
+- Cache topology and coherence implementation
+- Atomic-operation cost
+- Compiler and optimization settings
+- Background system load
+- Workload size and timer resolution
+
+The benchmark should warm up workloads, run multiple trials, and report a
+robust statistic such as the median. It should not assert that false sharing
+always produces a fixed slowdown or that padding always wins on every machine.
+
+Hardware counters and tools such as `perf c2c` may help explain results, but
+they should not be required for the basic experiment.
+
+## Project Goals
+
+FalseShare should answer:
+
+- What is false sharing, and how is it different from true sharing?
+- Do independent packed counters scale differently from padded counters?
+- How does the result vary with thread count?
+- Are all worker updates accounted for correctly?
+- How stable are the measurements across repeated trials?
+
+## Phase 0 Findings
+
+- False sharing is caused by independent writable values sharing a coherence
+  line, not by sharing the same C variable.
+- The packed and padded workloads must use equivalent update operations and
+  differ only in memory layout.
+- Per-thread counters avoid true-sharing contention.
+- Measurements are system-dependent and require correctness checks and repeated
+  trials.
+- A common 64-byte line is an explicit experiment assumption, not a universal
+  hardware fact.
