@@ -34,12 +34,17 @@ Report
 
 ### Thread Workload Infrastructure
 
-Responsibilities:
+Implemented in Phase 1 as a reusable worker runner. It:
 
-- Create and join worker threads
-- Assign each worker a distinct counter
-- Coordinate benchmark start and completion
-- Propagate worker setup and execution errors
+- Creates and joins a caller-selected number of POSIX threads.
+- Passes each callback a stable worker index and shared context.
+- Uses a mutex/condition-variable start gate so callbacks begin only after all
+  workers have been created successfully.
+- Aborts the gate and joins created threads when thread creation fails.
+- Propagates callback failures and pthread errors to the caller.
+
+Counter assignment and workload-specific coordination remain the
+responsibility of later phases.
 
 ### Packed Counter Workload
 

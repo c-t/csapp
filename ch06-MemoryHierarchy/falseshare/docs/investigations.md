@@ -1,5 +1,17 @@
 # FalseShare Phase 0 Investigation
 
+## Phase 1: Worker Infrastructure Findings
+
+- POSIX threads provide the required portable worker model for this experiment.
+- A condition-variable start gate lets the runner start all callbacks together
+  only after successful creation of the requested worker set.
+- If creation fails partway through, the gate can release existing workers in
+  abort mode and the runner joins them without entering the experiment.
+- Each callback receives a unique index and may return a nonzero status; the
+  runner reports the first observed callback or pthread failure.
+- The generic runner does not assign counters, enforce iteration counts, or
+  measure time; those concerns belong to subsequent phases.
+
 ## Problem Statement
 
 Multithreaded programs can suffer poor scaling even when threads update

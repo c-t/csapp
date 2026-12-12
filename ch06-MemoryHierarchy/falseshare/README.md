@@ -29,7 +29,7 @@ coherence protocol transfers ownership of the shared line between cores.
 ## Progress
 
 - [x] Phase 0 - Investigation
-- [ ] Phase 1 - Thread Workload Infrastructure
+- [x] Phase 1 - Thread Workload Infrastructure
 - [ ] Phase 2 - Packed Counter Workload
 - [ ] Phase 3 - Padded Counter Workload
 - [ ] Phase 4 - Timing and Benchmark Engine
@@ -51,6 +51,23 @@ Thread 2 -> counter 2           Thread 2 -> cache line 2
 Both workloads will use the same number of threads, increments, and counter
 type. Only counter placement should differ. The benchmark will report
 measurements, not assume padded counters are always faster on every system.
+
+## Phase 1: Thread Workload Infrastructure
+
+The worker runner creates a requested number of POSIX threads, releases their
+callbacks together after successful thread creation, and joins every worker
+before returning. A failed thread creation aborts the start gate so workers
+already created do not run the workload. Callback failures and thread-system
+errors are returned with the relevant worker index and error code when
+available.
+
+Run the infrastructure checks and demo with:
+
+```bash
+make test
+make
+./build/falseshare
+```
 
 ## Build
 

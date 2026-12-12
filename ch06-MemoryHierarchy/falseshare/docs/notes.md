@@ -1,5 +1,16 @@
 # FalseShare Development Notes
 
+## Phase 1
+
+Implemented the POSIX-thread worker runner with indexed callbacks, a shared
+start gate, join handling, and error propagation. Added tests for successful
+worker completion, callback failure reporting, and invalid arguments.
+
+Validation:
+
+- `make clean && make release` builds with strict C11 warnings, runs the
+  workload tests, and exercises the demo.
+
 ## Phase 0
 
 Project initialized.
