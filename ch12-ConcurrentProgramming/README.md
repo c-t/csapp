@@ -7,8 +7,8 @@ validation notes.
 
 ## Planned tool sequence
 
-1. [pcqueue](pcqueue/README.md) - bounded producer-consumer queue; Phase 0
-   investigation is complete.
+1. [pcqueue](pcqueue/README.md) - bounded producer-consumer queue; Phase 1
+   queue core is complete.
 2. `threadpool`
 3. `rwcache`
 4. `deadlockd`

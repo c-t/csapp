@@ -11,7 +11,7 @@ multiple POSIX threads, and explicit synchronization.
 Producer threads
        |
        v
-  bounded FIFO <--- empty-slot / available-item coordination
+  bounded FIFO <--- not-full / not-empty condition variables
        |
        v
 Consumer threads
@@ -25,36 +25,43 @@ the synchronization state. Queue state is protected while producers publish
 items and consumers remove them. A full queue blocks producers; an empty
 queue blocks consumers.
 
-## Initial synchronization model
+## Synchronization model
 
-The recommended implementation uses POSIX counting semaphores for free slots
-and available items, plus a mutex for ring-buffer state:
+The implementation uses a mutex for ring-buffer state and condition variables
+for the full and empty predicates:
 
-- `empty_slots` begins at queue capacity.
-- `available_items` begins at zero.
-- The mutex protects queue indices and slot access.
+- `not_full` is signaled after an item is removed.
+- `not_empty` is signaled after an item is inserted.
+- The mutex protects queue indices, slots, and occupancy.
 
-Operations reserve the relevant semaphore before accessing the ring and
-update the opposite semaphore only after the operation is complete. Semaphore
-wait interruption and initialization failure require explicit handling.
+Producers wait in a loop while the queue is full; consumers wait in a loop
+while it is empty. The loops recheck the predicates after every wakeup,
+including spurious wakeups.
 
-## Demo lifecycle
+## Phase 1 queue core
 
-The demo starts a fixed number of producers and consumers. Producers finish
-and are joined before the coordinator enqueues one stop item per consumer.
-Each consumer exits on its stop item; the coordinator then joins all
-consumers before destroying the queue's synchronization objects.
+`pcqueue_t` stores integer items in a dynamically allocated, fixed-capacity
+ring. `pcqueue_push` waits while the queue is full, writes the item while
+holding the mutex, advances the tail, and signals `not_empty`.
+`pcqueue_pop` waits while the queue is empty, removes the item while holding
+the mutex, and signals `not_full`. Condition-variable waits atomically
+release and reacquire the mutex.
 
-This initial design does not add a queue-wide close operation. The choice of
-work-item representation and how to distinguish stop items will be finalized
-before Phase 1 implementation.
+`pcqueue_size` reads occupancy under the same mutex. Initialization rejects
+zero capacity and values whose allocation size would overflow, and unwinds
+resources if a later initialization step fails.
+
+The caller must stop and join all users before destroying the queue. The
+current core has no close operation; stop-item representation and the
+producer/consumer shutdown protocol remain for a later phase.
 
 ## Validation
 
-Tests will verify sequential FIFO behavior, wraparound, blocking at empty and
-full boundaries, and exact concurrent delivery of unique work item IDs.
-Concurrent tests must not assume a deterministic interleaving between
-producers or consumers.
+The Phase 1 tests verify initialization errors, sequential FIFO behavior,
+wraparound, single-slot capacity, size reporting, invalid API arguments, and
+ordered delivery between one producer and one consumer. Later tests will
+cover exact multi-worker delivery without assuming a deterministic thread
+interleaving.
 
 ## Non-goals
 

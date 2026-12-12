@@ -52,8 +52,8 @@ systems.
 
 - [Chapter 12 roadmap](ch12-ConcurrentProgramming/README.md) — planned
   concurrency tools and implementation order.
-- [pcqueue](ch12-ConcurrentProgramming/pcqueue) — Phase 0 investigation for a
-  bounded producer-consumer queue.
+- [pcqueue](ch12-ConcurrentProgramming/pcqueue) — bounded producer-consumer
+  queue core; Phase 1 is complete.
 
 ## Build, run, and test
 

@@ -8,7 +8,7 @@ not a general-purpose queue library.
 ## Progress
 
 - [x] Phase 0 - Investigation and design boundaries
-- [ ] Phase 1 - Bounded queue core
+- [x] Phase 1 - Bounded queue core
 - [ ] Phase 2 - Concurrent producer-consumer workload
 - [ ] Phase 3 - Shutdown and error handling
 - [ ] Phase 4 - Reporting and demonstration
@@ -26,6 +26,21 @@ introduced.
 See [the investigation](docs/investigations.md), [design](docs/design.md), and
 [phase notes](docs/notes.md).
 
+## Phase 1 - Bounded queue core
+
+The queue is a fixed-capacity circular FIFO of integer items. It uses
+`not_full` and `not_empty` condition variables to block producers and
+consumers at the capacity boundaries, with a mutex protecting indices, slots,
+and occupancy. Waits recheck their predicates while holding the mutex.
+`pcqueue_size` returns a synchronized size snapshot. Public operations return
+zero on success or a POSIX error number.
+
+The Phase 1 tests cover initialization validation, FIFO order, wraparound,
+single-slot capacity, queue-size reporting, invalid API arguments, and
+single-producer/single-consumer delivery over a capacity-one queue.
+Multi-producer/multi-consumer workloads and shutdown behavior remain for later
+phases.
+
 ## Planned scope
 
 - A fixed-capacity circular FIFO
@@ -38,7 +53,15 @@ The initial design is lock-based and intended to expose the synchronization
 invariants. It will not be lock-free; that topic is reserved for the later
 `lfqueue` project.
 
-## Build and run
+## Build and test
 
-Phase 0 contains documentation only. Source, headers, a Makefile, and runnable
-examples will be introduced with the implementation phases.
+From this directory:
+
+```bash
+make
+make test
+```
+
+`make` builds `build/libpcqueue.a`. Phase 1 has no demo executable; the
+producer-consumer workload and CLI are planned for later phases. Use
+`make clean` to remove generated files.

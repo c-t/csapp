@@ -34,25 +34,26 @@ may still be using them.
 
 ### Mutex and condition variables
 
-Condition variables can express `not_empty`, `not_full`, and a closed state.
-Waiters must check predicates in loops while holding the mutex, and shutdown
-must broadcast to wake blocked producers and consumers. This supports a
-conventional `close` operation but requires careful predicate and wakeup
-logic.
+Condition variables express the `not_empty` and `not_full` predicates while a
+mutex protects the queue state. Waiters check predicates in loops while
+holding the mutex. A future close operation can set a closed state and
+broadcast to wake blocked producers and consumers; this requires explicit
+predicate and wakeup logic.
 
 ## Recommended baseline
 
-Use the semaphore-and-mutex bounded-buffer model for the first implementation
-because it maps directly to the classic producer-consumer synchronization
-pattern. Keep queue operations blocking. For the demo, join all producers
-before placing one stop item per consumer; consumers exit when they receive
-their stop item. This keeps termination explicit without adding a separate
-queue-close API to the initial core.
+Use the mutex-and-condition-variable model for the queue core. It lets
+producers and consumers wait directly on queue predicates and avoids
+maintaining separate semaphore permit counts alongside occupancy. Keep queue
+operations blocking. For the demo, join all producers before placing one stop
+item per consumer; consumers exit when they receive their stop item. This
+keeps termination explicit without adding a separate queue-close API to the
+initial core.
 
-The concrete payload representation remains a Phase 1 decision. Integer work
-item IDs are the simplest deterministic choice; a pointer payload is more
-reusable but brings ownership and lifetime rules that are not central to the
-first synchronization exercise.
+Phase 1 uses integer items. This keeps copying and ownership simple while the
+queue invariants are being established. A generic pointer payload could be
+more reusable, but it would add ownership and lifetime rules that are not
+central to the first synchronization exercise.
 
 ## Correctness invariants
 
@@ -94,7 +95,7 @@ first synchronization exercise.
 1. **Phase 0 - Investigation**: record the model, synchronization choices,
    invariants, scope, and tests.
 2. **Phase 1 - Queue core**: implement the bounded circular queue and its
-   synchronized blocking operations.
+   synchronized blocking operations. Complete.
 3. **Phase 2 - Workload**: run multiple producers and consumers over unique
    work item IDs.
 4. **Phase 3 - Lifecycle**: implement orderly worker termination, error
@@ -114,3 +115,18 @@ first synchronization exercise.
 - Shutdown and object lifetime are part of correctness, not optional cleanup.
 - Concurrency tests should verify exact item accounting without depending on
   thread scheduling order.
+
+## Phase 1 findings
+
+- The core stores integer items in a fixed-capacity circular buffer.
+- Condition variables coordinate full and empty predicates; a mutex protects
+  the buffer, its indices, and occupancy.
+- Zero and unrepresentable capacities are rejected before resources are
+  allocated.
+- Condition-variable waits recheck their predicates after every wakeup;
+  synchronization errors are surfaced as POSIX error numbers.
+- The Phase 1 tests cover FIFO order, wraparound, a capacity-one queue,
+  synchronized size queries, invalid arguments, and ordered delivery between
+  one producer and one consumer.
+- Concurrent workload, shutdown protocol, and explicit blocking tests remain
+  open for subsequent phases.
