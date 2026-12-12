@@ -2,9 +2,10 @@ CC ?= cc
 CFLAGS ?= -std=c11 -Wall -Wextra -Werror -pedantic -O2
 BUILD_DIR := build
 TARGET := $(BUILD_DIR)/libmassif.a
-OBJECT := $(BUILD_DIR)/tracker.o
+SOURCES := src/tracker.c src/report.c
+OBJECTS := $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(SOURCES))
 TEST_TARGET := $(BUILD_DIR)/test_tracker
-TEST_SOURCES := tests/test_tracker.c src/tracker.c
+TEST_SOURCES := tests/test_tracker.c $(SOURCES)
 
 .PHONY: all test clean
 
@@ -13,10 +14,10 @@ all: $(TARGET)
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
-$(OBJECT): src/tracker.c include/massif.h | $(BUILD_DIR)
-	$(CC) $(CFLAGS) -c src/tracker.c -o $@
+$(BUILD_DIR)/%.o: src/%.c include/massif.h | $(BUILD_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
 
-$(TARGET): $(OBJECT)
+$(TARGET): $(OBJECTS)
 	$(AR) rcs $@ $^
 
 $(TEST_TARGET): $(TEST_SOURCES) include/massif.h | $(BUILD_DIR)

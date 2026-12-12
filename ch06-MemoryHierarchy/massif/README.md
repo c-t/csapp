@@ -26,7 +26,7 @@ which logical allocation contexts account for that usage.
 - [x] Phase 1 - Allocation Event Tracking
 - [x] Phase 2 - Snapshots and Peak Usage
 - [x] Phase 3 - Context Attribution
-- [ ] Phase 4 - Timeline and Report
+- [x] Phase 4 - Timeline and Report
 - [ ] Phase 5 - Workloads and CLI
 - [ ] Phase 6 - Massif v1.0
 
@@ -117,6 +117,15 @@ first-seen order, with their active counts and requested bytes.
 `massif_get_snapshot_context` returns an indexed context summary; its label
 remains valid until the tracker is destroyed. Historical context summaries
 remain unchanged when later events alter live usage.
+
+## Phase 4 - Timeline and Report
+
+`massif_write_report` writes the current heap total, lifetime peak, snapshot
+timeline, and per-snapshot context summaries to a caller-provided stream. The
+ASCII bars scale current snapshot usage against lifetime peak bytes. Context
+labels are escaped so control characters cannot disrupt the report layout.
+Runs without snapshots are reported explicitly, and invalid tracker state or
+stream failures return an error status.
 
 ## Build and Run
 

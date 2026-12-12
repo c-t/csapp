@@ -569,6 +569,8 @@ const char *massif_status_string(massif_status_t status)
         return "heap statistics overflow";
     case MASSIF_STATUS_INVALID_STATE:
         return "tracker state is inconsistent";
+    case MASSIF_STATUS_IO_ERROR:
+        return "report output error";
     }
 
     return "unknown status";

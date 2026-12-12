@@ -64,3 +64,15 @@ snapshot records an offset and count into this history and includes only
 contexts with active allocations, in first-seen order. Context labels remain
 valid for the tracker lifetime, so older snapshots remain readable after
 allocations are released or the context table grows.
+
+## Phase 4 - Timeline and Report
+
+`massif_write_report` writes a caller-readable summary of current usage,
+lifetime peak, and each snapshot's current, interval-peak, lifetime-peak, and
+context-attributed usage. The ASCII timeline scales each current-usage bar to
+the overall lifetime peak. Context labels are escaped for report output, and a
+run with no snapshots is represented explicitly.
+
+Report generation validates snapshot totals against context summaries before
+writing. Invalid tracker state and stream write/flush failures are returned as
+explicit statuses; the function does not close the caller's stream.

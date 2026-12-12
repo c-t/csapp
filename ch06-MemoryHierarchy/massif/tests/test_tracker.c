@@ -334,6 +334,76 @@ static void test_context_table_growth(void)
     massif_tracker_destroy(&tracker);
 }
 
+static size_t read_report(FILE *stream, char *buffer, size_t buffer_size)
+{
+    size_t bytes_read;
+
+    assert(buffer_size > 1);
+    rewind(stream);
+    bytes_read = fread(buffer, 1, buffer_size - 1, stream);
+    assert(bytes_read < buffer_size - 1);
+    assert(feof(stream));
+    buffer[bytes_read] = '\0';
+    return bytes_read;
+}
+
+static void test_report(void)
+{
+    int first;
+    int second;
+    char output[4096];
+    FILE *stream = tmpfile();
+    FILE *full_stream;
+    massif_tracker_t tracker;
+
+    assert(stream != NULL);
+    assert(massif_tracker_init(&tracker) == MASSIF_STATUS_OK);
+    assert(massif_write_report(NULL, &tracker) ==
+           MASSIF_STATUS_INVALID_ARGUMENT);
+    assert(massif_write_report(stream, NULL) ==
+           MASSIF_STATUS_INVALID_ARGUMENT);
+    assert(massif_write_report(stream, &tracker) == MASSIF_STATUS_OK);
+    read_report(stream, output, sizeof(output));
+    assert(strstr(output, "No snapshots recorded.") != NULL);
+    assert(strstr(output, "Lifetime peak usage: 0 bytes") != NULL);
+
+    assert(massif_track_allocation(&tracker, &first, 64, "parse\nstep") ==
+           MASSIF_STATUS_OK);
+    {
+        massif_snapshot_t snapshot;
+        assert(massif_take_snapshot(&tracker, &snapshot) == MASSIF_STATUS_OK);
+    }
+    assert(massif_track_allocation(&tracker, &second, 36, "cache") ==
+           MASSIF_STATUS_OK);
+    assert(massif_track_release(&tracker, &first) == MASSIF_STATUS_OK);
+    {
+        massif_snapshot_t snapshot;
+        assert(massif_take_snapshot(&tracker, &snapshot) == MASSIF_STATUS_OK);
+    }
+    assert(massif_write_report(stream, &tracker) == MASSIF_STATUS_OK);
+    read_report(stream, output, sizeof(output));
+    assert(strstr(output, "Current heap usage: 36 bytes in 1 active allocation") !=
+           NULL);
+    assert(strstr(output, "Lifetime peak usage: 100 bytes") != NULL);
+    assert(strstr(output, "Timeline (current bytes; # scaled to lifetime peak "
+                          "100 bytes)") != NULL);
+    assert(strstr(output, "Context \"parse\\nstep\": 1 active allocation, "
+                          "64 bytes") != NULL);
+    assert(strstr(output, "Context \"cache\": 1 active allocation, 36 bytes") !=
+           NULL);
+
+    full_stream = fopen("/dev/full", "w");
+    if (full_stream != NULL) {
+        assert(massif_write_report(full_stream, &tracker) ==
+               MASSIF_STATUS_IO_ERROR);
+        fclose(full_stream);
+    }
+
+    assert(massif_track_release(&tracker, &second) == MASSIF_STATUS_OK);
+    massif_tracker_destroy(&tracker);
+    fclose(stream);
+}
+
 int main(void)
 {
     test_allocation_lifecycle();
@@ -342,5 +412,6 @@ int main(void)
     test_invalid_arguments();
     test_snapshots_and_interval_peaks();
     test_context_table_growth();
+    test_report();
     return EXIT_SUCCESS;
 }

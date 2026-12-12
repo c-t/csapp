@@ -3,6 +3,7 @@
 
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdio.h>
 
 typedef enum {
     MASSIF_STATUS_OK = 0,
@@ -11,7 +12,8 @@ typedef enum {
     MASSIF_STATUS_ADDRESS_NOT_TRACKED,
     MASSIF_STATUS_OUT_OF_MEMORY,
     MASSIF_STATUS_OVERFLOW,
-    MASSIF_STATUS_INVALID_STATE
+    MASSIF_STATUS_INVALID_STATE,
+    MASSIF_STATUS_IO_ERROR
 } massif_status_t;
 
 typedef struct {
@@ -84,6 +86,8 @@ bool massif_get_snapshot(const massif_tracker_t *tracker, size_t index,
 bool massif_get_snapshot_context(const massif_tracker_t *tracker,
                                  size_t snapshot_index, size_t context_index,
                                  massif_context_usage_t *context);
+massif_status_t massif_write_report(FILE *stream,
+                                    const massif_tracker_t *tracker);
 const char *massif_status_string(massif_status_t status);
 
 #endif

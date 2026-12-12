@@ -37,3 +37,14 @@ contexts in first-seen order.
 - Tests cover aggregation of multiple allocations under one label, distinct
   labels, copied label ownership, omission of inactive contexts, stable
   historical summaries, and context/snapshot storage growth.
+
+## Phase 4
+
+Added a caller-stream report with current/lifetime totals, a scaled ASCII
+timeline, snapshot peak details, and context summaries. Context labels are
+escaped in output; missing snapshots and I/O failures are handled explicitly.
+
+### Validation
+
+- Tests check empty and populated reports, context-label escaping, null
+  arguments, and write failures when `/dev/full` is available.

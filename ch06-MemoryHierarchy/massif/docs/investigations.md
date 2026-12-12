@@ -120,3 +120,12 @@ Valgrind Massif or an operating-system memory monitor.
   first-seen context order.
 - Context summary history is immutable after capture, and its label pointers
   remain valid until tracker destruction.
+
+## Phase 4 Findings
+
+- A timeline bar is scaled against the lifetime peak, so snapshot usage remains
+  comparable even when the peak occurred between snapshots.
+- Snapshot reports include interval and lifetime peaks alongside context
+  breakdowns; zero-context and no-snapshot cases are explicit.
+- Labels are escaped in output, and report writes and flushes return errors to
+  the caller rather than claiming success after an I/O failure.
