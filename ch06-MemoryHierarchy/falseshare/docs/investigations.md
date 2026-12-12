@@ -1,5 +1,16 @@
 # FalseShare Phase 0 Investigation
 
+## Phase 3: Padded Counter Findings
+
+- Each padded counter is aligned to the documented 64-byte cache-line
+  assumption and occupies at least one such slot.
+- C11 `aligned_alloc` is used because ordinary `malloc` does not guarantee
+  extended 64-byte alignment.
+- Packed and padded cases use the same atomic type, memory order, worker
+  count, and iteration count; only counter placement differs.
+- The selected 64-byte alignment is a compile-time experiment assumption, not
+  detected from hardware.
+
 ## Phase 2: Packed Counter Findings
 
 - A contiguous array of atomic 64-bit counters gives each worker a distinct

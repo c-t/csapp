@@ -63,11 +63,17 @@ platform-dependent and will be assessed against the padded workload in Phase 3.
 
 ### Padded Counter Workload
 
-Responsibilities:
+Implemented in Phase 3 with the same worker behavior and atomic counter type
+as the packed workload:
 
-- Align and pad counter slots to the documented line-size assumption
-- Keep update type and worker behavior equivalent to the packed case
-- Provide the reduced-false-sharing comparison case
+- Gives each counter a 64-byte alignment and at least 64 bytes of storage.
+- Allocates the array with C11 `aligned_alloc`, using the padded type's
+  alignment and an allocation size that is a multiple of that alignment.
+- Runs the same number of relaxed atomic increments per worker and returns
+  final counts after joining.
+
+The 64-byte value is an experiment assumption, not hardware detection. The
+demo verifies equivalent counts without making a performance claim.
 
 ### Timing and Benchmark Engine
 

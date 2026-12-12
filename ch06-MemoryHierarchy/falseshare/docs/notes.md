@@ -1,5 +1,17 @@
 # FalseShare Development Notes
 
+## Phase 3
+
+Implemented aligned, padded atomic counters using C11 `aligned_alloc`. The
+demo now runs both layouts with identical worker and iteration settings.
+Added tests for final counts, zero iterations, invalid arguments, and
+allocation-size overflow.
+
+Validation:
+
+- `make clean && make release` builds with strict C11 warnings, runs all three
+  test executables, and exercises both demo workloads.
+
 ## Phase 2
 
 Implemented the packed counter workload using contiguous atomic 64-bit

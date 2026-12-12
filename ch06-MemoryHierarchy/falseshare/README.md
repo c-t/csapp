@@ -31,7 +31,7 @@ coherence protocol transfers ownership of the shared line between cores.
 - [x] Phase 0 - Investigation
 - [x] Phase 1 - Thread Workload Infrastructure
 - [x] Phase 2 - Packed Counter Workload
-- [ ] Phase 3 - Padded Counter Workload
+- [x] Phase 3 - Padded Counter Workload
 - [ ] Phase 4 - Timing and Benchmark Engine
 - [ ] Phase 5 - Thread Scaling and Repeated Trials
 - [ ] Phase 6 - Comparative Analysis
@@ -81,6 +81,16 @@ count per worker.
 The counters are contiguous to form the packed-layout case. The exact cache-line
 effect depends on the platform and will be compared with the padded layout in a
 later phase.
+
+## Phase 3: Padded Counter Workload
+
+The padded workload keeps the same atomic 64-bit counter type, worker count,
+and increments per worker as the packed case. Each counter occupies an
+independently 64-byte-aligned slot, allocated with C11 `aligned_alloc`, to
+separate worker update targets under the experiment's documented 64-byte
+cache-line assumption. This is an explicit layout assumption, not runtime
+hardware detection. The demo displays both final counts; timing comparison is
+deferred to later phases.
 
 ## Build
 

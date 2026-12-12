@@ -4,6 +4,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#define FALSESHARE_CACHE_LINE_SIZE 64U
+
 typedef enum {
     FALSESHARE_STATUS_OK = 0,
     FALSESHARE_STATUS_INVALID_ARGUMENT,
@@ -24,8 +26,12 @@ falseshare_status_t falseshare_run_workers(size_t worker_count,
                                            falseshare_worker_fn worker,
                                            void *context,
                                            falseshare_error_t *error);
-/* final_counts must hold worker_count values. */
+/* Both counter workloads require final_counts to hold worker_count values. */
 falseshare_status_t falseshare_run_packed(size_t worker_count,
+                                          uint64_t iterations,
+                                          uint64_t *final_counts,
+                                          falseshare_error_t *error);
+falseshare_status_t falseshare_run_padded(size_t worker_count,
                                           uint64_t iterations,
                                           uint64_t *final_counts,
                                           falseshare_error_t *error);
