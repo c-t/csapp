@@ -21,7 +21,7 @@ the benchmark CPU's local NUMA node with memory placed on a different node.
 - [x] Phase 4 - Local/Remote Memory Workload
 - [x] Phase 5 - Timing and Repeated Trials
 - [x] Phase 6 - Comparative Analysis
-- [ ] Phase 7 - Reporting
+- [x] Phase 7 - Reporting
 - [ ] Phase 8 - NUMALab v1.0
 
 ## Experiment Model
@@ -125,6 +125,16 @@ reports observations only; remote memory is not assumed to be slower or local
 memory faster. If either measurement is unavailable or invalid, no comparison
 is produced.
 
+## Phase 7: Reporting
+
+The report API formats source CPU/node, local and remote case status, verified
+memory node, placement, working-set size, trial settings, median, throughput,
+transfer counts, and checksum. It includes the comparative ratio and relative
+change when both measurements are valid. Failed or unavailable cases include
+their status and system error code, and the report explicitly says when a
+comparison could not be made. The API is ready for command-line integration
+in Phase 8.
+
 ## Build and Run
 
 ```bash
@@ -136,7 +146,8 @@ make release
 
 Topology discovery, CPU affinity, memory policy, bounded allocation, placement
 verification, the sequential streaming workload, and repeated-trial timing
-and local/remote comparative analysis are implemented.
+and local/remote comparative analysis are implemented, along with reporting.
+The v1.0 command-line interface is still pending.
 
 ## References
 

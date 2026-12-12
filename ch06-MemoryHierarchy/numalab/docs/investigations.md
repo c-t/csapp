@@ -61,6 +61,10 @@ Phase 6 compares only verified results with matching workload and trial
 settings. It reports a remote/local throughput ratio and relative change but
 does not encode an assumption about which node should be faster.
 
+Phase 7 formats those results alongside source CPU/node, target memory node,
+placement verification, trial settings, and explicit unavailable/error
+statuses. It also reports when a comparison could not be made.
+
 ## Planned Experiment
 
 For a selected CPU on node A:

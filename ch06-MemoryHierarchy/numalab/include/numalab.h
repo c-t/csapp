@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 
 #define NUMALAB_SYSFS_NODE_DIRECTORY "/sys/devices/system/node"
 #define NUMALAB_PROC_STATUS_PATH "/proc/self/status"
@@ -103,6 +104,14 @@ typedef struct {
     bool remote_throughput_higher;
 } numalab_comparison_t;
 
+typedef struct {
+    numalab_status_t status;
+    int error_code;
+    bool node_id_known;
+    unsigned int node_id;
+    const numalab_benchmark_result_t *benchmark;
+} numalab_report_case_t;
+
 #define NUMALAB_AFFINITY_INITIALIZER {NULL, 0}
 
 /*
@@ -167,6 +176,15 @@ numalab_status_t numalab_compare_local_remote(
     unsigned int source_node_id, const numalab_benchmark_result_t *local,
     const numalab_benchmark_result_t *remote,
     numalab_comparison_t *comparison, numalab_error_t *error);
+/*
+ * Print benchmark cases and a comparison when both verified results exist.
+ * A failed or unavailable case is represented by status/error_code and a
+ * NULL benchmark pointer; node_id_known may still identify its target.
+ */
+numalab_status_t numalab_report_benchmark(
+    FILE *output, unsigned int source_cpu_id, unsigned int source_node_id,
+    const numalab_report_case_t *local_case,
+    const numalab_report_case_t *remote_case, numalab_error_t *error);
 numalab_status_t numalab_buffer_destroy(numalab_buffer_t *buffer,
                                         numalab_error_t *error);
 const char *numalab_status_string(numalab_status_t status);

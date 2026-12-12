@@ -101,10 +101,15 @@ Implemented in Phase 6:
 
 ### Reporting
 
-- Include CPU node, target memory node, working-set size, trial settings, and
-  placement verification.
-- Explain whether the remote case was measured or unavailable.
-- Document that placement and performance depend on the host and system policy.
+Implemented in Phase 7:
+
+- Include source CPU/node, target memory node, working-set size, trial
+  settings, placement verification, and measured results.
+- Explain whether the remote case was measured or unavailable and preserve
+  system failure codes.
+- Include comparative ratio and relative change without asserting a fixed
+  performance winner.
+- Provide report formatting for the Phase 8 command-line interface.
 
 ## Planned Phases
 
@@ -122,7 +127,7 @@ Phase 5 - Timing and Repeated Trials (implemented)
 
 Phase 6 - Comparative Analysis (implemented)
 
-Phase 7 - Reporting
+Phase 7 - Reporting (implemented)
 
 Phase 8 - NUMALab v1.0
 

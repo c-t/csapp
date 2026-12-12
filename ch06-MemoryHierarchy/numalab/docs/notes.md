@@ -1,5 +1,22 @@
 # NUMALab Development Notes
 
+## Phase 7
+
+Implemented report formatting for verified local/remote benchmark cases and
+explicitly unavailable cases. Reports include source CPU/node, case outcomes,
+verified memory nodes, working set, trial settings, medians, throughput,
+transfer counts, checksum, and comparative ratio/change when valid.
+
+Tests inspect measured and unavailable report output and verify that malformed
+case/result combinations are rejected rather than rendered as successful
+measurements.
+
+### Validation
+
+- `make -C ch06-MemoryHierarchy/numalab clean release` builds with strict C11
+  warnings and runs all tests, including report formatting checks.
+- The report function is ready for command-line integration in Phase 8.
+
 ## Phase 6
 
 Implemented local/remote result validation and comparative analysis. The local

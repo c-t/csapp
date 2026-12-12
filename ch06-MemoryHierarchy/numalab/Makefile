@@ -8,8 +8,9 @@ BUFFER_TEST_TARGET := $(BUILD_DIR)/test_buffer
 WORKLOAD_TEST_TARGET := $(BUILD_DIR)/test_workload
 BENCHMARK_TEST_TARGET := $(BUILD_DIR)/test_benchmark
 ANALYSIS_TEST_TARGET := $(BUILD_DIR)/test_analysis
+REPORT_TEST_TARGET := $(BUILD_DIR)/test_report
 SOURCES := src/main.c src/numalab.c src/topology.c src/controls.c \
-	src/buffer.c src/workload.c src/benchmark.c src/analysis.c
+	src/buffer.c src/workload.c src/benchmark.c src/analysis.c src/report.c
 TEST_SOURCES := tests/test_topology.c src/numalab.c src/topology.c
 CONTROLS_TEST_SOURCES := tests/test_controls.c src/numalab.c src/topology.c \
 	src/controls.c
@@ -19,6 +20,8 @@ WORKLOAD_TEST_SOURCES := tests/test_workload.c src/numalab.c src/workload.c
 BENCHMARK_TEST_SOURCES := tests/test_benchmark.c src/numalab.c \
 	src/workload.c src/benchmark.c
 ANALYSIS_TEST_SOURCES := tests/test_analysis.c src/numalab.c src/analysis.c
+REPORT_TEST_SOURCES := tests/test_report.c src/numalab.c src/analysis.c \
+	src/report.c
 
 .PHONY: all test run release clean
 
@@ -48,14 +51,19 @@ $(BENCHMARK_TEST_TARGET): $(BENCHMARK_TEST_SOURCES) include/numalab.h | $(BUILD_
 $(ANALYSIS_TEST_TARGET): $(ANALYSIS_TEST_SOURCES) include/numalab.h | $(BUILD_DIR)
 	$(CC) $(CFLAGS) $(ANALYSIS_TEST_SOURCES) -o $@
 
+$(REPORT_TEST_TARGET): $(REPORT_TEST_SOURCES) include/numalab.h | $(BUILD_DIR)
+	$(CC) $(CFLAGS) $(REPORT_TEST_SOURCES) -o $@
+
 test: $(TEST_TARGET) $(CONTROLS_TEST_TARGET) $(BUFFER_TEST_TARGET) \
-	$(WORKLOAD_TEST_TARGET) $(BENCHMARK_TEST_TARGET) $(ANALYSIS_TEST_TARGET)
+	$(WORKLOAD_TEST_TARGET) $(BENCHMARK_TEST_TARGET) $(ANALYSIS_TEST_TARGET) \
+	$(REPORT_TEST_TARGET)
 	./$(TEST_TARGET)
 	./$(CONTROLS_TEST_TARGET)
 	./$(BUFFER_TEST_TARGET)
 	./$(WORKLOAD_TEST_TARGET)
 	./$(BENCHMARK_TEST_TARGET)
 	./$(ANALYSIS_TEST_TARGET)
+	./$(REPORT_TEST_TARGET)
 
 run: all
 	./$(TARGET)
