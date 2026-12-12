@@ -1,5 +1,23 @@
 # NUMALab Development Notes
 
+## Phase 5
+
+Implemented `CLOCK_MONOTONIC` timing around the streaming workload, bounded
+untimed warmups, and repeated trials. The result retains per-trial durations,
+calculates the median, and reports logical read-plus-write throughput using
+that median. Placement must have been verified and matched before the runner
+will start.
+
+Tests validate parameter bounds, placement gating, positive trial durations,
+median ranges for odd/even trial counts, and throughput arithmetic.
+
+### Validation
+
+- `make -C ch06-MemoryHierarchy/numalab clean release` builds with strict C11
+  warnings and runs topology, control, buffer, workload, and benchmark tests.
+- NUMA measurement on this host remains blocked by the earlier `mbind`
+  `EINVAL`; synthetic buffer state is used to test the timing engine.
+
 ## Phase 4
 
 Implemented a sequential read-modify-write pass over the requested buffer

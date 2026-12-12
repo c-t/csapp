@@ -79,11 +79,19 @@ Implemented in Phase 4:
 - Reuse this identical access pattern for local and remote placements; timing
   is left to Phase 5.
 
-### Timing and Analysis
+### Timing and Repeated Trials
 
-- Warm up and repeat measurements using a monotonic clock.
-- Summarize local and remote latency or throughput without asserting a fixed
-  outcome.
+Implemented in Phase 5:
+
+- Perform a bounded number of untimed warmups and repeated measured trials
+  using `CLOCK_MONOTONIC`.
+- Preserve individual durations, compute median time, and report logical
+  read-plus-write throughput per median second.
+- Require a successful placement verification before running timed trials.
+
+### Comparative Analysis
+
+- Summarize local and remote throughput without asserting a fixed outcome.
 - Keep requested placement, verified placement, and measured performance
   distinguishable in results.
 
@@ -106,7 +114,7 @@ Phase 3 - Memory Allocation and Placement Verification (implemented)
 
 Phase 4 - Local/Remote Memory Workload (implemented)
 
-Phase 5 - Timing and Repeated Trials
+Phase 5 - Timing and Repeated Trials (implemented)
 
 Phase 6 - Comparative Analysis
 

@@ -9,6 +9,8 @@
 #define NUMALAB_PROC_STATUS_PATH "/proc/self/status"
 #define NUMALAB_MAX_BUFFER_SIZE (256U * 1024U * 1024U)
 #define NUMALAB_MAX_WORKLOAD_ITERATIONS 1000U
+#define NUMALAB_MAX_WARMUP_TRIALS 10U
+#define NUMALAB_MAX_MEASURED_TRIALS 100U
 
 typedef enum {
     NUMALAB_STATUS_OK = 0,
@@ -72,6 +74,18 @@ typedef struct {
     size_t iterations;
 } numalab_workload_result_t;
 
+typedef struct {
+    size_t warmup_count;
+    size_t trial_count;
+    size_t workload_iterations;
+    uint64_t bytes_read_per_trial;
+    uint64_t bytes_written_per_trial;
+    uint64_t checksum;
+    double trial_seconds[NUMALAB_MAX_MEASURED_TRIALS];
+    double median_seconds;
+    double throughput_bytes_per_second;
+} numalab_benchmark_result_t;
+
 #define NUMALAB_AFFINITY_INITIALIZER {NULL, 0}
 
 /*
@@ -119,6 +133,14 @@ numalab_status_t numalab_buffer_verify_placement(
 numalab_status_t numalab_buffer_run_streaming_workload(
     numalab_buffer_t *buffer, size_t iterations,
     numalab_workload_result_t *result, numalab_error_t *error);
+/*
+ * Requires a successful current placement verification. Warmups are untimed;
+ * each measured trial times the same streaming workload with CLOCK_MONOTONIC.
+ */
+numalab_status_t numalab_buffer_benchmark(
+    numalab_buffer_t *buffer, size_t warmup_count, size_t trial_count,
+    size_t workload_iterations, numalab_benchmark_result_t *result,
+    numalab_error_t *error);
 numalab_status_t numalab_buffer_destroy(numalab_buffer_t *buffer,
                                         numalab_error_t *error);
 const char *numalab_status_string(numalab_status_t status);

@@ -19,7 +19,7 @@ the benchmark CPU's local NUMA node with memory placed on a different node.
 - [x] Phase 2 - CPU Affinity and Memory Policy
 - [x] Phase 3 - Memory Allocation and Placement Verification
 - [x] Phase 4 - Local/Remote Memory Workload
-- [ ] Phase 5 - Timing and Repeated Trials
+- [x] Phase 5 - Timing and Repeated Trials
 - [ ] Phase 6 - Comparative Analysis
 - [ ] Phase 7 - Reporting
 - [ ] Phase 8 - NUMALab v1.0
@@ -104,6 +104,16 @@ verified and all pages match the requested node. This provides identical work
 for future local and remote comparisons; timing and comparative analysis are
 left to later phases.
 
+## Phase 5: Timing and Repeated Trials
+
+The benchmark runner performs up to 10 untimed warmups and records 1–100
+measured trials with `CLOCK_MONOTONIC`. It reports each trial duration, the
+median duration, and logical throughput (bytes read plus bytes written per
+median second), along with per-trial byte counts and checksum. It requires a
+successful placement verification and uses the same workload iteration count
+for every trial. Local/remote comparisons and result interpretation are left
+to later phases.
+
 ## Build and Run
 
 ```bash
@@ -114,8 +124,8 @@ make release
 ```
 
 Topology discovery, CPU affinity, memory policy, bounded allocation, placement
-verification, and the sequential streaming workload are implemented. Timing
-and comparative analysis are still pending.
+verification, the sequential streaming workload, and repeated-trial timing
+are implemented. Comparative analysis is still pending.
 
 ## References
 

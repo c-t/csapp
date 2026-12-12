@@ -53,6 +53,10 @@ Phase 4 uses a sequential read-modify-write pass over the buffer and records
 the logical transfer counts and checksum. The workload is shared by future
 local and remote trials and is gated on successful placement verification.
 
+Phase 5 times that workload with `CLOCK_MONOTONIC`, performs bounded warmups
+and repeated trials, and reports raw durations, median time, and logical
+read-plus-write throughput. Local/remote comparison remains a later phase.
+
 ## Planned Experiment
 
 For a selected CPU on node A:
