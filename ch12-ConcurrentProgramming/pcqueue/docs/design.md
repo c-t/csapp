@@ -79,10 +79,17 @@ queue user before destroying the synchronization objects.
 ## Phase 4 demonstration
 
 The `pcqueue` executable runs two producers and two consumers against a
-capacity-three queue, moving eight uniquely numbered items. It reports each
-enqueue and consume event, then prints requested/enqueued/consumed totals,
-unique-item count, and remaining queue size. The output notes that scheduling
-can change event order while the final accounting remains deterministic.
+capacity-three queue, moving eight uniquely numbered items. It reports the
+workload stages and then prints requested/enqueued/consumed totals, unique-item
+count, and remaining queue size. The output notes that scheduling can change
+event order while the final accounting remains deterministic.
+
+## Phase 6 release
+
+Version `1.0` is exposed through `PCQUEUE_VERSION`. The CLI accepts `demo`,
+`help`, and `version`; no arguments still run the demo. `make release` builds
+the static library and executable, runs the test suite, checks CLI behavior
+including invalid commands, and displays the version/help/demo output.
 
 ## Validation
 

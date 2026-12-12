@@ -6,6 +6,8 @@
 #include <stddef.h>
 #include <pthread.h>
 
+#define PCQUEUE_VERSION "1.0"
+
 typedef struct {
     int *items;
     size_t capacity;

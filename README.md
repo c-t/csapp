@@ -50,8 +50,9 @@ systems.
 
 ### Chapter 12: Concurrent Programming
 
-- [pcqueue](ch12-ConcurrentProgramming/pcqueue) — bounded producer-consumer
-  queue; Phases 1 and 2 are complete.
+- [pcqueue](ch12-ConcurrentProgramming/pcqueue) — v1.0 bounded
+  producer-consumer queue with a runnable demo and exact-once concurrency
+  tests.
 
 ## Build, run, and test
 

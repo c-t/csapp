@@ -106,7 +106,7 @@ central to the first synchronization exercise.
    concurrent item accounting. Complete with full/empty blocking and close
    wakeup tests.
 7. **Phase 6 - pcqueue v1.0**: integrate documentation, tests, CLI, and release
-   checks.
+   checks. Complete with the version/help/demo CLI and `make release`.
 
 ## Phase 0 findings
 
@@ -138,3 +138,5 @@ central to the first synchronization exercise.
   reports exact item accounting without implying a fixed event order.
 - Phase 5 verifies blocked operations resume after the matching state change
   and that close wakes blocked producers and consumers.
+- Phase 6 publishes version `1.0`, retains the no-argument demo, and checks
+  CLI modes, tests, and output through the release target.

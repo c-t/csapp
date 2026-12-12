@@ -1,6 +1,7 @@
 #include <errno.h>
 #include <stdbool.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "../include/pcqueue.h"
@@ -115,10 +116,10 @@ static int report_error(const char *operation, int error)
 {
     (void)fprintf(stderr, "pcqueue: %s: %s (%d)\n", operation,
                   strerror(error), error);
-    return 1;
+    return EXIT_FAILURE;
 }
 
-int main(void)
+static int run_demo(void)
 {
     pcqueue_t queue;
     pthread_t producers[PRODUCER_COUNT];
@@ -254,9 +255,56 @@ int main(void)
     }
     if (result == 0) {
         (void)printf("Result: PASS - all requested items were consumed once.\n");
-        return 0;
+        return EXIT_SUCCESS;
     }
 
     (void)printf("Result: FAIL\n");
     return report_error("workload", result);
+}
+
+static int print_help(FILE *stream, const char *program_name)
+{
+    if (fprintf(stream,
+                "pcqueue v%s bounded producer-consumer queue\n"
+                "Usage: %s [demo|help|version]\n\n"
+                "Modes:\n"
+                "  demo     Run the producer-consumer demonstration\n"
+                "  help     Show this help message\n"
+                "  version  Show the pcqueue version\n\n"
+                "With no command, runs the demonstration.\n",
+                PCQUEUE_VERSION, program_name) < 0 ||
+        ferror(stream) || fflush(stream) != 0 || ferror(stream)) {
+        return EXIT_FAILURE;
+    }
+    return EXIT_SUCCESS;
+}
+
+static int print_version(FILE *stream)
+{
+    if (fprintf(stream, "pcqueue v%s\n", PCQUEUE_VERSION) < 0 ||
+        ferror(stream) || fflush(stream) != 0 || ferror(stream)) {
+        return EXIT_FAILURE;
+    }
+    return EXIT_SUCCESS;
+}
+
+int main(int argc, char **argv)
+{
+    const char *program_name = argv[0];
+
+    if (argc > 2 ||
+        (argc == 2 && strcmp(argv[1], "demo") != 0 &&
+         strcmp(argv[1], "help") != 0 &&
+         strcmp(argv[1], "version") != 0)) {
+        (void)fprintf(stderr, "Invalid command.\n");
+        (void)print_help(stderr, program_name);
+        return EXIT_FAILURE;
+    }
+    if (argc == 2 && strcmp(argv[1], "help") == 0) {
+        return print_help(stdout, program_name);
+    }
+    if (argc == 2 && strcmp(argv[1], "version") == 0) {
+        return print_version(stdout);
+    }
+    return run_demo();
 }

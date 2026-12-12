@@ -61,8 +61,8 @@ and operations after close.
 ## Phase 4
 
 Added a runnable `build/pcqueue` demonstration with two producers, two
-consumers, and a capacity-three queue. It prints enqueue/consume events,
-explains the close-and-drain step, and reports requested, enqueued, consumed,
+consumers, and a capacity-three queue. It reports workload stages, explains
+the close-and-drain step, and summarizes requested, enqueued, consumed,
 unique, and remaining item counts. `make` now builds the demo and static
 library; `make run` launches the demo, while `make test` remains the
 automated correctness suite.
@@ -85,6 +85,19 @@ bounded timed condition wait, rather than relying on sleep-only timing.
 - `make clean all test` passes with strict C11 warnings.
 - The full test suite passes under ThreadSanitizer and AddressSanitizer/UBSan.
 
+## Phase 6
+
+Released pcqueue v1.0 with `demo`, `help`, and `version` CLI modes; running
+without a command continues to launch the demo. Added `make release` to build
+the static library and executable, run tests, check CLI modes and invalid
+commands, then print version/help/demo output.
+
+### Validation
+
+- `make clean && make release` passes with strict C11 warnings.
+- The version mode prints `pcqueue v1.0`; help, demo, and invalid-command
+  checks behave as documented.
+
 ### Next phase
 
-Integrate the documentation, tests, demo, and release checks for pcqueue v1.0.
+pcqueue v1.0 is complete.

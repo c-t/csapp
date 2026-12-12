@@ -13,7 +13,7 @@ not a general-purpose queue library.
 - [x] Phase 3 - Shutdown and error handling
 - [x] Phase 4 - Reporting and demonstration
 - [x] Phase 5 - Concurrency tests
-- [ ] Phase 6 - pcqueue v1.0
+- [x] Phase 6 - pcqueue v1.0
 
 ## Phase 0 - Investigation
 
@@ -63,10 +63,10 @@ Callers must still stop and join every thread using the queue before
 ## Phase 4 - Runnable demonstration
 
 The `pcqueue` executable runs two producers and two consumers with a
-capacity-three queue. It prints each item as it is enqueued and processed,
-announces queue closure, and summarizes requested, enqueued, consumed, unique,
-and remaining items. Thread scheduling can change event order; the final
-accounting is checked before reporting success.
+capacity-three queue. It reports the run stages, announces queue closure, and
+summarizes requested, enqueued, consumed, unique, and remaining items. Worker
+scheduling can change event order; final accounting is checked before
+reporting success.
 
 Run `./build/pcqueue` after building, or use `make run`.
 
@@ -78,6 +78,17 @@ checks that closing the queue wakes blocked consumers and producers with the
 documented result. Worker-start handshakes and bounded condition-variable
 waits are used instead of sleep-only timing checks. The multi-producer and
 multi-consumer test continues to verify exact once-only delivery.
+
+## Phase 6 - pcqueue v1.0
+
+The v1.0 release includes the queue library, runnable demo, concurrency tests,
+and CLI modes. Running with no command or with `demo` runs the demonstration;
+`help` lists the modes and `version` prints `pcqueue v1.0`. The version string
+is defined once as `PCQUEUE_VERSION` in the public header.
+
+`make release` builds the library and executable, runs queue and CLI checks,
+verifies that invalid commands fail, and displays the version, help, and demo
+output.
 
 ## Planned scope
 
@@ -98,15 +109,14 @@ From this directory:
 ```bash
 make
 ./build/pcqueue
+./build/pcqueue help
+./build/pcqueue version
+make test
+make release
 ```
 
 `make` builds both `build/libpcqueue.a` and the runnable `build/pcqueue`.
-The automated checks are separate:
-
-```bash
-make test
-```
-
 `make test` runs the sequential, single-producer/single-consumer,
 multi-producer/multi-consumer, blocking, and shutdown checks.
+`make release` additionally exercises all CLI modes and prints the demo.
 Use `make clean` to remove generated files.
