@@ -1,0 +1,15 @@
+NUMALab Phase 0 experiment plan
+
+Status: design only; no measurements have been taken.
+
+Benchmark CPU node: A
+Local memory node: A
+Remote memory node: B (must be a distinct accessible node)
+Working set: configurable and bounded
+Access pattern: identical sequential workload for both placements
+Placement: request target node, first-touch after policy, verify actual pages
+Measurements: warm-up plus repeated monotonic-clock trials
+Comparison: local versus remote median throughput/latency
+
+If fewer than two usable NUMA nodes are available, report the remote case as
+unavailable. Do not substitute ordinary allocation and label it remote.
