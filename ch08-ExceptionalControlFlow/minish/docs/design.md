@@ -36,10 +36,10 @@ for job-control behavior.
 1. **Phase 0 - Investigation**: record shell scope, process model, and tests.
    Complete.
 2. **Phase 1 - Input and parsing**: implement the input loop, tokenization,
-   quoted arguments, and parser errors. Complete; commands are displayed but
-   not executed.
+   quoted arguments, and parser errors. Complete.
 3. **Phase 2 - Foreground execution**: implement `fork`/`execvp`/`waitpid`,
-   status reporting, and command-not-found handling.
+   status reporting, and command-not-found handling. Complete. The shell
+   returns the last foreground command's exit status at EOF.
 4. **Phase 3 - Built-ins and lifecycle**: implement `cd`, `exit`, `help`,
    EOF handling, and cleanup/error paths.
 5. **Phase 4 - Interactive behavior**: add a clear prompt, usage guidance,

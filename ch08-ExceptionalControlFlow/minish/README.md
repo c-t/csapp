@@ -9,7 +9,7 @@ sequence.
 
 - [x] Phase 0 - Investigation and design boundaries
 - [x] Phase 1 - Input loop and command parsing
-- [ ] Phase 2 - Foreground command execution
+- [x] Phase 2 - Foreground command execution
 - [ ] Phase 3 - Built-ins and lifecycle errors
 - [ ] Phase 4 - Interactive behavior and demonstration
 - [ ] Phase 5 - Parser and process tests
@@ -30,11 +30,20 @@ behavior.
 See the [investigation](docs/investigations.md), [design](docs/design.md),
 and [phase notes](docs/notes.md).
 
-## Phase 1: parse-only shell
+## Phase 1: input and parsing
 
-Phase 1 reads one line at a time, tokenizes arguments, and displays the parsed
-argument vector. It does not execute commands yet. Use a terminal for the
-prompt and phase notice, or pipe lines in for non-interactive testing.
+Phase 1 implemented the line reader and tokenizer. Parsing splits on unquoted
+spaces and tabs, supports adjacent quoted and unquoted text, preserves empty
+quoted arguments, and treats backslash as an escape outside single quotes.
+Malformed quoting is reported without ending the input loop.
+
+## Phase 2: foreground execution
+
+Parsed commands now run as foreground child processes. `minish` uses
+`fork`/`execvp`/`waitpid`, reports each child's exit status or terminating
+signal, and continues after command-not-found and nonzero-exit results. On
+EOF, its exit status is the last command's status. The interactive banner
+reminds users that built-ins arrive in Phase 3; use Ctrl-D to exit for now.
 
 ```bash
 cd ch08-ExceptionalControlFlow/minish
@@ -42,8 +51,3 @@ make
 make run
 make test
 ```
-
-Parsing splits on unquoted spaces and tabs, supports adjacent quoted and
-unquoted text, preserves empty quoted arguments, and treats backslash as an
-escape outside single quotes. Unmatched quotes and trailing escapes are
-reported, and the input loop continues.

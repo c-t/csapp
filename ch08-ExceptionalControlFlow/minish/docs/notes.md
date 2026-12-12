@@ -18,8 +18,7 @@ excluded from the first release.
 
 ## Phase 1
 
-Implemented a line-oriented input loop and parser-only CLI. It prints parsed
-arguments in an escaped form and does not execute commands.
+Implemented a line-oriented input loop and tokenizer.
 
 ### Parser behavior
 
@@ -37,6 +36,23 @@ arguments in an escaped form and does not execute commands.
   empty arguments, escapes, malformed input, null termination, and cleanup.
 - Added a CLI smoke test for parsed output and recovery after a quoting error.
 
+## Phase 2
+
+Implemented foreground execution using `fork`, `execvp`, and `waitpid`. The
+parent retries interrupted waits, reports normal exit and signal termination,
+and returns to the input loop after child-level failures. The child reports
+`execvp` errors and exits with status 127 for a missing command or 126 for
+other execution failures. At EOF, the shell returns the last foreground
+command's status, mapping signal termination to 128 plus the signal number.
+
+### Validation
+
+- Added executor tests for successful, nonzero, and signal-terminated
+  commands.
+- Added a CLI test proving a missing command and a nonzero exit do not prevent
+  the next command from running.
+
 ### Next phase
 
-Implement foreground command execution with `fork`, `execvp`, and `waitpid`.
+Implement `cd`, `exit`, and `help` in the shell process, with lifecycle error
+handling.
