@@ -58,6 +58,21 @@ and operations after close.
 - `make clean all test` passes with strict C11 warnings.
 - The shutdown and MPMC tests pass under ThreadSanitizer.
 
+## Phase 4
+
+Added a runnable `build/pcqueue` demonstration with two producers, two
+consumers, and a capacity-three queue. It prints enqueue/consume events,
+explains the close-and-drain step, and reports requested, enqueued, consumed,
+unique, and remaining item counts. `make` now builds the demo and static
+library; `make run` launches the demo, while `make test` remains the
+automated correctness suite.
+
+### Validation
+
+- `make clean all test` passes with strict C11 warnings.
+- The demo reports all eight requested items enqueued and consumed exactly
+  once, with an empty queue at completion.
+
 ### Next phase
 
-Add reporting and a standalone workload demonstration.
+Expand concurrency tests for blocking boundaries and lifecycle edge cases.

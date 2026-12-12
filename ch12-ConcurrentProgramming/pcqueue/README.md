@@ -11,7 +11,7 @@ not a general-purpose queue library.
 - [x] Phase 1 - Bounded queue core
 - [x] Phase 2 - Concurrent producer-consumer workload
 - [x] Phase 3 - Shutdown and error handling
-- [ ] Phase 4 - Reporting and demonstration
+- [x] Phase 4 - Reporting and demonstration
 - [ ] Phase 5 - Concurrency tests
 - [ ] Phase 6 - pcqueue v1.0
 
@@ -59,7 +59,16 @@ other blocked workers.
 
 Callers must still stop and join every thread using the queue before
 `pcqueue_destroy`; destroy does not implicitly close or join workers.
-Reporting and a standalone demonstration remain for later phases.
+
+## Phase 4 - Runnable demonstration
+
+The `pcqueue` executable runs two producers and two consumers with a
+capacity-three queue. It prints each item as it is enqueued and processed,
+announces queue closure, and summarizes requested, enqueued, consumed, unique,
+and remaining items. Thread scheduling can change event order; the final
+accounting is checked before reporting success.
+
+Run `./build/pcqueue` after building, or use `make run`.
 
 ## Planned scope
 
@@ -79,11 +88,16 @@ From this directory:
 
 ```bash
 make
+./build/pcqueue
+```
+
+`make` builds both `build/libpcqueue.a` and the runnable `build/pcqueue`.
+The automated checks are separate:
+
+```bash
 make test
 ```
 
-`make` builds `build/libpcqueue.a`; `make test` runs the sequential,
-single-producer/single-consumer, multi-producer/multi-consumer, and shutdown
-checks.
-There is no demo executable or CLI yet; those are planned for later phases.
+`make test` runs the sequential, single-producer/single-consumer,
+multi-producer/multi-consumer, and shutdown checks.
 Use `make clean` to remove generated files.

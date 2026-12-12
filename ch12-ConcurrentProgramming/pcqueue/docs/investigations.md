@@ -100,7 +100,8 @@ central to the first synchronization exercise.
    handling, and safe synchronization cleanup. Complete with queue close,
    drain, and worker error reporting.
 5. **Phase 4 - Demonstration**: report requested, enqueued, and consumed work
-   without claiming deterministic scheduling order.
+   without claiming deterministic scheduling order. Complete with the
+   runnable `pcqueue` demo.
 6. **Phase 5 - Tests**: cover queue boundaries, blocking, wraparound, and
    concurrent item accounting.
 7. **Phase 6 - pcqueue v1.0**: integrate documentation, tests, CLI, and release
@@ -132,5 +133,7 @@ central to the first synchronization exercise.
 - The Phase 3 close protocol rejects new pushes, drains existing items, and
   wakes consumers so they can terminate; callers still join workers before
   destroying the queue.
+- The Phase 4 executable presents a small 2-producer/2-consumer run and
+  reports exact item accounting without implying a fixed event order.
 - Explicit full/empty blocking tests and broader concurrent test coverage
   remain open for subsequent phases.

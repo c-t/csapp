@@ -76,6 +76,14 @@ per-thread contexts and checked after joining.
 Closing does not replace joining workers. The caller must stop and join every
 queue user before destroying the synchronization objects.
 
+## Phase 4 demonstration
+
+The `pcqueue` executable runs two producers and two consumers against a
+capacity-three queue, moving eight uniquely numbered items. It reports each
+enqueue and consume event, then prints requested/enqueued/consumed totals,
+unique-item count, and remaining queue size. The output notes that scheduling
+can change event order while the final accounting remains deterministic.
+
 ## Validation
 
 The Phase 1 tests verify initialization errors, sequential FIFO behavior,
