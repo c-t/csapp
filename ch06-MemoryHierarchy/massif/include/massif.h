@@ -26,10 +26,22 @@ typedef struct {
 } massif_heap_stats_t;
 
 typedef struct {
+    size_t sequence;
+    size_t active_allocations;
+    size_t current_bytes;
+    size_t lifetime_peak_bytes;
+    size_t interval_peak_bytes;
+} massif_snapshot_t;
+
+typedef struct {
     massif_active_allocation_t *allocations;
     size_t allocation_count;
     size_t allocation_capacity;
     massif_heap_stats_t stats;
+    massif_snapshot_t *snapshots;
+    size_t snapshot_count;
+    size_t snapshot_capacity;
+    size_t interval_peak_bytes;
 } massif_tracker_t;
 
 massif_status_t massif_tracker_init(massif_tracker_t *tracker);
@@ -42,6 +54,11 @@ massif_status_t massif_track_release(massif_tracker_t *tracker, void *address);
 bool massif_is_tracked(const massif_tracker_t *tracker, const void *address);
 bool massif_get_heap_stats(const massif_tracker_t *tracker,
                            massif_heap_stats_t *stats);
+massif_status_t massif_take_snapshot(massif_tracker_t *tracker,
+                                     massif_snapshot_t *snapshot);
+size_t massif_snapshot_count(const massif_tracker_t *tracker);
+bool massif_get_snapshot(const massif_tracker_t *tracker, size_t index,
+                         massif_snapshot_t *snapshot);
 const char *massif_status_string(massif_status_t status);
 
 #endif

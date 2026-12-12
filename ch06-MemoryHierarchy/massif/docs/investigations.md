@@ -99,3 +99,14 @@ Valgrind Massif or an operating-system memory monitor.
 - Duplicate allocations and unknown releases are explicit errors; an address
   can be reused after its earlier event is released.
 - Dynamic table growth and byte totals are checked for overflow.
+
+## Phase 2 Findings
+
+- Snapshots preserve current count and bytes together with lifetime and
+  interval peaks.
+- An interval begins at the preceding snapshot's current heap level, so a
+  decrease after capture does not erase the interval's starting usage.
+- Capturing a snapshot appends history and resets only the interval peak;
+  lifetime peak and heap statistics remain unchanged.
+- Snapshot queries return copies, keeping stored history independent of caller
+  modifications.

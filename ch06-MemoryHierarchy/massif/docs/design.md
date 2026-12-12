@@ -19,6 +19,8 @@ Allocation Events
         +--> Current Requested Bytes
         |
         +--> Peak Requested Bytes
+        |
+        +--> Snapshot History
 ```
 
 ## Phase 1 - Allocation Event Tracking
@@ -37,3 +39,15 @@ The tracker does not retain released allocation history or allocation-context
 labels. Those are outside Phase 1 and the latter is introduced in Phase 3.
 Callers must initialize the tracker before use and must not modify its fields
 directly.
+
+## Phase 2 - Snapshots and Peak Usage
+
+Each snapshot stores a sequence number, active allocation count, current
+requested bytes, lifetime peak bytes, and interval peak bytes. The tracker
+retains snapshots in insertion order and returns copies by index.
+
+The first interval begins at tracker initialization. When a snapshot is taken,
+the interval peak is captured and then reset to current usage. Thus the
+interval peak includes the heap level at the start of the interval, even if
+usage only decreases afterward. Snapshot capacity and sequence arithmetic are
+checked before state is committed.

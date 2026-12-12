@@ -24,7 +24,7 @@ which logical allocation contexts account for that usage.
 
 - [x] Phase 0 - Investigation
 - [x] Phase 1 - Allocation Event Tracking
-- [ ] Phase 2 - Snapshots and Peak Usage
+- [x] Phase 2 - Snapshots and Peak Usage
 - [ ] Phase 3 - Context Attribution
 - [ ] Phase 4 - Timeline and Report
 - [ ] Phase 5 - Workloads and CLI
@@ -86,8 +86,7 @@ overflow without partially updating its state.
 The tracker exposes current allocation count, current bytes, and peak bytes.
 Released addresses are removed from the active table, so an address may be
 tracked again after release. Zero-byte events count as active allocations but
-do not increase byte totals. Allocation contexts and snapshots are added in
-later phases.
+do not increase byte totals. Allocation contexts are added in a later phase.
 
 Build and run the Phase 1 checks:
 
@@ -95,6 +94,18 @@ Build and run the Phase 1 checks:
 make
 make test
 ```
+
+## Phase 2 - Snapshots and Peak Usage
+
+`massif_take_snapshot` captures the current allocation count and requested
+bytes, the lifetime peak, and the peak observed since the previous snapshot.
+Snapshots receive increasing sequence numbers, are retained by the tracker,
+and can be retrieved by index. Capturing a snapshot starts the next interval
+with the current heap size as its baseline. Snapshot history grows
+dynamically and is released when the tracker is destroyed.
+
+The tests cover empty and populated snapshots, interval peak reset, persistent
+lifetime peaks, snapshot history growth, and invalid snapshot queries.
 
 ## Build and Run
 
