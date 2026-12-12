@@ -1,5 +1,18 @@
 # FalseShare Phase 0 Investigation
 
+## Phase 5: Scaling and Repeated-Trial Findings
+
+- Per-worker-count medians reduce sensitivity to isolated noisy samples; they
+  do not eliminate scheduler, topology, or system-load effects.
+- Alternating the first layout in each measured pair reduces a fixed
+  packed-first ordering bias.
+- Each timed run checks all worker counts against the requested iteration
+  count before the sample is accepted.
+- Timing continues to include allocation, thread creation, join, and cleanup
+  costs; both layouts use the same path and parameters.
+- Demo defaults of 1, 2, and 4 workers with five trials are illustrative, not
+  hardware-tuned recommendations.
+
 ## Phase 4: Timing Findings
 
 - POSIX `CLOCK_MONOTONIC` measures elapsed wall-clock nanoseconds without

@@ -33,7 +33,7 @@ coherence protocol transfers ownership of the shared line between cores.
 - [x] Phase 2 - Packed Counter Workload
 - [x] Phase 3 - Padded Counter Workload
 - [x] Phase 4 - Timing and Benchmark Engine
-- [ ] Phase 5 - Thread Scaling and Repeated Trials
+- [x] Phase 5 - Thread Scaling and Repeated Trials
 - [ ] Phase 6 - Comparative Analysis
 - [ ] Phase 7 - Reporting
 - [ ] Phase 8 - FalseShare v1.0
@@ -94,14 +94,24 @@ introduced in Phase 4.
 
 ## Phase 4: Timing and Benchmark Engine
 
-The benchmark runs one untimed warm-up for each layout, then times one full
-packed and padded workload invocation with POSIX `CLOCK_MONOTONIC`. It validates
-that every worker completed the requested increments before returning elapsed
-times in nanoseconds. Timings include counter allocation, thread creation,
-work, joins, and cleanup. Positive worker and iteration counts are required;
-repeated trials and thread-count scaling are deferred to Phase 5. A single
+The single-configuration benchmark API runs one untimed warm-up for each
+layout, then times one full packed and padded workload invocation with POSIX
+`CLOCK_MONOTONIC`. It validates that every worker completed the requested
+increments before returning elapsed times in nanoseconds. Timings include
+counter allocation, thread creation, work, joins, and cleanup. A single
 measurement is illustrative and does not establish that either layout is
 consistently faster.
+
+## Phase 5: Thread Scaling and Repeated Trials
+
+The scaling API accepts a list of positive worker counts, a positive iteration
+count, and a positive trial count. It warms each layout once for each worker
+count, validates every measured run, and alternates which layout runs first
+across trials. Results contain the median elapsed nanoseconds for each layout
+and worker count; for an even trial count, the median is the integer average of
+the two middle samples. The demo uses worker counts 1, 2, and 4 with five
+trials. Its measurements include allocation and thread lifecycle costs and are
+not guaranteed to favor either layout.
 
 ## Build
 

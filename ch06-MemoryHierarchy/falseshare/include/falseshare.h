@@ -28,6 +28,12 @@ typedef struct {
     uint64_t padded_elapsed_ns;
 } falseshare_benchmark_result_t;
 
+typedef struct {
+    size_t worker_count;
+    uint64_t packed_median_ns;
+    uint64_t padded_median_ns;
+} falseshare_scaling_result_t;
+
 typedef int (*falseshare_worker_fn)(size_t worker_index, void *context);
 
 falseshare_status_t falseshare_run_workers(size_t worker_count,
@@ -48,6 +54,11 @@ falseshare_status_t falseshare_benchmark(size_t worker_count,
                                          uint64_t iterations,
                                          falseshare_benchmark_result_t *result,
                                          falseshare_error_t *error);
+/* results must hold worker_count_count entries and are updated on success. */
+falseshare_status_t falseshare_benchmark_scaling(
+    const size_t *worker_counts, size_t worker_count_count,
+    uint64_t iterations, size_t trial_count,
+    falseshare_scaling_result_t *results, falseshare_error_t *error);
 const char *falseshare_status_string(falseshare_status_t status);
 
 #endif

@@ -89,6 +89,22 @@ The duration includes allocation and thread lifecycle costs. Thread scaling and
 repeated trials are handled in Phase 5; Phase 4 results are not statistical
 summaries.
 
+### Thread Scaling and Repeated Trials
+
+Implemented in Phase 5 through a scaling API that accepts worker-count
+configurations, an iteration count, and a trial count:
+
+- Performs one untimed warm-up per layout for each worker-count configuration.
+- Alternates packed-first and padded-first ordering across measured trials.
+- Validates every timed run, then reports the median elapsed nanoseconds for
+  each layout and configuration.
+- Defines an even-sized sample median as the integer average of its two middle
+  sorted samples.
+
+The demo exercises worker counts 1, 2, and 4 with five trials. Result summaries
+remain independent per worker count; comparative analysis is deferred to Phase
+6.
+
 ### Correctness Validation
 
 Responsibilities:

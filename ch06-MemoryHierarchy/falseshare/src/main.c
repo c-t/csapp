@@ -4,17 +4,20 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-enum { DEMO_WORKER_COUNT = 4 };
+enum { DEMO_CONFIG_COUNT = 3, DEMO_TRIAL_COUNT = 5 };
+static const size_t DEMO_WORKER_COUNTS[DEMO_CONFIG_COUNT] = {1, 2, 4};
 static const uint64_t DEMO_ITERATIONS = UINT64_C(100000);
 
 int main(void)
 {
-    falseshare_benchmark_result_t result;
+    falseshare_scaling_result_t results[DEMO_CONFIG_COUNT];
     falseshare_error_t error;
     falseshare_status_t status;
+    size_t index;
 
-    status = falseshare_benchmark(DEMO_WORKER_COUNT, DEMO_ITERATIONS,
-                                  &result, &error);
+    status = falseshare_benchmark_scaling(
+        DEMO_WORKER_COUNTS, DEMO_CONFIG_COUNT, DEMO_ITERATIONS,
+        DEMO_TRIAL_COUNT, results, &error);
     if (status != FALSESHARE_STATUS_OK) {
         fprintf(stderr, "Unable to run benchmark: %s",
                 falseshare_status_string(status));
@@ -30,12 +33,16 @@ int main(void)
         return EXIT_FAILURE;
     }
 
-    printf("FalseShare benchmark (one warm-up, one measured run per layout)\n"
-           "Workers: %d, increments per worker: %" PRIu64 "\n"
-           "Packed elapsed: %" PRIu64 " ns\n"
-           "Padded elapsed: %" PRIu64 " ns\n",
-           DEMO_WORKER_COUNT, DEMO_ITERATIONS, result.packed_elapsed_ns,
-           result.padded_elapsed_ns);
+    printf("FalseShare scaling benchmark\n"
+           "Increments per worker: %" PRIu64
+           "; trials per layout/configuration: %d; statistic: median ns\n"
+           "Worker count | Packed median | Padded median\n",
+           DEMO_ITERATIONS, DEMO_TRIAL_COUNT);
+    for (index = 0; index < DEMO_CONFIG_COUNT; ++index) {
+        printf("%12zu | %13" PRIu64 " | %13" PRIu64 "\n",
+               results[index].worker_count, results[index].packed_median_ns,
+               results[index].padded_median_ns);
+    }
 
     return EXIT_SUCCESS;
 }

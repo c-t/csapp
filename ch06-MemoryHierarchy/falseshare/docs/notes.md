@@ -1,5 +1,18 @@
 # FalseShare Development Notes
 
+## Phase 5
+
+Added repeated-trial scaling across caller-provided worker-count configurations.
+The engine alternates layout order, validates timed counter results, and returns
+per-layout medians. Updated the demo to use 1, 2, and 4 workers over five trials.
+Added tests for multi-configuration output, repeated trials, and invalid or
+overflowing inputs.
+
+Validation:
+
+- `make clean && make release` builds with strict C11 warnings, runs all four
+  test executables, and exercises the scaling demo.
+
 ## Phase 4
 
 Added a monotonic-clock benchmark that warms each layout once, measures one run
