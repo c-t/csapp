@@ -1,0 +1,109 @@
+# MemProf Design
+
+## Objective
+
+Track allocation and release events and summarize heap usage, allocation sites,
+peak usage, snapshots, and unreleased allocations.
+
+## Architecture
+
+```text
+Allocation Events
+        |
+        v
+Allocation Record Tracker
+        |
+        +--> Active Allocation Table
+        |
+        +--> Heap Statistics
+        |
+        +--> Allocation-Site Aggregation
+        |
+        +--> Snapshot Engine
+        |
+        +--> Leak and Summary Reports
+```
+
+## Planned Components
+
+### Allocation Tracker
+
+Responsibilities:
+
+- Record allocations
+- Match releases to addresses
+- Mark records active or released
+- Detect duplicate or invalid release events
+
+### Allocation Records
+
+Each record stores:
+
+- Address
+- Requested size
+- Logical allocation site
+- Sequence number
+- Active state
+- Release sequence
+
+### Heap Statistics
+
+Responsibilities:
+
+- Count active allocations
+- Count current active bytes
+- Track peak active bytes
+- Track total requested bytes
+- Track total released allocations and bytes
+
+### Allocation-Site Analysis
+
+Responsibilities:
+
+- Aggregate allocation count by site
+- Aggregate active and released bytes
+- Identify the largest active allocation site
+
+### Leak Detection
+
+Responsibilities:
+
+- Find all allocations active at end of run
+- Aggregate unreleased bytes
+- Report allocation address and size
+
+### Snapshots
+
+Responsibilities:
+
+- Capture active count and bytes
+- Record peak usage
+- Preserve stable sequence numbers
+- Compare heap growth between snapshots
+
+### Reporting
+
+Responsibilities:
+
+- Print allocation summaries
+- Print top allocation sites
+- Print snapshots
+- Print leak diagnostics
+
+## Planned Phases
+
+Phase 1 - Allocation Tracking
+
+Phase 2 - Allocation Records
+
+Phase 3 - Heap Statistics
+
+Phase 4 - Allocation-Site Analysis
+
+Phase 5 - Leak Detection
+
+Phase 6 - Snapshots and Peak Usage
+
+Phase 7 - Reporting
+
+Phase 8 - MemProf v1.0
