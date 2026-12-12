@@ -59,3 +59,16 @@ with `demo`, and provides a `help` mode.
 
 - Tests assert the complete snapshot/context profile, final zero live usage,
   the 5120-byte peak, CLI help/demo execution, and invalid-command rejection.
+
+## Phase 6
+
+Released Massif v1.0 with a public `MASSIF_VERSION` constant, a `version` CLI
+mode, and a `release` Makefile target. The CLI retains the no-argument demo
+behavior and supports the explicit `demo` and `help` modes.
+
+### Validation
+
+- `make release` builds the static library and CLI, runs tracker and workload
+  tests, checks CLI modes, and prints version/help/demo output.
+- A clean release run reports `Massif v1.0`; the deterministic demo retains its
+  six snapshots, 5120-byte peak, and zero active bytes at completion.

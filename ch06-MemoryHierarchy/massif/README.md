@@ -28,15 +28,15 @@ which logical allocation contexts account for that usage.
 - [x] Phase 3 - Context Attribution
 - [x] Phase 4 - Timeline and Report
 - [x] Phase 5 - Workloads and CLI
-- [ ] Phase 6 - Massif v1.0
+- [x] Phase 6 - Massif v1.0
 
 ## Scope
 
-This project will be a small, standalone C profiler inspired by Massif. It
-will use explicit allocation and release events, not intercept arbitrary
-process allocations or require Valgrind. It will report requested bytes
-tracked by its API; it will not claim to measure allocator metadata, process
-RSS, or stack usage.
+This project is a small, standalone C profiler inspired by Massif. It uses
+explicit allocation and release events, does not intercept arbitrary process
+allocations, and does not require Valgrind. It reports requested bytes tracked
+by its API; it does not claim to measure allocator metadata, process RSS, or
+stack usage.
 
 Unlike MemProf, which retains allocation history and reports potential
 unreleased allocations, Massif will emphasize heap-usage snapshots, peak
@@ -132,9 +132,16 @@ stream failures return an error status.
 The deterministic demo allocates and releases real heap blocks, recording six
 snapshots across the `input`, `cache`, and `scratch` contexts. Its peak
 requested heap usage is 5120 bytes; the final heap is empty. Run it with
-`./build/massif` or `./build/massif demo`; `help` prints usage. The demo
-requires an initialized tracker with no active allocations or prior
-snapshots.
+`./build/massif` or `./build/massif demo`; `help` prints usage and `version`
+prints `Massif v1.0`. The demo requires an initialized tracker with no active
+allocations or prior snapshots.
+
+## Phase 6 - Massif v1.0
+
+Phase 6 integrates the profiler, deterministic demo, documentation, tests, and
+release checks. The version is defined in the public header and shown by the
+CLI. The `release` target builds the library and executable, runs the unit and
+CLI checks, and executes the help, version, and demo modes.
 
 ## Build and Run
 
@@ -143,7 +150,9 @@ make
 ./build/massif
 ./build/massif demo
 ./build/massif help
+./build/massif version
 make test
+make release
 ```
 
 ## References

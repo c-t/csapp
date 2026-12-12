@@ -1,274 +1,60 @@
 # cachevec
 
-A cache-aware vector processing and optimization toolkit inspired by CS:APP, STREAM, BLAS, and modern performance-engineering techniques.
-
-## Overview
-
-cachevec explores how memory layout, cache locality, access patterns, and loop optimizations affect vector-processing performance.
-
-The project compares multiple vector kernels and optimization strategies to demonstrate the relationship between cache behavior and throughput.
-
-## Goals
-
-- Understand cache-aware vector processing
-- Measure vector-operation performance
-- Explore memory locality
-- Evaluate stride effects
-- Investigate loop optimizations
-- Generate performance recommendations
-
-## Learning Objectives
-
-- Vector operations
-- Cache locality
-- Memory bandwidth
-- Loop optimization
-- Throughput analysis
-- Performance engineering
+cachevec is an educational toolkit for exploring how memory layout and access
+patterns affect vector-processing performance.
 
 ## Progress
 
 - [x] Phase 0 - Investigation
-- [x] Phase 1 - Vector Infrastructure
-- [x] Phase 2 - Basic Vector Operations
-- [x] Phase 3 - Benchmark Engine
-- [x] Phase 4 - Stride Experiments
-- [x] Phase 5 - Loop Unrolling
-- [x] Phase 6 - Comparative Analysis
+- [x] Phase 1 - Vector infrastructure
+- [x] Phase 2 - Basic vector operations
+- [x] Phase 3 - Benchmark engine
+- [x] Phase 4 - Stride experiments
+- [x] Phase 5 - Loop unrolling
+- [x] Phase 6 - Comparative analysis
 - [x] Phase 7 - Reporting
-- [x] Phase 8 - Optimization Recommendations	
+- [x] Phase 8 - Optimization recommendations
 
-### Vector Infrastructure
+## Implemented workloads
 
-- Dynamic vector allocation
-- Dynamic vector cleanup
-- Sequential initialization
-- Contiguous memory layout
-- Vector validation framework
+- Dynamic vector allocation and cleanup
+- Addition, scaling, and dot product
+- Stride and loop-unrolling experiments
+- Comparative analysis, reporting, and optimization suggestions
 
-```text
-cachevec - Cache Aware Vector Toolkit
-Version: 0.1.0
+The default executable prints a small correctness example, then benchmarks
+vector workloads using built-in sizes and repetition counts. It does not
+currently accept command-line options to configure those workloads.
 
-Vector (8)
-====================
-1.00 2.00 3.00 4.00 5.00 6.00 7.00 8.00
-```
+## Build, run, and test
 
-### Basic Vector Operations
-
-- Vector addition
-- Vector scaling
-- Dot product computation
-- Correctness validation
-- Benchmark-ready computational kernels
-
-```text
-Vector A
-Vector (4)
-====================
-1.00 2.00 3.00 4.00
-
-Vector B
-Vector (4)
-====================
-1.00 2.00 3.00 4.00
-
-A + B
-Vector (4)
-====================
-2.00 4.00 6.00 8.00
-
-Scale A by 2
-Vector (4)
-====================
-2.00 4.00 6.00 8.00
-
-Dot Product : 60.00
-```
-
-### Benchmark Engine
-
-- Runtime measurement
-- Throughput calculation
-- Bandwidth estimation
-- Kernel benchmarking
-- Performance reporting
-
-### Stride Experiments
-
-- Configurable stride testing
-- Locality impact analysis
-- Throughput comparison
-- Bandwidth comparison
-- Cache-line utilization experiments
-
-### Key Finding
-
-Measured bandwidth decreased from:
-
-```text
-7.73 GB/s
-```
-
-to:
-
-```text
-0.90 GB/s
-```
-
-as stride increased from:
-
-```text
-1 → 64
-```
-
-This demonstrates the impact of cache locality on vector-processing performance.
-
-### Loop Unrolling
-
-- Unroll ×2 implementation
-- Unroll ×4 implementation
-- Unroll ×8 implementation
-- Throughput comparison
-- Instruction-level optimization analysis
-
-## Loop Unrolling Results
-
-```text
-| Kernel 				| Ops/sec 		| GB/s 	|
-|----------				|----------:	|------:|
-| Baseline Vector Add 	| 395,926,613 	| 8.85 	|
-| Unroll ×2 			| 431,686,853 	| 9.65 	|
-| Unroll ×4 			| 452,278,482 	| 10.11 |
-| Unroll ×8 			| 479,851,364 	| 10.73 |
-```
-
-### Best Result
-
-```text
-Unroll ×8
-```
-
-### Improvement
-
-```text
-10.73 / 8.85
-≈ 1.21x
-```
-
-Approximately:
-
-```text
-21%
-```
-
-higher bandwidth than the baseline implementation.
-
-## Comparative Analysis
-
-```text
-| Optimization 			| Bandwidth 	|
-|-----------------------|--------------:|
-| Vector Add Baseline 	| 8.85 GB/s 	|
-| Stride Best 			| 7.98 GB/s 	|
-| Stride Worst 			| 0.90 GB/s 	|
-| Unroll ×2 			| 9.65 GB/s 	|
-| Unroll ×4 			| 10.11 GB/s 	|
-| Unroll ×8 			| 10.73 GB/s 	|
-```
-
-### Optimization Impact
-
-Locality Impact:
-
-```text
-7.98 / 0.90
-≈ 8.87x
-```
-
-Loop-Unrolling Impact:
-
-```text
-10.73 / 8.85
-≈ 1.21x
-```
-
-### Key Finding
-
-Memory locality produced a much larger optimization benefit than loop unrolling.
-
-## Current Status
-
-Implemented:
-
-- Vector Infrastructure
-- Basic Vector Operations
-- Benchmark Engine
-- Stride Experiments
-- Loop Unrolling
-- Comparative Analysis
-- Reporting
-- Optimization Recommendations
-
-## Reporting
-
-The reporting feature generates detailed output on vector operations, benchmarking results, stride experiment outcomes, and loop unrolling effects.
-
-### Sample Report
-
-```text
-Cachevec Report
-====================
-
-Vector Operations:
-- Addition, Scaling, Dot Product
-
-Benchmark Results:
-- Ops/sec, GB/s
-
-Stride Experiment Results:
-- Stride Size, Bandwidth, Cache Utilization
-
-Loop Unrolling Effects:
-- Unroll Factor, Ops/sec, GB/s
-
-Optimization Recommendations:
-- Based on comparative analysis
-```
-
-## References
-
-- CS:APP Chapter 6
-- STREAM Benchmark
-- BLAS
-- Intel Optimization Manual
-- Agner Fog Optimization Manuals
-
-## Build
+From this directory:
 
 ```bash
 make
-```
-
-## Run
-
-```bash
 ./build/cachevec
-```
-
-## Test
-
-```bash
 make test
 ```
 
-The test suite validates vector allocation and operations, bandwidth calculation, stride experiments, and unrolling benchmarks.
+The automated tests cover vector allocation and operations, bandwidth
+calculation, stride experiments, and unrolling benchmarks. `make clean`
+removes generated binaries and test artifacts.
 
-## Release
+## Interpreting results
 
-```bash
-make release
-```
+Measured throughput varies with the processor, memory hierarchy, compiler and
+flags, operating system, and system load. The numerical results recorded
+during development do not include consistent machine and configuration
+metadata, and several were measured in different runs. They are illustrative
+observations, not expected output or comparable performance claims.
 
-The release target builds the application, runs all tests, and performs a release run.
+When recording a new result, capture the CPU and memory configuration,
+operating system, compiler and flags, workload size, repetition count, and
+complete output. In particular, do not infer a general speedup from one
+uncontrolled run.
+
+## Project notes
+
+- [Design](docs/design.md)
+- [Investigations](docs/investigations.md)
+- [Implementation notes](docs/notes.md)

@@ -79,7 +79,7 @@ stack  : 0x7fff9b48d904
 ## Current Status
 
 ```text
-PTSim Phase 0 Complete
+PTSim v1.0 - Phases 0 through 8 complete
 ```
 
 ## Phase 1 - Index Extraction
@@ -266,6 +266,36 @@ Frame Utilization  : 75.00%
 
 Key Learning:
 
-Translation cost is determined by the number of
-unique physical frames rather than the number of
-virtual addresses.
+Unique-frame counts describe frame reuse in this
+simulated workload; they are not a measurement of
+real translation cost.
+
+## Phase 8 - PTSim v1.0 summary
+
+The final report combines the input virtual address, extracted indices and
+offset, simulated frame and physical address, and a checklist of the
+implemented translation stages. The reported physical address is derived
+from the simulator's synthetic frame assignment.
+
+## Build, run, and test
+
+From this directory:
+
+```bash
+make
+./build/ptsim 0x7ffff84e371c
+make test
+```
+
+The executable accepts one integer virtual address, using decimal or
+`0x`-prefixed hexadecimal notation. The test target currently covers address
+index extraction; it does not independently test every simulated page-walk
+and reporting path. Use `make clean` to remove generated files.
+
+## Scope and limitations
+
+PTSim uses synthetic page-table entries and frame numbers to demonstrate the
+translation steps. It does not read the host's page tables or discover the
+actual physical address of a process mapping. Its address layout is an
+educational x86-64 model, not a complete implementation of every paging mode
+or architectural edge case.

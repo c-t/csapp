@@ -54,7 +54,7 @@ results are different.
 - Invalid releases, counter overflow, allocation failures, and output errors
   must be surfaced rather than silently ignored.
 
-## Planned Phases
+## Roadmap from Phase 0
 
 1. **Allocation Event Tracking** - maintain live allocation state and current
    requested bytes, validating duplicate and unknown events.
@@ -139,3 +139,14 @@ Valgrind Massif or an operating-system memory monitor.
   available without initializing the tracker.
 - Workload allocation and tracker errors are returned explicitly, and active
   blocks are released during error cleanup whenever tracker state permits.
+
+## Phase 6 Findings
+
+- The v1.0 CLI supports `demo`, `help`, and `version`; no arguments continue to
+  run the demo.
+- The `release` target builds the library and executable, runs tracker and
+  workload tests, and exercises all CLI modes.
+- Version information is exposed through `MASSIF_VERSION` and printed as
+  `Massif v1.0`.
+- The release preserves the measurement boundary: it profiles explicit API
+  events and does not claim process-wide allocation interception.

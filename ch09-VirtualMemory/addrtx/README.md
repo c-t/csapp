@@ -165,3 +165,26 @@ AddrTx v1.0
 ```
 
 Completed as part of the CS:APP Virtual Memory project series.
+
+## Build, run, and test
+
+From this directory:
+
+```bash
+make
+./build/addrtx 0x7fff4ca70d90
+make test
+```
+
+Pass one integer virtual address; decimal and `0x`-prefixed hexadecimal
+notation are accepted. The test target currently exercises address
+decomposition. `make clean` removes generated binaries.
+
+## Scope and limitations
+
+AddrTx decomposes the supplied virtual address and classifies it using the
+running process's `/proc/self/maps`. It does not inspect another process or
+query the operating system for the physical frame backing an address.
+Reported page-size variants are educational decompositions, not evidence that
+the current mapping uses a particular page size. Process addresses and mapping
+classifications can change between runs because of ASLR and process layout.

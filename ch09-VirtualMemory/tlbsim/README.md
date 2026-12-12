@@ -334,3 +334,32 @@ access locality.
 
 Repeated accesses benefit from cached
 translations, while random accesses do not.
+
+## Phase 8 - TLBSim v1.0
+
+The v1.0 demo brings together lookup, miss handling, page-walk simulation,
+translation insertion, FIFO/LRU replacement examples, statistics, and
+locality experiments.
+
+## Build, run, and test
+
+From this directory:
+
+```bash
+make
+./build/tlbsim
+make test
+```
+
+The executable runs built-in deterministic examples and does not accept a
+trace file or command-line workload. The tests cover basic lookup and the
+FIFO access sequence; the LRU, statistics, and locality demonstrations run
+through the example program but are not all independently covered by unit
+tests. Use `make clean` to remove generated files.
+
+## Scope and limitations
+
+TLBSim uses synthetic VPN-to-frame mappings and a simulated page walk. It
+does not query a processor's hardware TLB, read operating-system page tables,
+or measure real TLB performance counters. Its hit rates describe only the
+included simulated workloads.

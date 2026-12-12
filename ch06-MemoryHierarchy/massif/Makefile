@@ -9,7 +9,7 @@ TEST_TRACKER := $(BUILD_DIR)/test_tracker
 TEST_WORKLOAD := $(BUILD_DIR)/test_workload
 TEST_TARGETS := $(TEST_TRACKER) $(TEST_WORKLOAD)
 
-.PHONY: all test clean
+.PHONY: all test release clean
 
 all: $(TARGET) $(CLI_TARGET)
 
@@ -38,11 +38,17 @@ test: $(TEST_TARGETS) $(CLI_TARGET)
 	./$(TEST_TRACKER)
 	./$(TEST_WORKLOAD)
 	./$(CLI_TARGET) help >/dev/null
+	./$(CLI_TARGET) version >/dev/null
 	./$(CLI_TARGET) demo >/dev/null
 	@if ./$(CLI_TARGET) invalid >/dev/null 2>&1; then \
 		echo "Invalid Massif command unexpectedly succeeded"; \
 		exit 1; \
 	fi
+
+release: all test
+	./$(CLI_TARGET) version
+	./$(CLI_TARGET) help
+	./$(CLI_TARGET) demo
 
 clean:
 	rm -rf $(BUILD_DIR)

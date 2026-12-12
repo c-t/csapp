@@ -167,3 +167,25 @@ CallScope successfully explored:
 - Variadic functions
 - Runtime register inspection
 - Linux vs Windows ABI differences
+
+## Build and test
+
+From this directory:
+
+```bash
+make
+make test
+```
+
+The current `make test` target runs the pointer-argument example in
+`tests/test_pointers.c`; it does not run every example under `tests/`. Use
+`make clean` to remove the generated `test_pointers` executable.
+
+## Scope and interpretation
+
+The register and stack observations are for the System V AMD64 ABI on Linux.
+The Microsoft x64 material is a documented ABI comparison, not a claim that the
+examples were executed under Windows. Register allocation can also vary with
+the compiler, optimization level, argument types, and surrounding code; the
+project's debug-oriented build flags are intended to make the demonstrations
+easier to inspect.

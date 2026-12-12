@@ -11,20 +11,28 @@ It helps inspect:
 - local variables by explicit stack offset metadata
 - source-file and line mapping for call sites
 
-## Build
+## Build and test
 
 From this directory:
 
 ```bash
-gcc -D_GNU_SOURCE -Wall -Wextra -Werror -std=c17 -O0 -g -fno-omit-frame-pointer \
-  -Iinclude tests/test_simple.c src/stackviz.c -o test_simple -ldl -rdynamic
+make
+make test
 ```
 
-## Run
+The Makefile builds and tests `tests/test_simple.c`, producing `test_simple`.
+The recursion example is present in `tests/test_recursion.c` but is not part of
+the current `make test` target.
+
+Run the basic frame-inspection example with:
 
 ```bash
 ./test_simple
 ```
+
+`make clean` removes the generated executable. The examples require x86-64
+Linux and are compiled with debug information and frame pointers so the
+runtime frame layout is easier to inspect.
 
 ## Included examples
 

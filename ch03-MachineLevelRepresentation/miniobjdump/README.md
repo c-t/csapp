@@ -222,7 +222,7 @@ MiniObjDump can:
 ## Verification
 
 This implementation was validated by building the project and running it against ELF samples on x86-64 Linux. The tool successfully reads header metadata, section tables, symbol tables, and function-oriented disassembly output in the same style as `readelf`, `nm`, and `objdump`.
-- Generate ELF summary reports
+- Generate an ELF summary report
 
 ## Learning Outcomes
 
@@ -236,3 +236,19 @@ This project demonstrates:
 - Function metadata
 - Machine code storage
 - Executable organization
+
+## Build, run, and test
+
+From this directory:
+
+```bash
+make
+make test
+./miniobjdump build/hello
+```
+
+`make test` builds a small ELF fixture and runs MiniObjDump against it. To
+analyze another file, pass its path as the single argument. The implementation
+currently targets ELF64 binaries on x86-64 Linux; it is an educational parser,
+not a drop-in replacement for `objdump`. Use `make clean` to remove generated
+files.

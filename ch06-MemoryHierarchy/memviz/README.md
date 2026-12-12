@@ -1,161 +1,56 @@
 # MemViz
 
-MemViz (Memory Visualizer) is an educational tool that analyzes memory access
-traces and visualizes memory behavior.
+MemViz is an educational analyzer for memory-address traces. It summarizes
+page and cache-line access counts and derives locality, access-pattern, and
+hot-region visualizations.
 
-The goal is to understand:
+## Features
 
-- Memory access patterns
-- Spatial locality
-- Temporal locality
-- Page usage
-- Cache-line usage
-- Hot memory regions
+- Address-trace loading and address decomposition
+- Page and cache-line histograms and heat maps
+- Spatial and temporal locality analysis
+- Sequential, strided, looping, and random-pattern classification
+- A final summary of hot regions and cache-friendliness
 
-MemViz complements:
+All planned phases, through MemViz v1.0, are implemented.
 
-- PTSim
-- TLBSim
-- CacheSim
-
-and helps connect low-level memory accesses to observed performance.
-
-## Planned Features
-
-- Trace file parsing
-- Address analysis
-- Page statistics
-- Cache-line statistics
-- Access histograms
-- Spatial locality analysis
-- Temporal locality analysis
-- Heat maps
-- Pattern classification
+## Progress
 
 - [x] Phase 0 - Investigation
-- [x] Phase 1 - Trace Parser
-- [x] Phase 2 - Address Analysis
+- [x] Phase 1 - Trace parser
+- [x] Phase 2 - Address analysis
 - [x] Phase 3 - Histograms
-- [x] Phase 4 - Spatial Locality
-- [x] Phase 5 - Temporal Locality
-- [x] Phase 6 - Heat Maps
-- [x] Phase 7 - Pattern Classification
-- [x] Phase 8 - MemViz v1.0
+- [x] Phase 4 - Spatial locality
+- [x] Phase 5 - Temporal locality
+- [x] Phase 6 - Heat maps
+- [x] Phase 7 - Pattern classification
+- [x] Phase 8 - MemViz v1.0 summary
 
-## Current Features
+## Input format
 
-### Phase 1
+Provide one address per line. Addresses may use the integer formats accepted
+by C's base-detecting integer notation, including hexadecimal values such as
+`0x1000`. The included sample trace is `samples/sample_trace.txt`.
 
-- Load memory traces from file
-- Parse hexadecimal addresses
-- Store trace entries
-- Display loaded trace contents
-- Report total memory accesses
+MemViz analyzes the supplied addresses; it does not collect traces from a
+running program or read hardware performance counters.
 
-### Phase 2
+## Build, run, and test
 
-MemViz now derives:
+Run these commands from this directory:
 
-- Page Number
-- Page Offset
-- Cache Line Number
-- Cache Line Offset
-
-for every memory access.
-
-### Phase 3
-
-Implemented:
-
-- Page access histograms
-- Cache-line access histograms
-- Hot-region identification
-
-### Phase 4
-
-Implemented:
-
-- Cache-line transition analysis
-- Spatial locality scoring
-- Locality classification
-
-### Phase 5
-
-Implemented:
-
-- Address reuse detection
-- Reuse distance analysis
-- Temporal locality scoring
-- Temporal locality classification
-
-### Phase 6
-
-Implemented:
-
-- Page heat maps
-- Cache-line heat maps
-- Hot-region visualization
-
-### Phase 7
-
-Implemented:
-
-- Sequential pattern detection
-- Strided pattern detection
-- Looping pattern detection
-- Random access detection
-
-## Testing
-
-Run all assert-based unit tests:
-
-```sh
+```bash
+make
+./build/memviz samples/sample_trace.txt
 make test
 ```
 
-Build the application and run the test suite:
+The test suite has three assert-based executables covering trace parsing and
+address analysis, locality behavior, and pattern classification. `make clean`
+removes generated objects and binaries.
 
-```sh
-make release
-```
+## Project notes
 
-The tests cover:
-
-- Trace loading and address decomposition
-- Page and cache-line histograms
-- Spatial and temporal locality
-- Sequential, strided, looping, and random patterns
-
-## Testing Support
-
-Phase 7 functionality now has automated test coverage modeled after the CacheSim project:
-
-- Three assert-based test executables
-- `make test` for a test-only workflow
-- `make release` for a clean application build followed by tests
-- Strict warning and error checking with `-Werror`
-
-## Phase 8 - MemViz v1.0
-
-Phase 8 completes MemViz with a final trace summary containing:
-
-- Total memory accesses
-- Hottest page and access count
-- Hottest cache line and access count
-- Spatial locality score
-- Temporal locality score
-- Access-pattern classification
-- Overall cache-friendliness assessment
-
-The release also includes assert-based testing, strict warning checks, and
-`make test` / `make release` workflows.
-
-## Final Summary and Overall Assessment
-
-MemViz v1.0 is now complete. The following milestones were achieved:
-
-- Successful implementation of all planned features
-- Extensive testing with assert-based unit tests
-- Documentation updates and README completion
-
-MemViz is now ready for use as a memory analysis and visualization tool.
+- [Design](docs/design.md)
+- [Investigations](docs/investigations.md)
+- [Implementation notes](docs/notes.md)

@@ -56,6 +56,21 @@ make
 ./build/misscope samples/sample_trace.txt
 ```
 
+## Input format and model
+
+The input is a text trace with one operation and hexadecimal address per line:
+
+```text
+R 0x1000
+W 0x1004
+```
+
+`R` and `W` identify read and write accesses in the trace. The current cache
+analysis is a simplified, fixed direct-mapped model; it is intended to teach
+trace analysis, not reproduce a particular processor's cache hierarchy. The
+tool processes a supplied trace and does not collect hardware events from a
+running program.
+
 ### Trace Parsing
 
 - Parse memory traces
@@ -125,6 +140,9 @@ The test suite includes:
 
 - `test_parser`: validates trace loading, access counts, operation types, and hexadecimal addresses
 - `test_cache`: validates cache initialization, hit detection, miss detection, and statistics counters
+
+These tests cover the parser and cache core; they do not independently verify
+every classifier, hotspot calculation, recommendation, or report field.
 
 Run the build and test suite together:
 

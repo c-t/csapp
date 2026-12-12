@@ -5,6 +5,8 @@
 #include <stddef.h>
 #include <stdio.h>
 
+#define MASSIF_VERSION "1.0"
+
 typedef enum {
     MASSIF_STATUS_OK = 0,
     MASSIF_STATUS_INVALID_ARGUMENT,

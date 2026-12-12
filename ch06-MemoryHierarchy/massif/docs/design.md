@@ -3,8 +3,8 @@
 ## Objective
 
 Track explicit allocation and release events to maintain current and peak
-requested heap usage. Later phases will preserve snapshots, attribute usage to
-contexts, and report a timeline.
+requested heap usage, preserve snapshots, attribute usage to contexts, and
+report a timeline through a deterministic CLI workload.
 
 ## Architecture
 
@@ -21,6 +21,10 @@ Allocation Events
         +--> Peak Requested Bytes
         |
         +--> Snapshot History
+                  |
+                  +--> Context Summaries
+                  |
+                  +--> Timeline Report
 ```
 
 ## Phase 1 - Allocation Event Tracking
@@ -82,6 +86,18 @@ explicit statuses; the function does not close the caller's stream.
 The deterministic demo uses real heap allocations in three named contexts and
 captures six snapshots as the blocks are allocated and released. It finishes
 with no active allocation and demonstrates a 5120-byte peak. The CLI runs this
-profile by default or through the `demo` command; `help` prints usage. The
-workload requires an initialized tracker with no active allocations or
-snapshots.
+profile by default or through the `demo` command; `help` and `version` print
+the usage and release version. The workload requires an initialized tracker
+with no active allocations or snapshots.
+
+## Phase 6 - Massif v1.0
+
+The v1.0 release integrates the public tracker API, report generation, demo
+workload, CLI, documentation, tests, and Makefile release target. `MASSIF_VERSION`
+is the single version constant used by the CLI. `make release` builds the
+library and executable, runs the test suite, and exercises version, help, and
+demo modes.
+
+The release remains an explicit-event profiler: only allocations reported
+through its API are included, and byte counts represent requested allocation
+sizes rather than RSS or allocator overhead.
