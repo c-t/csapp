@@ -59,9 +59,13 @@ Implemented in Phase 2:
 
 ### Allocation and Placement Verification
 
-- Allocate a bounded page-aligned working set.
-- Apply policy before first-touching pages.
-- Query actual page locations and reject samples that do not match the request.
+Implemented in Phase 3:
+
+- Allocate a page-aligned anonymous mapping up to the 256 MiB hard limit.
+- Enforce policy-before-touch ordering and touch one byte on every page.
+- Query actual page locations with `move_pages(2)`.
+- Report requested-node and other-node page counts, and return a distinct
+  placement-mismatch status if any page is not on the requested node.
 
 ### Local/Remote Workload
 
@@ -93,7 +97,7 @@ Phase 1 - NUMA Topology Discovery
 
 Phase 2 - CPU Affinity and Memory Policy (implemented)
 
-Phase 3 - Memory Allocation and Placement Verification
+Phase 3 - Memory Allocation and Placement Verification (implemented)
 
 Phase 4 - Local/Remote Memory Workload
 

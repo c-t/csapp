@@ -1,5 +1,23 @@
 # NUMALab Development Notes
 
+## Phase 3
+
+Implemented a zero-initialized buffer lifecycle: bounded anonymous mapping,
+`MPOL_BIND` application before touch, one-byte-per-page first touch, and
+`move_pages` placement verification. A successful query records counts on and
+off the requested node; any off-node pages return a placement-mismatch status.
+The maximum requested working set is 256 MiB.
+
+Tests cover size limits, lifecycle ordering, cleanup, and policy/query outcomes.
+Where the kernel denies binding or page queries, the test reports and accepts
+the explicit system error rather than assuming placement.
+
+### Validation
+
+- `make -C ch06-MemoryHierarchy/numalab clean release` builds with strict C11
+  warnings and runs topology, control, and buffer tests.
+- This single-node host cannot demonstrate a remote-node placement mismatch.
+
 ## Phase 2
 
 Implemented calling-thread CPU affinity with saved-mask restoration and a

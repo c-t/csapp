@@ -7,6 +7,7 @@
 
 #define NUMALAB_SYSFS_NODE_DIRECTORY "/sys/devices/system/node"
 #define NUMALAB_PROC_STATUS_PATH "/proc/self/status"
+#define NUMALAB_MAX_BUFFER_SIZE (256U * 1024U * 1024U)
 
 typedef enum {
     NUMALAB_STATUS_OK = 0,
@@ -14,7 +15,8 @@ typedef enum {
     NUMALAB_STATUS_NOT_SUPPORTED,
     NUMALAB_STATUS_SYSTEM_ERROR,
     NUMALAB_STATUS_OUT_OF_MEMORY,
-    NUMALAB_STATUS_PARSE_ERROR
+    NUMALAB_STATUS_PARSE_ERROR,
+    NUMALAB_STATUS_PLACEMENT_MISMATCH
 } numalab_status_t;
 
 typedef struct {
@@ -41,6 +43,24 @@ typedef struct {
     void *saved_mask;
     size_t saved_mask_size;
 } numalab_affinity_t;
+
+typedef struct {
+    void *address;
+    size_t size;
+    size_t mapped_size;
+    size_t page_size;
+    size_t page_count;
+    unsigned int node_id;
+    bool policy_applied;
+    bool touched;
+} numalab_buffer_t;
+
+typedef struct {
+    size_t page_count;
+    size_t pages_on_requested_node;
+    size_t pages_on_other_nodes;
+    bool matches_requested_node;
+} numalab_placement_t;
 
 #define NUMALAB_AFFINITY_INITIALIZER {NULL, 0}
 
@@ -71,6 +91,23 @@ numalab_status_t numalab_affinity_restore_current_thread(
 numalab_status_t numalab_memory_policy_bind_range(
     void *address, size_t length, unsigned int node_id,
     numalab_error_t *error);
+/*
+ * Buffers must be zero-initialized. Allocate enforces the fixed maximum
+ * working-set size; bind before touching, then verify actual page locations.
+ */
+numalab_status_t numalab_buffer_allocate(size_t size,
+                                         numalab_buffer_t *buffer,
+                                         numalab_error_t *error);
+numalab_status_t numalab_buffer_bind_node(numalab_buffer_t *buffer,
+                                          unsigned int node_id,
+                                          numalab_error_t *error);
+numalab_status_t numalab_buffer_touch(numalab_buffer_t *buffer,
+                                      numalab_error_t *error);
+numalab_status_t numalab_buffer_verify_placement(
+    const numalab_buffer_t *buffer, numalab_placement_t *placement,
+    numalab_error_t *error);
+numalab_status_t numalab_buffer_destroy(numalab_buffer_t *buffer,
+                                        numalab_error_t *error);
 const char *numalab_status_string(numalab_status_t status);
 
 #endif

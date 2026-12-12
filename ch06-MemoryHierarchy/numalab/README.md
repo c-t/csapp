@@ -17,7 +17,7 @@ the benchmark CPU's local NUMA node with memory placed on a different node.
 - [x] Phase 0 - Investigation and Design
 - [x] Phase 1 - NUMA Topology Discovery
 - [x] Phase 2 - CPU Affinity and Memory Policy
-- [ ] Phase 3 - Memory Allocation and Placement Verification
+- [x] Phase 3 - Memory Allocation and Placement Verification
 - [ ] Phase 4 - Local/Remote Memory Workload
 - [ ] Phase 5 - Timing and Repeated Trials
 - [ ] Phase 6 - Comparative Analysis
@@ -81,6 +81,20 @@ are returned to the caller rather than silently ignored.
 The policy API is ready for the allocation and page-placement work in Phase 3.
 This host has one accessible memory node, so it cannot validate remote binding.
 
+## Phase 3: Memory Allocation and Placement Verification
+
+Phase 3 adds bounded anonymous mappings (maximum 256 MiB), explicit memory
+policy application, page-by-page first touch, and actual page-location queries
+through Linux `move_pages(2)`. The API enforces the order: allocate, bind,
+touch, then verify. It reports page counts and returns a placement-mismatch
+status unless every page is on the requested node. Kernel restrictions on
+page-location queries are reported as errors; requested placement is never
+treated as proof of actual placement.
+
+The current host has one accessible NUMA node. Local placement can be queried
+when the kernel permits it, but a remote placement mismatch cannot be
+demonstrated on this host.
+
 ## Build and Run
 
 ```bash
@@ -90,9 +104,9 @@ make test
 make release
 ```
 
-Topology discovery, CPU affinity, and range memory-policy requests are
-implemented. Allocation, placement verification, and measurements are still
-pending.
+Topology discovery, CPU affinity, memory policy, bounded allocation, and
+placement verification are implemented. The access workload and measurements
+are still pending.
 
 ## References
 

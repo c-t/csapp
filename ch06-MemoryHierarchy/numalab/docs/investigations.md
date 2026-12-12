@@ -43,6 +43,12 @@ requests use `mbind` with `MPOL_BIND` on a page-aligned range. The call is made
 before first-touch and does not migrate pages already resident in that range.
 Permission and kernel failures remain visible to callers.
 
+Phase 3 adds bounded anonymous mappings, enforces policy-before-touch order,
+and queries resident page locations through `move_pages`. A placement request
+is accepted only when every queried page is on the requested node; permission
+or kernel restrictions prevent verification rather than producing a
+success-shaped result.
+
 ## Planned Experiment
 
 For a selected CPU on node A:

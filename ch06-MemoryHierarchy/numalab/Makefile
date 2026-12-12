@@ -4,10 +4,13 @@ BUILD_DIR := build
 TARGET := $(BUILD_DIR)/numalab
 TEST_TARGET := $(BUILD_DIR)/test_topology
 CONTROLS_TEST_TARGET := $(BUILD_DIR)/test_controls
-SOURCES := src/main.c src/numalab.c src/topology.c src/controls.c
+BUFFER_TEST_TARGET := $(BUILD_DIR)/test_buffer
+SOURCES := src/main.c src/numalab.c src/topology.c src/controls.c src/buffer.c
 TEST_SOURCES := tests/test_topology.c src/numalab.c src/topology.c
 CONTROLS_TEST_SOURCES := tests/test_controls.c src/numalab.c src/topology.c \
 	src/controls.c
+BUFFER_TEST_SOURCES := tests/test_buffer.c src/numalab.c src/topology.c \
+	src/controls.c src/buffer.c
 
 .PHONY: all test run release clean
 
@@ -25,9 +28,13 @@ $(TEST_TARGET): $(TEST_SOURCES) include/numalab.h | $(BUILD_DIR)
 $(CONTROLS_TEST_TARGET): $(CONTROLS_TEST_SOURCES) include/numalab.h | $(BUILD_DIR)
 	$(CC) $(CFLAGS) $(CONTROLS_TEST_SOURCES) -o $@
 
-test: $(TEST_TARGET) $(CONTROLS_TEST_TARGET)
+$(BUFFER_TEST_TARGET): $(BUFFER_TEST_SOURCES) include/numalab.h | $(BUILD_DIR)
+	$(CC) $(CFLAGS) $(BUFFER_TEST_SOURCES) -o $@
+
+test: $(TEST_TARGET) $(CONTROLS_TEST_TARGET) $(BUFFER_TEST_TARGET)
 	./$(TEST_TARGET)
 	./$(CONTROLS_TEST_TARGET)
+	./$(BUFFER_TEST_TARGET)
 
 run: all
 	./$(TARGET)
