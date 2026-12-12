@@ -57,6 +57,10 @@ Phase 5 times that workload with `CLOCK_MONOTONIC`, performs bounded warmups
 and repeated trials, and reports raw durations, median time, and logical
 read-plus-write throughput. Local/remote comparison remains a later phase.
 
+Phase 6 compares only verified results with matching workload and trial
+settings. It reports a remote/local throughput ratio and relative change but
+does not encode an assumption about which node should be faster.
+
 ## Planned Experiment
 
 For a selected CPU on node A:

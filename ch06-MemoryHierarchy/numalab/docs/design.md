@@ -91,9 +91,13 @@ Implemented in Phase 5:
 
 ### Comparative Analysis
 
-- Summarize local and remote throughput without asserting a fixed outcome.
-- Keep requested placement, verified placement, and measured performance
-  distinguishable in results.
+Implemented in Phase 6:
+
+- Require verified results on the source node and a distinct remote node.
+- Require identical working-set, workload, warmup, trial, and transfer settings.
+- Report medians, throughputs, remote/local ratio, and percentage change.
+- Describe observed performance without asserting that a particular node is
+  always faster.
 
 ### Reporting
 
@@ -116,7 +120,7 @@ Phase 4 - Local/Remote Memory Workload (implemented)
 
 Phase 5 - Timing and Repeated Trials (implemented)
 
-Phase 6 - Comparative Analysis
+Phase 6 - Comparative Analysis (implemented)
 
 Phase 7 - Reporting
 

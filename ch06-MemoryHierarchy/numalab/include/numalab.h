@@ -78,6 +78,10 @@ typedef struct {
     size_t warmup_count;
     size_t trial_count;
     size_t workload_iterations;
+    size_t working_set_size;
+    unsigned int node_id;
+    bool placement_verified;
+    bool placement_matches;
     uint64_t bytes_read_per_trial;
     uint64_t bytes_written_per_trial;
     uint64_t checksum;
@@ -85,6 +89,19 @@ typedef struct {
     double median_seconds;
     double throughput_bytes_per_second;
 } numalab_benchmark_result_t;
+
+typedef struct {
+    unsigned int source_node_id;
+    unsigned int local_node_id;
+    unsigned int remote_node_id;
+    double local_median_seconds;
+    double remote_median_seconds;
+    double local_throughput_bytes_per_second;
+    double remote_throughput_bytes_per_second;
+    double remote_to_local_throughput_ratio;
+    double remote_throughput_change_percent;
+    bool remote_throughput_higher;
+} numalab_comparison_t;
 
 #define NUMALAB_AFFINITY_INITIALIZER {NULL, 0}
 
@@ -141,6 +158,15 @@ numalab_status_t numalab_buffer_benchmark(
     numalab_buffer_t *buffer, size_t warmup_count, size_t trial_count,
     size_t workload_iterations, numalab_benchmark_result_t *result,
     numalab_error_t *error);
+/*
+ * Compare only verified local and remote results with identical workloads.
+ * The ratio is remote throughput divided by local throughput; no performance
+ * outcome is assumed.
+ */
+numalab_status_t numalab_compare_local_remote(
+    unsigned int source_node_id, const numalab_benchmark_result_t *local,
+    const numalab_benchmark_result_t *remote,
+    numalab_comparison_t *comparison, numalab_error_t *error);
 numalab_status_t numalab_buffer_destroy(numalab_buffer_t *buffer,
                                         numalab_error_t *error);
 const char *numalab_status_string(numalab_status_t status);

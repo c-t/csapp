@@ -84,6 +84,10 @@ numalab_status_t numalab_buffer_benchmark(
     measured.warmup_count = warmup_count;
     measured.trial_count = trial_count;
     measured.workload_iterations = workload_iterations;
+    measured.working_set_size = buffer->size;
+    measured.node_id = buffer->node_id;
+    measured.placement_verified = buffer->placement_verified;
+    measured.placement_matches = buffer->placement_matches;
     for (index = 0; index < trial_count; ++index) {
         struct timespec start;
         struct timespec end;

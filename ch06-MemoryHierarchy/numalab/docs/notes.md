@@ -1,5 +1,24 @@
 # NUMALab Development Notes
 
+## Phase 6
+
+Implemented local/remote result validation and comparative analysis. The local
+result must target the source node, the remote result a distinct node, and
+both must have verified matching placement and identical workload settings.
+The output includes median durations, throughput, remote/local throughput
+ratio, and percent change relative to local throughput without assigning a
+fixed performance winner.
+
+Tests cover both ratio directions, relative change, placement and node
+validation, workload compatibility, and invalid throughput metadata.
+
+### Validation
+
+- `make -C ch06-MemoryHierarchy/numalab clean release` builds with strict C11
+  warnings and runs all topology, control, buffer, workload, benchmark, and
+  analysis tests.
+- No live remote comparison is possible on this single-node host.
+
 ## Phase 5
 
 Implemented `CLOCK_MONOTONIC` timing around the streaming workload, bounded

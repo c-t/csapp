@@ -20,7 +20,7 @@ the benchmark CPU's local NUMA node with memory placed on a different node.
 - [x] Phase 3 - Memory Allocation and Placement Verification
 - [x] Phase 4 - Local/Remote Memory Workload
 - [x] Phase 5 - Timing and Repeated Trials
-- [ ] Phase 6 - Comparative Analysis
+- [x] Phase 6 - Comparative Analysis
 - [ ] Phase 7 - Reporting
 - [ ] Phase 8 - NUMALab v1.0
 
@@ -114,6 +114,17 @@ successful placement verification and uses the same workload iteration count
 for every trial. Local/remote comparisons and result interpretation are left
 to later phases.
 
+## Phase 6: Comparative Analysis
+
+The analysis API accepts a verified local result on the source CPU's NUMA node
+and a verified remote result on a distinct node. It rejects mismatched working
+sets, iteration counts, warmups, trial counts, or byte counts. For valid
+results it reports local and remote medians and throughput, the remote/local
+throughput ratio, and the percentage change relative to local throughput. It
+reports observations only; remote memory is not assumed to be slower or local
+memory faster. If either measurement is unavailable or invalid, no comparison
+is produced.
+
 ## Build and Run
 
 ```bash
@@ -125,7 +136,7 @@ make release
 
 Topology discovery, CPU affinity, memory policy, bounded allocation, placement
 verification, the sequential streaming workload, and repeated-trial timing
-are implemented. Comparative analysis is still pending.
+and local/remote comparative analysis are implemented.
 
 ## References
 

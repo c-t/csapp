@@ -109,6 +109,10 @@ static void test_repeated_benchmark(void)
     assert(status == NUMALAB_STATUS_OK);
     assert(result.warmup_count == 1);
     assert(result.workload_iterations == 2);
+    assert(result.working_set_size == buffer.size);
+    assert(result.node_id == buffer.node_id);
+    assert(result.placement_verified);
+    assert(result.placement_matches);
     assert(result.bytes_read_per_trial == buffer_size * 2);
     assert(result.bytes_written_per_trial == buffer_size * 2);
     assert_successful_trials(&result, 3);
