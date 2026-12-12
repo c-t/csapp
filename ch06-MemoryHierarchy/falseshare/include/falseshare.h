@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stdio.h>
 
+#define FALSESHARE_VERSION "1.0"
 #define FALSESHARE_CACHE_LINE_SIZE 64U
 
 typedef enum {

@@ -56,7 +56,14 @@ test: $(TEST_TARGET) $(PACKED_TEST_TARGET) $(PADDED_TEST_TARGET) $(BENCHMARK_TES
 	./$(REPORT_TEST_TARGET)
 
 release: all test
+	./$(TARGET) version
+	./$(TARGET) help
+	./$(TARGET) demo >/dev/null
 	./$(TARGET)
+	@if ./$(TARGET) unknown >/dev/null 2>&1; then \
+		echo "Invalid command unexpectedly succeeded"; \
+		exit 1; \
+	fi
 
 clean:
 	rm -rf $(BUILD_DIR)

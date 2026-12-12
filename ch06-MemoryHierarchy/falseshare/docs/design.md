@@ -136,6 +136,13 @@ Implemented in Phase 7 as a `FILE *` report writer used by the demo:
 - Explains metric interpretation and measurement caveats.
 - Returns output and flush errors instead of silently reporting success.
 
+### FalseShare v1.0
+
+Phase 8 packages the analysis and report into a small CLI with `demo`, `help`,
+and `version` modes. Invoking the executable with no mode preserves the demo
+behavior. The release target exercises each mode and verifies invalid commands
+fail.
+
 ## Planned Phases
 
 Phase 1 - Thread Workload Infrastructure

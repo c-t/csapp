@@ -1,5 +1,12 @@
 # FalseShare Phase 0 Investigation
 
+## Phase 8: v1.0 Release Findings
+
+- The no-argument invocation continues to run the full demonstration.
+- Explicit `demo`, `help`, and `version` modes provide a small predictable CLI.
+- Invalid commands return failure and print usage guidance to standard error.
+- The release target exercises CLI modes, tests, and the complete report demo.
+
 ## Phase 7: Reporting Findings
 
 - The report includes enough configuration to interpret the per-worker results:

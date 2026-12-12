@@ -1,5 +1,17 @@
 # FalseShare Development Notes
 
+## Phase 8
+
+Released the integrated FalseShare v1.0 CLI with `demo`, `help`, and `version`
+modes; no arguments still run the benchmark report. Expanded `make release` to
+exercise the modes, reject an invalid command, run tests, and execute the
+default demo.
+
+Validation:
+
+- `make clean && make release` builds with strict C11 warnings, runs all six
+  test executables, checks CLI behavior, and writes the report.
+
 ## Phase 7
 
 Implemented a reusable `FILE *` report writer and routed the demo output

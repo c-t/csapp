@@ -36,7 +36,7 @@ coherence protocol transfers ownership of the shared line between cores.
 - [x] Phase 5 - Thread Scaling and Repeated Trials
 - [x] Phase 6 - Comparative Analysis
 - [x] Phase 7 - Reporting
-- [ ] Phase 8 - FalseShare v1.0
+- [x] Phase 8 - FalseShare v1.0
 
 ## Planned Experiment
 
@@ -133,6 +133,13 @@ as an assumption, and notes that allocation and thread lifecycle costs are
 included in timing. Reports are written to a caller-provided `FILE *`; the demo
 writes to standard output. Write and flush errors are returned explicitly.
 
+## Phase 8: FalseShare v1.0
+
+FalseShare v1.0 integrates the workload, scaling benchmark, analysis, and
+reporting into a runnable command-line tool. It reports version `1.0`; running
+with no mode or with `demo` runs the full scaling benchmark and comparative
+report. `help` documents the modes, and `version` prints the release version.
+
 ## Build
 
 ```bash
@@ -143,7 +150,13 @@ make
 
 ```bash
 ./build/falseshare
+./build/falseshare demo
+./build/falseshare help
+./build/falseshare version
 ```
+
+`make release` builds the tool, runs all tests, checks the CLI modes and invalid
+command handling, then exercises the default report.
 
 ## References
 
