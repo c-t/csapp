@@ -1,5 +1,20 @@
 # NUMALab Phase 0 Investigation
 
+## Phase 1: Topology Discovery Findings
+
+- Linux sysfs exposes online NUMA nodes and per-node CPU lists and memory
+  totals under `/sys/devices/system/node`.
+- `/proc/self/status` provides effective `Cpus_allowed_list` and
+  `Mems_allowed_list` masks, which can further restrict resources visible to a
+  process or container.
+- Topology and allowed masks identify candidate source/target nodes only.
+  Memory policy and actual page placement still require separate requests and
+  verification in later phases.
+- The discovery API accepts sysfs and proc paths for fixture-based tests; the
+  demo uses the host paths.
+- The current development host exposes only `node0`, so only single-node
+  discovery can be validated against live sysfs here.
+
 ## Problem Statement
 
 On a NUMA system, memory is divided into nodes attached to different processors

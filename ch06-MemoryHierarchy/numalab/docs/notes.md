@@ -1,5 +1,22 @@
 # NUMALab Development Notes
 
+## Phase 1
+
+Implemented Linux NUMA topology discovery. The API reads online node IDs,
+per-node CPU lists and memory totals, and intersects these with the calling
+process's CPU and memory-node allowances. The demo reports the discovered
+nodes and whether a remote memory candidate is available.
+
+Tests use a synthetic sysfs/proc fixture to cover non-contiguous node IDs,
+CPU-mask intersection, memory-node restrictions, candidate detection, and
+malformed topology data.
+
+### Validation
+
+- `make -C ch06-MemoryHierarchy/numalab clean release` builds with strict C11
+  warnings, runs topology tests, and prints live host topology.
+- The live host exposes a single node; remote placement remains untestable here.
+
 ## Phase 0
 
 Initialized the NUMALab project, defined its local-versus-remote placement

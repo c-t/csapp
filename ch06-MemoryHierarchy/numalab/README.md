@@ -15,7 +15,7 @@ the benchmark CPU's local NUMA node with memory placed on a different node.
 ## Progress
 
 - [x] Phase 0 - Investigation and Design
-- [ ] Phase 1 - NUMA Topology Discovery
+- [x] Phase 1 - NUMA Topology Discovery
 - [ ] Phase 2 - CPU Affinity and Memory Policy
 - [ ] Phase 3 - Memory Allocation and Placement Verification
 - [ ] Phase 4 - Local/Remote Memory Workload
@@ -55,15 +55,31 @@ Phase 0 defines the experiment and implementation roadmap. It does not yet
 discover topology, bind CPUs or memory, allocate benchmark buffers, or measure
 performance.
 
+## Phase 1: NUMA Topology Discovery
+
+Phase 1 reads online nodes and per-node CPU lists and memory totals from a
+caller-selected sysfs node directory. It intersects node CPU lists and node
+IDs with the current process's `Cpus_allowed_list` and `Mems_allowed_list` from
+`/proc/self/status`. The output distinguishes physical topology from resources
+available to this process. A topology query identifies possible remote targets
+but does not guarantee that later memory-policy requests will succeed.
+
+The discovery API accepts sysfs and proc paths so tests can use synthetic
+topology fixtures. The demo reads the host defaults and reports whether a
+remote memory candidate is visible. This host currently exposes only one NUMA
+node, so no remote benchmark is available here.
+
 ## Build and Run
 
 ```bash
 make
 ./build/numalab
+make test
+make release
 ```
 
-The Phase 0 executable is only a project scaffold. NUMA operations and
-measurements will be added in later phases.
+Topology discovery is implemented; affinity, memory policy, page placement,
+and measurements are still pending.
 
 ## References
 

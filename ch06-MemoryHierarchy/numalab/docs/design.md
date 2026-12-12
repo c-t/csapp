@@ -36,10 +36,15 @@ Report
 
 ### Topology Discovery
 
-- Enumerate online NUMA nodes.
-- Read each node's allowed CPUs and memory information.
-- Account for online nodes and host/container constraints.
-- Report remote comparison unavailable if fewer than two nodes are usable.
+Implemented in Phase 1:
+
+- Enumerates online NUMA nodes from the supplied sysfs node directory.
+- Reads each node's online CPU list and `MemTotal`.
+- Intersects node CPUs with the process's allowed CPU set and marks nodes
+  inside the process's allowed memory-node set.
+- Reports a remote-memory candidate only when an allowed CPU has local memory
+  and a distinct allowed memory node has nonzero memory.
+- Keeps requested topology paths injectable for deterministic tests.
 
 ### CPU Affinity and Memory Policy
 
