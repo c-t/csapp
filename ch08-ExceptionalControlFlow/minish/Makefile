@@ -57,6 +57,9 @@ test: $(TEST_TARGET) $(EXECUTOR_TEST_TARGET) $(BUILTIN_TEST_TARGET) $(TARGET)
 	grep -Fq 'exited with status 127' $(BUILD_DIR)/cli-test.out
 	grep -Fq 'recovered' $(BUILD_DIR)/cli-test.out
 	grep -Fq 'minish: child' $(BUILD_DIR)/cli-test.out
+	@if grep -Fq 'minish> ' $(BUILD_DIR)/cli-test.out; then \
+		echo "minish printed an interactive prompt for piped input"; exit 1; \
+	fi
 	printf '/bin/false\n' | ./$(TARGET) > /dev/null 2>&1; \
 		test $$? -eq 1
 	printf 'cd /\n/bin/pwd\nhelp\ncd /minish-phase3-no-such-directory\n/bin/echo recovered\nexit 7\n/bin/echo should-not-run\n' \
@@ -92,7 +95,7 @@ test: $(TEST_TARGET) $(EXECUTOR_TEST_TARGET) $(BUILTIN_TEST_TARGET) $(TARGET)
 		$(BUILD_DIR)/demo-test.out
 
 release: all test
-	@echo "minish Phase 4 checks passed"
+	@echo "minish Phase 5 checks passed"
 
 clean:
 	rm -rf $(BUILD_DIR)

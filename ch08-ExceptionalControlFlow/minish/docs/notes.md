@@ -80,6 +80,21 @@ built-ins, child status reporting, and recovery after a failed command.
   reporting, and continued execution.
 - Verified the normal test and release targets still work.
 
+## Phase 5
+
+Expanded the focused suite with repeated successful/malformed parser cycles,
+repeated alternating child exit statuses, and invalid built-in argument
+checks. The CLI integration suite verifies prompt suppression for piped
+input, malformed-input recovery, exit-status propagation, builtin effects,
+and completion of the reproducible demo.
+
+### Validation
+
+- `make test` and `make release` pass with strict C11 warnings enabled.
+- Parser, executor, and built-in tests also pass with AddressSanitizer and
+  UndefinedBehaviorSanitizer.
+
 ### Next phase
 
-Complete the focused test suite and release checks.
+Integrate documentation, CLI behavior, tests, and release checks for minish
+v1.0.

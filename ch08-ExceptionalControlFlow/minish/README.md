@@ -12,7 +12,7 @@ sequence.
 - [x] Phase 2 - Foreground command execution
 - [x] Phase 3 - Built-ins and lifecycle errors
 - [x] Phase 4 - Interactive behavior and demonstration
-- [ ] Phase 5 - Parser and process tests
+- [x] Phase 5 - Parser and process tests
 - [ ] Phase 6 - minish v1.0
 
 ## Proposed scope
@@ -83,3 +83,7 @@ make
 make run
 make test
 ```
+
+`make test` covers parsing and cleanup, built-in validation, repeated
+foreground child execution, child exit/signal status, error recovery, and the
+demonstration input.

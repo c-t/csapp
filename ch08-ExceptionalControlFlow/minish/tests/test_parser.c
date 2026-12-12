@@ -86,11 +86,40 @@ static void test_empty_and_malformed_input(void)
     minish_command_free(&command);
 }
 
+static void test_repeated_parse_and_cleanup(void)
+{
+    size_t iteration;
+
+    for (iteration = 0; iteration < 128; ++iteration) {
+        minish_command command = {0, NULL};
+        minish_parse_status status;
+
+        status = minish_parse_line("tool 'two words' \"\"", &command);
+        check(status == MINISH_PARSE_OK && command.argc == 3,
+              "repeated parse preserves token count");
+        if (status == MINISH_PARSE_OK && command.argc == 3) {
+            check(strcmp(command.argv[1], "two words") == 0,
+                  "repeated parse preserves quoted argument");
+            check(strcmp(command.argv[2], "") == 0,
+                  "repeated parse preserves empty argument");
+        }
+        minish_command_free(&command);
+
+        status = minish_parse_line("partial 'unfinished", &command);
+        check(status == MINISH_PARSE_UNMATCHED_SINGLE_QUOTE,
+              "repeated malformed parse is rejected");
+        check(command.argc == 0 && command.argv == NULL,
+              "repeated malformed parse frees partial state");
+        minish_command_free(&command);
+    }
+}
+
 int main(void)
 {
     test_whitespace_and_quotes();
     test_escapes();
     test_empty_and_malformed_input();
+    test_repeated_parse_and_cleanup();
 
     if (failures != 0) {
         fprintf(stderr, "%d parser test(s) failed\n", failures);

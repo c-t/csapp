@@ -47,7 +47,7 @@ for job-control behavior.
 5. **Phase 4 - Interactive behavior**: add a clear prompt, usage guidance,
    and a small reproducible demonstration. Complete.
 6. **Phase 5 - Tests**: cover parsing, built-ins, successful and failed
-   commands, child status, and repeated command execution.
+   commands, child status, and repeated command execution. Complete.
 7. **Phase 6 - minish v1.0**: integrate documentation, tests, CLI behavior,
    and release checks.
 
