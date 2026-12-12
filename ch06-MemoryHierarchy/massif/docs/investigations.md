@@ -110,3 +110,13 @@ Valgrind Massif or an operating-system memory monitor.
   lifetime peak and heap statistics remain unchanged.
 - Snapshot queries return copies, keeping stored history independent of caller
   modifications.
+
+## Phase 3 Findings
+
+- Context labels are copied and grouped by exact, case-sensitive equality.
+- Active allocation counts and requested bytes are maintained per context
+  alongside global heap statistics.
+- Snapshots include only contexts with live allocations, preserving
+  first-seen context order.
+- Context summary history is immutable after capture, and its label pointers
+  remain valid until tracker destruction.

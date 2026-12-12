@@ -25,7 +25,7 @@ which logical allocation contexts account for that usage.
 - [x] Phase 0 - Investigation
 - [x] Phase 1 - Allocation Event Tracking
 - [x] Phase 2 - Snapshots and Peak Usage
-- [ ] Phase 3 - Context Attribution
+- [x] Phase 3 - Context Attribution
 - [ ] Phase 4 - Timeline and Report
 - [ ] Phase 5 - Workloads and CLI
 - [ ] Phase 6 - Massif v1.0
@@ -86,7 +86,8 @@ overflow without partially updating its state.
 The tracker exposes current allocation count, current bytes, and peak bytes.
 Released addresses are removed from the active table, so an address may be
 tracked again after release. Zero-byte events count as active allocations but
-do not increase byte totals. Allocation contexts are added in a later phase.
+do not increase byte totals. Phase 3 extends allocation events with context
+labels.
 
 Build and run the Phase 1 checks:
 
@@ -106,6 +107,16 @@ dynamically and is released when the tracker is destroyed.
 
 The tests cover empty and populated snapshots, interval peak reset, persistent
 lifetime peaks, snapshot history growth, and invalid snapshot queries.
+
+## Phase 3 - Context Attribution
+
+Allocation events now include a caller-provided context label. Labels are
+copied by the tracker, and allocations with the same case-sensitive label are
+aggregated. Each snapshot stores only contexts with active allocations, in
+first-seen order, with their active counts and requested bytes.
+`massif_get_snapshot_context` returns an indexed context summary; its label
+remains valid until the tracker is destroyed. Historical context summaries
+remain unchanged when later events alter live usage.
 
 ## Build and Run
 

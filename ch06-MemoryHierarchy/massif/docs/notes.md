@@ -25,3 +25,15 @@ declines after capture.
 - Tests cover empty and populated snapshots, unchanged historical snapshots,
   interval reset, lifetime peak retention, invalid queries, and snapshot
   history growth.
+
+## Phase 3
+
+Allocation events accept copied context labels. Live counts and bytes are
+aggregated per label, and snapshots retain summaries for only currently active
+contexts in first-seen order.
+
+### Validation
+
+- Tests cover aggregation of multiple allocations under one label, distinct
+  labels, copied label ownership, omission of inactive contexts, stable
+  historical summaries, and context/snapshot storage growth.

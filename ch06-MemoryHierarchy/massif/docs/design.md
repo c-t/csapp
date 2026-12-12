@@ -51,3 +51,16 @@ the interval peak is captured and then reset to current usage. Thus the
 interval peak includes the heap level at the start of the interval, even if
 usage only decreases afterward. Snapshot capacity and sequence arithmetic are
 checked before state is committed.
+
+## Phase 3 - Context Attribution
+
+Each active allocation stores an index into a tracker-owned table of unique,
+copied context labels. Matching labels are compared case-sensitively. The
+table aggregates active allocation counts and requested bytes, and those
+aggregates are updated together with global statistics on successful events.
+
+Snapshot context summaries are appended to tracker-owned history. Each
+snapshot records an offset and count into this history and includes only
+contexts with active allocations, in first-seen order. Context labels remain
+valid for the tracker lifetime, so older snapshots remain readable after
+allocations are released or the context table grows.
