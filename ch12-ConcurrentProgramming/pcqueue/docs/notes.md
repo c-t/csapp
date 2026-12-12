@@ -29,7 +29,21 @@ previously initialized resources on failure.
   arguments, and concurrent ordered delivery between one producer and one
   consumer.
 
+## Phase 2
+
+Added a four-producer/four-consumer workload over a capacity-seven queue.
+Each producer publishes a unique, disjoint range of IDs, and each consumer
+removes a fixed quota. A mutex-protected `seen` array verifies exact
+once-only delivery after all workers join; the queue is also checked empty.
+This keeps lifecycle handling bounded without introducing close semantics
+before Phase 3.
+
+### Validation
+
+- The full test target passes with strict C11 warnings.
+- The MPMC case delivers all 10,000 IDs exactly once and leaves the queue
+  empty.
+
 ### Next phase
 
-Add a deterministic multi-producer/multi-consumer workload and verify that
-every produced item is consumed exactly once.
+Implement orderly shutdown and explicit error handling for worker lifecycle.

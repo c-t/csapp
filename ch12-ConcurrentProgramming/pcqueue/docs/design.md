@@ -55,13 +55,23 @@ The caller must stop and join all users before destroying the queue. The
 current core has no close operation; stop-item representation and the
 producer/consumer shutdown protocol remain for a later phase.
 
+## Phase 2 workload
+
+The workload starts four producers and four consumers over a capacity-seven
+queue. Producers own disjoint contiguous ID ranges; each consumer removes a
+fixed quota so the workload can finish without a queue-close operation.
+Consumers update a shared `seen` array under a separate mutex. After joining
+all workers, the test verifies every expected ID was observed once and the
+queue is empty. The test makes no assertion about inter-thread ordering.
+
 ## Validation
 
 The Phase 1 tests verify initialization errors, sequential FIFO behavior,
 wraparound, single-slot capacity, size reporting, invalid API arguments, and
-ordered delivery between one producer and one consumer. Later tests will
-cover exact multi-worker delivery without assuming a deterministic thread
-interleaving.
+ordered delivery between one producer and one consumer. The Phase 2 workload
+verifies exact multi-worker delivery without assuming a deterministic thread
+interleaving. Later tests will exercise blocking boundaries and additional
+concurrent cases.
 
 ## Non-goals
 

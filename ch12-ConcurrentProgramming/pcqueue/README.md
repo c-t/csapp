@@ -9,7 +9,7 @@ not a general-purpose queue library.
 
 - [x] Phase 0 - Investigation and design boundaries
 - [x] Phase 1 - Bounded queue core
-- [ ] Phase 2 - Concurrent producer-consumer workload
+- [x] Phase 2 - Concurrent producer-consumer workload
 - [ ] Phase 3 - Shutdown and error handling
 - [ ] Phase 4 - Reporting and demonstration
 - [ ] Phase 5 - Concurrency tests
@@ -38,8 +38,18 @@ zero on success or a POSIX error number.
 The Phase 1 tests cover initialization validation, FIFO order, wraparound,
 single-slot capacity, queue-size reporting, invalid API arguments, and
 single-producer/single-consumer delivery over a capacity-one queue.
-Multi-producer/multi-consumer workloads and shutdown behavior remain for later
-phases.
+
+## Phase 2 - Concurrent workload
+
+The test workload runs four producers and four consumers against a
+capacity-seven queue. Each producer publishes a disjoint range of item IDs,
+and each consumer removes a fixed share of the total. Consumers record item
+IDs under a separate mutex; after all workers join, the test verifies that
+every ID appeared exactly once and that the queue is empty. Fixed per-worker
+quotas allow this phase to finish without a close API or stop-item protocol.
+
+Shutdown behavior, richer error handling, reporting, and demonstration remain
+for later phases.
 
 ## Planned scope
 
@@ -62,6 +72,7 @@ make
 make test
 ```
 
-`make` builds `build/libpcqueue.a`. Phase 1 has no demo executable; the
-producer-consumer workload and CLI are planned for later phases. Use
-`make clean` to remove generated files.
+`make` builds `build/libpcqueue.a`; `make test` runs the sequential,
+single-producer/single-consumer, and multi-producer/multi-consumer checks.
+There is no demo executable or CLI yet; those are planned for later phases.
+Use `make clean` to remove generated files.

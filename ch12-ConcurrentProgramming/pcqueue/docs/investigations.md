@@ -97,7 +97,8 @@ central to the first synchronization exercise.
 2. **Phase 1 - Queue core**: implement the bounded circular queue and its
    synchronized blocking operations. Complete.
 3. **Phase 2 - Workload**: run multiple producers and consumers over unique
-   work item IDs.
+   work item IDs. Complete with four producers, four consumers, and exact
+   once-only accounting.
 4. **Phase 3 - Lifecycle**: implement orderly worker termination, error
    handling, and safe synchronization cleanup.
 5. **Phase 4 - Demonstration**: report requested, enqueued, and consumed work
@@ -128,5 +129,8 @@ central to the first synchronization exercise.
 - The Phase 1 tests cover FIFO order, wraparound, a capacity-one queue,
   synchronized size queries, invalid arguments, and ordered delivery between
   one producer and one consumer.
-- Concurrent workload, shutdown protocol, and explicit blocking tests remain
-  open for subsequent phases.
+- The Phase 2 workload verifies unique item delivery across four producers
+  and four consumers; workers use fixed quotas, so shutdown protocol remains
+  open for a later phase.
+- Explicit full/empty blocking tests and broader concurrent test coverage
+  remain open for subsequent phases.
