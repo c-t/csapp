@@ -58,6 +58,37 @@ static int print_heap_stats(const memprof_tracker_t *tracker)
     return 0;
 }
 
+static int print_site_stats(const memprof_tracker_t *tracker)
+{
+    size_t index;
+    memprof_site_stats_t largest_site;
+
+    puts("\nAllocation Site Analysis");
+    for (index = 0; index < memprof_site_count(tracker); ++index) {
+        memprof_site_stats_t stats;
+
+        if (!memprof_get_site_stats(tracker, index, &stats)) {
+            fprintf(stderr, "Unable to read site statistics %zu\n", index);
+            return -1;
+        }
+
+        printf("%s | allocations=%zu active=%zu requested=%zu "
+               "active-bytes=%zu released-bytes=%zu\n",
+               stats.site, stats.allocation_count, stats.active_allocations,
+               stats.total_bytes_requested, stats.active_bytes,
+               stats.released_bytes);
+    }
+
+    if (memprof_get_largest_active_site(tracker, &largest_site)) {
+        printf("Largest active site: %s (%zu bytes)\n", largest_site.site,
+               largest_site.active_bytes);
+    } else {
+        puts("Largest active site: none");
+    }
+
+    return 0;
+}
+
 int main(void)
 {
     const size_t allocation_sizes[] = {128, 256, 64};
@@ -120,14 +151,18 @@ int main(void)
     free(allocations[1]);
     allocations[1] = NULL;
 
-    release_all(&tracker, allocations,
-                sizeof(allocations) / sizeof(allocations[0]));
-    printf("Cleanup complete | active allocations: %zu\n",
-           memprof_tracked_count(&tracker));
-    if (print_records(&tracker) != 0 || print_heap_stats(&tracker) != 0) {
+    if (print_records(&tracker) != 0 || print_heap_stats(&tracker) != 0 ||
+        print_site_stats(&tracker) != 0) {
+        release_all(&tracker, allocations,
+                    sizeof(allocations) / sizeof(allocations[0]));
         memprof_tracker_destroy(&tracker);
         return EXIT_FAILURE;
     }
+
+    release_all(&tracker, allocations,
+                sizeof(allocations) / sizeof(allocations[0]));
+    printf("\nCleanup complete | active allocations: %zu\n",
+           memprof_tracked_count(&tracker));
     memprof_tracker_destroy(&tracker);
     return EXIT_SUCCESS;
 }

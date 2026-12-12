@@ -122,3 +122,22 @@ Run:
 make test
 make release
 ```
+
+## Phase 4 Completion Notes
+
+### Accomplishments
+
+- Added first-seen-ordered allocation-site summaries.
+- Aggregated per-site allocation counts and requested, active, and released bytes.
+- Added indexed site-statistics access and largest-active-site lookup.
+- Updated the demo to display per-site statistics.
+- Added tests for site aggregation, ranking, label copying, and site-table growth.
+
+### Validation
+
+Run:
+
+```bash
+make test
+make release
+```

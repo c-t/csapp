@@ -20,6 +20,19 @@ static size_t find_active_address(const memprof_tracker_t *tracker,
     return tracker->record_count;
 }
 
+static size_t find_site(const memprof_tracker_t *tracker, const char *site)
+{
+    size_t index;
+
+    for (index = 0; index < tracker->site_count; ++index) {
+        if (strcmp(tracker->sites[index].site, site) == 0) {
+            return index;
+        }
+    }
+
+    return tracker->site_count;
+}
+
 static memprof_status_t reserve_record(memprof_tracker_t *tracker)
 {
     memprof_allocation_record_t *new_records;
@@ -53,6 +66,38 @@ static memprof_status_t reserve_record(memprof_tracker_t *tracker)
     return MEMPROF_STATUS_OK;
 }
 
+static memprof_status_t reserve_site(memprof_tracker_t *tracker)
+{
+    memprof_site_stats_t *new_sites;
+    size_t new_capacity;
+
+    if (tracker->site_count < tracker->site_capacity) {
+        return MEMPROF_STATUS_OK;
+    }
+
+    if (tracker->site_capacity == 0) {
+        new_capacity = 8;
+    } else {
+        if (tracker->site_capacity > SIZE_MAX / 2) {
+            return MEMPROF_STATUS_OUT_OF_MEMORY;
+        }
+        new_capacity = tracker->site_capacity * 2;
+    }
+
+    if (new_capacity > SIZE_MAX / sizeof(*tracker->sites)) {
+        return MEMPROF_STATUS_OUT_OF_MEMORY;
+    }
+
+    new_sites = realloc(tracker->sites, new_capacity * sizeof(*tracker->sites));
+    if (new_sites == NULL) {
+        return MEMPROF_STATUS_OUT_OF_MEMORY;
+    }
+
+    tracker->sites = new_sites;
+    tracker->site_capacity = new_capacity;
+    return MEMPROF_STATUS_OK;
+}
+
 static char *copy_site(const char *site)
 {
     size_t length = strlen(site);
@@ -80,6 +125,9 @@ memprof_status_t memprof_tracker_init(memprof_tracker_t *tracker)
     tracker->record_count = 0;
     tracker->record_capacity = 0;
     tracker->stats = (memprof_heap_stats_t){0};
+    tracker->sites = NULL;
+    tracker->site_count = 0;
+    tracker->site_capacity = 0;
     return MEMPROF_STATUS_OK;
 }
 
@@ -95,10 +143,14 @@ void memprof_tracker_destroy(memprof_tracker_t *tracker)
         free((void *)tracker->records[index].site);
     }
     free(tracker->records);
+    free(tracker->sites);
     tracker->records = NULL;
     tracker->record_count = 0;
     tracker->record_capacity = 0;
     tracker->stats = (memprof_heap_stats_t){0};
+    tracker->sites = NULL;
+    tracker->site_count = 0;
+    tracker->site_capacity = 0;
 }
 
 memprof_status_t memprof_track_allocation(memprof_tracker_t *tracker,
@@ -108,6 +160,8 @@ memprof_status_t memprof_track_allocation(memprof_tracker_t *tracker,
     memprof_status_t status;
     uintptr_t address_value;
     char *site_copy;
+    size_t site_index;
+    bool new_site;
 
     if (tracker == NULL || address == NULL || site == NULL) {
         return MEMPROF_STATUS_INVALID_ARGUMENT;
@@ -122,6 +176,18 @@ memprof_status_t memprof_track_allocation(memprof_tracker_t *tracker,
         size > SIZE_MAX - tracker->stats.total_bytes_requested ||
         size > SIZE_MAX - tracker->stats.active_bytes) {
         return MEMPROF_STATUS_OVERFLOW;
+    }
+
+    site_index = find_site(tracker, site);
+    new_site = site_index == tracker->site_count;
+    if (new_site) {
+        if (tracker->site_count == SIZE_MAX) {
+            return MEMPROF_STATUS_OVERFLOW;
+        }
+        status = reserve_site(tracker);
+        if (status != MEMPROF_STATUS_OK) {
+            return status;
+        }
     }
 
     status = reserve_record(tracker);
@@ -141,6 +207,16 @@ memprof_status_t memprof_track_allocation(memprof_tracker_t *tracker,
         tracker->record_count + 1;
     tracker->records[tracker->record_count].active = true;
     ++tracker->record_count;
+    if (new_site) {
+        tracker->sites[site_index] = (memprof_site_stats_t){
+            .site = site_copy,
+        };
+        ++tracker->site_count;
+    }
+    ++tracker->sites[site_index].allocation_count;
+    ++tracker->sites[site_index].active_allocations;
+    tracker->sites[site_index].total_bytes_requested += size;
+    tracker->sites[site_index].active_bytes += size;
     ++tracker->stats.total_allocations;
     ++tracker->stats.active_allocations;
     tracker->stats.total_bytes_requested += size;
@@ -155,6 +231,7 @@ memprof_status_t memprof_track_release(memprof_tracker_t *tracker,
                                        void *address)
 {
     size_t index;
+    size_t site_index;
 
     if (tracker == NULL || address == NULL) {
         return MEMPROF_STATUS_INVALID_ARGUMENT;
@@ -165,6 +242,10 @@ memprof_status_t memprof_track_release(memprof_tracker_t *tracker,
         return MEMPROF_STATUS_ADDRESS_NOT_TRACKED;
     }
 
+    site_index = find_site(tracker, tracker->records[index].site);
+    if (site_index == tracker->site_count) {
+        return MEMPROF_STATUS_INVALID_STATE;
+    }
     if (tracker->stats.total_releases == SIZE_MAX ||
         tracker->records[index].size >
             SIZE_MAX - tracker->stats.total_bytes_released) {
@@ -172,11 +253,16 @@ memprof_status_t memprof_track_release(memprof_tracker_t *tracker,
     }
     if (tracker->stats.active_allocations == 0 ||
         tracker->stats.active_bytes < tracker->records[index].size ||
-        tracker->stats.active_allocations > tracker->stats.total_allocations) {
+        tracker->stats.active_allocations > tracker->stats.total_allocations ||
+        tracker->sites[site_index].active_allocations == 0 ||
+        tracker->sites[site_index].active_bytes < tracker->records[index].size) {
         return MEMPROF_STATUS_INVALID_STATE;
     }
 
     tracker->records[index].active = false;
+    --tracker->sites[site_index].active_allocations;
+    tracker->sites[site_index].active_bytes -= tracker->records[index].size;
+    tracker->sites[site_index].released_bytes += tracker->records[index].size;
     ++tracker->stats.total_releases;
     --tracker->stats.active_allocations;
     tracker->stats.active_bytes -= tracker->records[index].size;
@@ -220,6 +306,50 @@ bool memprof_get_heap_stats(const memprof_tracker_t *tracker,
     }
 
     *stats = tracker->stats;
+    return true;
+}
+
+size_t memprof_site_count(const memprof_tracker_t *tracker)
+{
+    return tracker == NULL ? 0 : tracker->site_count;
+}
+
+bool memprof_get_site_stats(const memprof_tracker_t *tracker, size_t index,
+                            memprof_site_stats_t *stats)
+{
+    if (tracker == NULL || stats == NULL || index >= tracker->site_count) {
+        return false;
+    }
+
+    *stats = tracker->sites[index];
+    return true;
+}
+
+bool memprof_get_largest_active_site(const memprof_tracker_t *tracker,
+                                     memprof_site_stats_t *stats)
+{
+    size_t index;
+    size_t largest_index = 0;
+    bool found = false;
+
+    if (tracker == NULL || stats == NULL) {
+        return false;
+    }
+
+    for (index = 0; index < tracker->site_count; ++index) {
+        if (tracker->sites[index].active_allocations > 0 &&
+            (!found || tracker->sites[index].active_bytes >
+                           tracker->sites[largest_index].active_bytes)) {
+            largest_index = index;
+            found = true;
+        }
+    }
+
+    if (!found) {
+        return false;
+    }
+
+    *stats = tracker->sites[largest_index];
     return true;
 }
 

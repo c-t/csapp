@@ -187,3 +187,17 @@ include:
 
 Counter and byte additions are checked before mutating tracker state. A rejected
 overflow leaves the allocation history and all statistics unchanged.
+
+## Phase 4 Findings
+
+Allocation-site summaries make aggregate heap totals actionable by grouping
+requests under their logical source labels. The tracker preserves site order by
+first appearance and reports, per site:
+
+- Allocation count and currently active allocation count
+- Total requested bytes
+- Currently active bytes
+- Released bytes
+
+The largest-active-site query ranks by current active bytes and resolves ties
+using first-seen order. Site labels are matched exactly and case-sensitively.

@@ -35,10 +35,22 @@ typedef struct {
 } memprof_heap_stats_t;
 
 typedef struct {
+    const char *site;
+    size_t allocation_count;
+    size_t active_allocations;
+    size_t total_bytes_requested;
+    size_t active_bytes;
+    size_t released_bytes;
+} memprof_site_stats_t;
+
+typedef struct {
     memprof_allocation_record_t *records;
     size_t record_count;
     size_t record_capacity;
     memprof_heap_stats_t stats;
+    memprof_site_stats_t *sites;
+    size_t site_count;
+    size_t site_capacity;
 } memprof_tracker_t;
 
 memprof_status_t memprof_tracker_init(memprof_tracker_t *tracker);
@@ -58,6 +70,12 @@ bool memprof_get_record(const memprof_tracker_t *tracker, size_t index,
                         memprof_allocation_record_t *record);
 bool memprof_get_heap_stats(const memprof_tracker_t *tracker,
                             memprof_heap_stats_t *stats);
+size_t memprof_site_count(const memprof_tracker_t *tracker);
+/* Returned site labels remain valid until tracker destruction. */
+bool memprof_get_site_stats(const memprof_tracker_t *tracker, size_t index,
+                            memprof_site_stats_t *stats);
+bool memprof_get_largest_active_site(const memprof_tracker_t *tracker,
+                                     memprof_site_stats_t *stats);
 const char *memprof_status_string(memprof_status_t status);
 
 #endif

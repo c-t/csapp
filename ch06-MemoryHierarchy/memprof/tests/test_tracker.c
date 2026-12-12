@@ -12,6 +12,8 @@ static void test_allocation_and_release(void)
     memprof_tracker_t tracker;
     memprof_allocation_record_t record;
     memprof_heap_stats_t stats;
+    memprof_site_stats_t site_stats;
+    memprof_site_stats_t largest_site;
     char site[] = "parser";
 
     assert(first != NULL);
@@ -32,6 +34,21 @@ static void test_allocation_and_release(void)
     assert(stats.active_allocations == 2);
     assert(stats.active_bytes == 120);
     assert(stats.peak_active_bytes == 120);
+    assert(memprof_site_count(&tracker) == 2);
+    assert(memprof_get_site_stats(&tracker, 0, &site_stats));
+    assert(strcmp(site_stats.site, "parser") == 0);
+    assert(site_stats.allocation_count == 1);
+    assert(site_stats.active_allocations == 1);
+    assert(site_stats.total_bytes_requested == 40);
+    assert(site_stats.active_bytes == 40);
+    assert(site_stats.released_bytes == 0);
+    assert(memprof_get_site_stats(&tracker, 1, &site_stats));
+    assert(strcmp(site_stats.site, "cache") == 0);
+    assert(site_stats.total_bytes_requested == 80);
+    assert(site_stats.active_bytes == 80);
+    assert(memprof_get_largest_active_site(&tracker, &largest_site));
+    assert(strcmp(largest_site.site, "cache") == 0);
+    assert(largest_site.active_bytes == 80);
     assert(memprof_is_tracked(&tracker, first));
     assert(memprof_is_tracked(&tracker, second));
     assert(memprof_get_record(&tracker, 0, &record));
@@ -59,6 +76,12 @@ static void test_allocation_and_release(void)
     assert(stats.active_allocations == 1);
     assert(stats.active_bytes == 80);
     assert(stats.peak_active_bytes == 120);
+    assert(memprof_get_site_stats(&tracker, 0, &site_stats));
+    assert(site_stats.active_allocations == 0);
+    assert(site_stats.active_bytes == 0);
+    assert(site_stats.released_bytes == 40);
+    assert(memprof_get_largest_active_site(&tracker, &largest_site));
+    assert(strcmp(largest_site.site, "cache") == 0);
     assert(memprof_get_record(&tracker, 0, &record));
     assert(!record.active);
     assert(record.address == (uintptr_t)first);
@@ -79,6 +102,11 @@ static void test_allocation_and_release(void)
     assert(stats.active_allocations == 2);
     assert(stats.active_bytes == 104);
     assert(stats.peak_active_bytes == 120);
+    assert(memprof_site_count(&tracker) == 3);
+    assert(memprof_get_site_stats(&tracker, 2, &site_stats));
+    assert(strcmp(site_stats.site, "reused") == 0);
+    assert(site_stats.allocation_count == 1);
+    assert(site_stats.active_bytes == 24);
     assert(memprof_get_record(&tracker, 2, &record));
     assert(record.address == (uintptr_t)first);
     assert(record.size == 24);
@@ -96,6 +124,15 @@ static void test_allocation_and_release(void)
     assert(stats.active_allocations == 0);
     assert(stats.active_bytes == 0);
     assert(stats.peak_active_bytes == 120);
+    assert(memprof_get_site_stats(&tracker, 1, &site_stats));
+    assert(site_stats.active_allocations == 0);
+    assert(site_stats.active_bytes == 0);
+    assert(site_stats.released_bytes == 80);
+    assert(memprof_get_site_stats(&tracker, 2, &site_stats));
+    assert(site_stats.active_allocations == 0);
+    assert(site_stats.active_bytes == 0);
+    assert(site_stats.released_bytes == 24);
+    assert(!memprof_get_largest_active_site(&tracker, &largest_site));
 
     memprof_tracker_destroy(&tracker);
     free(first);
@@ -107,11 +144,16 @@ static void test_invalid_and_duplicate_events(void)
     int allocation;
     memprof_tracker_t tracker;
     memprof_heap_stats_t stats;
+    memprof_site_stats_t site_stats;
 
     assert(memprof_tracker_init(NULL) == MEMPROF_STATUS_INVALID_ARGUMENT);
     assert(memprof_tracker_init(&tracker) == MEMPROF_STATUS_OK);
     assert(!memprof_get_heap_stats(NULL, &stats));
     assert(!memprof_get_heap_stats(&tracker, NULL));
+    assert(!memprof_get_site_stats(&tracker, 0, NULL));
+    assert(!memprof_get_site_stats(&tracker, 0,
+                                   &(memprof_site_stats_t){0}));
+    assert(!memprof_get_largest_active_site(&tracker, &site_stats));
     assert(memprof_track_allocation(NULL, &allocation, 1, "test") ==
            MEMPROF_STATUS_INVALID_ARGUMENT);
     assert(memprof_track_allocation(&tracker, NULL, 1, "test") ==
@@ -129,6 +171,9 @@ static void test_invalid_and_duplicate_events(void)
     assert(memprof_track_release(&tracker, &allocation) == MEMPROF_STATUS_OK);
     assert(memprof_track_release(&tracker, &allocation) ==
            MEMPROF_STATUS_ADDRESS_NOT_TRACKED);
+    assert(memprof_site_count(&tracker) == 1);
+    assert(memprof_get_site_stats(&tracker, 0, &(memprof_site_stats_t){0}));
+    assert(!memprof_get_site_stats(&tracker, 1, &(memprof_site_stats_t){0}));
     memprof_tracker_destroy(&tracker);
 }
 
@@ -137,18 +182,28 @@ static void test_tracker_growth(void)
     enum { ALLOCATION_COUNT = 17 };
     void *allocations[ALLOCATION_COUNT];
     memprof_tracker_t tracker;
+    memprof_site_stats_t site_stats;
+    char site[32];
     size_t index;
 
     assert(memprof_tracker_init(&tracker) == MEMPROF_STATUS_OK);
     for (index = 0; index < ALLOCATION_COUNT; ++index) {
         allocations[index] = malloc(1);
         assert(allocations[index] != NULL);
+        assert(snprintf(site, sizeof(site), "site-%zu", index) > 0);
         assert(memprof_track_allocation(&tracker, allocations[index],
-                                        index + 1, "growth") ==
+                                        index + 1, site) ==
                MEMPROF_STATUS_OK);
     }
     assert(memprof_tracked_count(&tracker) == ALLOCATION_COUNT);
     assert(memprof_record_count(&tracker) == ALLOCATION_COUNT);
+    assert(memprof_site_count(&tracker) == ALLOCATION_COUNT);
+    assert(memprof_get_site_stats(&tracker, 0, &site_stats));
+    assert(strcmp(site_stats.site, "site-0") == 0);
+    assert(memprof_get_site_stats(&tracker, ALLOCATION_COUNT - 1, &site_stats));
+    assert(strcmp(site_stats.site, "site-16") == 0);
+    assert(site_stats.allocation_count == 1);
+    assert(site_stats.active_bytes == ALLOCATION_COUNT);
     {
         memprof_heap_stats_t stats;
 
@@ -167,6 +222,7 @@ static void test_tracker_growth(void)
     }
     assert(memprof_tracked_count(&tracker) == 0);
     assert(memprof_record_count(&tracker) == ALLOCATION_COUNT);
+    assert(memprof_site_count(&tracker) == ALLOCATION_COUNT);
     {
         memprof_heap_stats_t stats;
 
@@ -177,6 +233,28 @@ static void test_tracker_growth(void)
         assert(stats.active_bytes == 0);
         assert(stats.peak_active_bytes == 153);
     }
+    memprof_tracker_destroy(&tracker);
+}
+
+static void test_largest_site_tie(void)
+{
+    int first;
+    int second;
+    memprof_tracker_t tracker;
+    memprof_site_stats_t largest_site;
+
+    assert(memprof_tracker_init(&tracker) == MEMPROF_STATUS_OK);
+    assert(memprof_track_allocation(&tracker, &first, 0, "first") ==
+           MEMPROF_STATUS_OK);
+    assert(memprof_track_allocation(&tracker, &second, 0, "second") ==
+           MEMPROF_STATUS_OK);
+    assert(memprof_get_largest_active_site(&tracker, &largest_site));
+    assert(strcmp(largest_site.site, "first") == 0);
+    assert(memprof_track_release(&tracker, &first) == MEMPROF_STATUS_OK);
+    assert(memprof_get_largest_active_site(&tracker, &largest_site));
+    assert(strcmp(largest_site.site, "second") == 0);
+    assert(memprof_track_release(&tracker, &second) == MEMPROF_STATUS_OK);
+    assert(!memprof_get_largest_active_site(&tracker, &largest_site));
     memprof_tracker_destroy(&tracker);
 }
 
@@ -199,6 +277,8 @@ static void test_statistics_overflow(void)
     assert(stats.total_bytes_requested == SIZE_MAX);
     assert(stats.active_bytes == SIZE_MAX);
     assert(stats.peak_active_bytes == SIZE_MAX);
+    assert(memprof_site_count(&tracker) == 1);
+    assert(memprof_get_site_stats(&tracker, 0, &(memprof_site_stats_t){0}));
 
     assert(memprof_track_release(&tracker, &first) == MEMPROF_STATUS_OK);
     assert(memprof_track_allocation(&tracker, &second, 1, "overflow") ==
@@ -218,6 +298,7 @@ int main(void)
     test_allocation_and_release();
     test_invalid_and_duplicate_events();
     test_tracker_growth();
+    test_largest_site_tie();
     test_statistics_overflow();
     puts("test_tracker: PASS");
     return EXIT_SUCCESS;

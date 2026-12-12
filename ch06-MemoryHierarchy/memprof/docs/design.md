@@ -146,3 +146,17 @@ together. `memprof_get_heap_stats` returns a snapshot by value.
 Allocation updates reject counter or byte-total overflow before appending a
 record. Release updates validate the active-byte invariants before changing the
 record state. Failed updates leave records and statistics unchanged.
+
+## Phase 4 Implementation
+
+The tracker keeps a first-seen-ordered table of allocation-site summaries.
+Allocations and releases update the matching site's allocation count, active
+count, requested bytes, active bytes, and released bytes alongside global heap
+statistics. Each site summary borrows its label from the first allocation
+record at that site; the tracker owns the label until destruction.
+
+`memprof_get_site_stats` returns an indexed summary, and
+`memprof_get_largest_active_site` returns the active site with the most bytes.
+Ties retain first-seen order. A site with active zero-byte allocations is still
+eligible; if no site has active allocations, the largest-site query returns
+false.

@@ -28,7 +28,7 @@ identify high-use regions and unfreed allocations.
 - [x] Phase 1 - Allocation Tracking
 - [x] Phase 2 - Allocation Records
 - [x] Phase 3 - Heap Statistics
-- [ ] Phase 4 - Allocation-Site Analysis
+- [x] Phase 4 - Allocation-Site Analysis
 - [ ] Phase 5 - Leak Detection
 - [ ] Phase 6 - Snapshots and Peak Usage
 - [ ] Phase 7 - Reporting
@@ -103,6 +103,13 @@ Statistics update only when an event is successfully recorded. Allocation
 counter and byte-total overflow is reported without adding a partial record.
 The demo prints both the allocation history and aggregate heap statistics.
 
+## Phase 4 - Allocation-Site Analysis
+
+Per-site summaries report allocation count, active allocation count, bytes
+requested, bytes currently active, and bytes released. Site summaries preserve
+first-seen order, and the tracker can identify the site with the most active
+bytes. Site labels use exact, case-sensitive string matching.
+
 ## Run
 
 ```bash
@@ -116,8 +123,8 @@ make test
 ```
 
 The tracker tests cover allocation/release lifecycle, record metadata, copied
-site labels, repeated addresses, retained history, capacity growth, duplicate
-and unknown events, and invalid arguments.
+site labels, site aggregation and ranking, repeated addresses, retained history,
+capacity growth, duplicate and unknown events, and invalid arguments.
 
 ## References
 
