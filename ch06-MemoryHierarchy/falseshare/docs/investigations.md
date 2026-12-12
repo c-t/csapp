@@ -1,5 +1,16 @@
 # FalseShare Phase 0 Investigation
 
+## Phase 2: Packed Counter Findings
+
+- A contiguous array of atomic 64-bit counters gives each worker a distinct
+  adjacent update target without introducing a data race.
+- Relaxed atomic increments preserve per-counter correctness without imposing
+  synchronization between independent counters.
+- The workload returns final counts only after all worker threads join, so
+  callers can verify work independently of elapsed-time measurements.
+- Contiguous placement is the packed experiment layout, but whether counters
+  share a cache line depends on platform layout and hardware.
+
 ## Phase 1: Worker Infrastructure Findings
 
 - POSIX threads provide the required portable worker model for this experiment.

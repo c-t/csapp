@@ -48,11 +48,18 @@ responsibility of later phases.
 
 ### Packed Counter Workload
 
-Responsibilities:
+Implemented in Phase 2 as a workload built on the Phase 1 worker runner:
 
-- Allocate counters close together
-- Update only the calling worker's counter
-- Provide the false-sharing experiment case
+- Allocates a contiguous array of atomic 64-bit counters.
+- Assigns each worker only its indexed counter and runs the same requested
+  number of relaxed atomic increments.
+- Joins all workers before loading final counts into the caller's output
+  array.
+- Permits zero iterations while requiring a positive worker count and valid
+  output storage.
+
+The contiguous array establishes packed placement; cache-line behavior is
+platform-dependent and will be assessed against the padded workload in Phase 3.
 
 ### Padded Counter Workload
 

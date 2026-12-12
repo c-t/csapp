@@ -1,5 +1,17 @@
 # FalseShare Development Notes
 
+## Phase 2
+
+Implemented the packed counter workload using contiguous atomic 64-bit
+counters and the Phase 1 worker runner. Added tests for expected per-worker
+counts, zero iterations, and invalid arguments. Updated the demo to show the
+packed workload's final counts.
+
+Validation:
+
+- `make clean && make release` builds with strict C11 warnings, runs both test
+  executables, and exercises the demo.
+
 ## Phase 1
 
 Implemented the POSIX-thread worker runner with indexed callbacks, a shared

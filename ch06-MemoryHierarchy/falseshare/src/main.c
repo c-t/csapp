@@ -1,27 +1,23 @@
 #include "../include/falseshare.h"
 
+#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 
 enum { DEMO_WORKER_COUNT = 4 };
-
-static int demo_worker(size_t worker_index, void *context)
-{
-    const size_t *worker_count = context;
-
-    return worker_index < *worker_count ? 0 : 1;
-}
+static const uint64_t DEMO_ITERATIONS = UINT64_C(100000);
 
 int main(void)
 {
-    size_t worker_count = DEMO_WORKER_COUNT;
+    uint64_t final_counts[DEMO_WORKER_COUNT];
     falseshare_error_t error;
     falseshare_status_t status;
+    size_t index;
 
-    status = falseshare_run_workers(worker_count, demo_worker,
-                                    &worker_count, &error);
+    status = falseshare_run_packed(DEMO_WORKER_COUNT, DEMO_ITERATIONS,
+                                   final_counts, &error);
     if (status != FALSESHARE_STATUS_OK) {
-        fprintf(stderr, "Unable to run workers: %s",
+        fprintf(stderr, "Unable to run packed workload: %s",
                 falseshare_status_string(status));
         if (error.error_code != 0) {
             fprintf(stderr, " (worker %zu, code %d)", error.worker_index,
@@ -31,8 +27,13 @@ int main(void)
         return EXIT_FAILURE;
     }
 
-    printf("FalseShare thread infrastructure\n"
-           "Workers started, released together, and joined: %zu\n",
-           worker_count);
+    printf("FalseShare packed counter workload\n"
+           "Workers: %d, increments per worker: %" PRIu64 "\n",
+           DEMO_WORKER_COUNT, DEMO_ITERATIONS);
+    for (index = 0; index < DEMO_WORKER_COUNT; ++index) {
+        printf("Worker %zu final count: %" PRIu64 "\n", index,
+               final_counts[index]);
+    }
+
     return EXIT_SUCCESS;
 }

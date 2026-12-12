@@ -30,7 +30,7 @@ coherence protocol transfers ownership of the shared line between cores.
 
 - [x] Phase 0 - Investigation
 - [x] Phase 1 - Thread Workload Infrastructure
-- [ ] Phase 2 - Packed Counter Workload
+- [x] Phase 2 - Packed Counter Workload
 - [ ] Phase 3 - Padded Counter Workload
 - [ ] Phase 4 - Timing and Benchmark Engine
 - [ ] Phase 5 - Thread Scaling and Repeated Trials
@@ -68,6 +68,19 @@ make test
 make
 ./build/falseshare
 ```
+
+## Phase 2: Packed Counter Workload
+
+The packed workload allocates a contiguous array of atomic 64-bit counters,
+assigns one counter to each worker, and performs the requested relaxed atomic
+increments. It returns each final count after all workers join, allowing the
+caller to validate work independently of timing. A zero-iteration run is
+supported; worker count must be positive and the output array must hold one
+count per worker.
+
+The counters are contiguous to form the packed-layout case. The exact cache-line
+effect depends on the platform and will be compared with the padded layout in a
+later phase.
 
 ## Build
 

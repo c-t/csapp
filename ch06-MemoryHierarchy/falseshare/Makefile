@@ -4,8 +4,10 @@ THREAD_FLAGS := -pthread
 BUILD_DIR := build
 TARGET := $(BUILD_DIR)/falseshare
 TEST_TARGET := $(BUILD_DIR)/test_workload
-SOURCES := src/main.c src/workload.c
+SOURCES := src/main.c src/workload.c src/packed.c
 TEST_SOURCES := tests/test_workload.c src/workload.c
+PACKED_TEST_TARGET := $(BUILD_DIR)/test_packed
+PACKED_TEST_SOURCES := tests/test_packed.c src/workload.c src/packed.c
 
 .PHONY: all test release clean
 
@@ -20,8 +22,12 @@ $(TARGET): $(SOURCES) include/falseshare.h | $(BUILD_DIR)
 $(TEST_TARGET): $(TEST_SOURCES) include/falseshare.h | $(BUILD_DIR)
 	$(CC) $(CFLAGS) $(THREAD_FLAGS) $(TEST_SOURCES) -o $@
 
-test: $(TEST_TARGET)
+$(PACKED_TEST_TARGET): $(PACKED_TEST_SOURCES) include/falseshare.h | $(BUILD_DIR)
+	$(CC) $(CFLAGS) $(THREAD_FLAGS) $(PACKED_TEST_SOURCES) -o $@
+
+test: $(TEST_TARGET) $(PACKED_TEST_TARGET)
 	./$(TEST_TARGET)
+	./$(PACKED_TEST_TARGET)
 
 release: all test
 	./$(TARGET)

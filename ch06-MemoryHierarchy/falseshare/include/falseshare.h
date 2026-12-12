@@ -2,6 +2,7 @@
 #define FALSESHARE_H
 
 #include <stddef.h>
+#include <stdint.h>
 
 typedef enum {
     FALSESHARE_STATUS_OK = 0,
@@ -23,6 +24,11 @@ falseshare_status_t falseshare_run_workers(size_t worker_count,
                                            falseshare_worker_fn worker,
                                            void *context,
                                            falseshare_error_t *error);
+/* final_counts must hold worker_count values. */
+falseshare_status_t falseshare_run_packed(size_t worker_count,
+                                          uint64_t iterations,
+                                          uint64_t *final_counts,
+                                          falseshare_error_t *error);
 const char *falseshare_status_string(falseshare_status_t status);
 
 #endif
