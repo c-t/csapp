@@ -169,3 +169,11 @@ order, allowing callers to inspect each outstanding address, size, and site.
 The tracker treats these as potential leaks; ownership intent is outside the
 event data it receives. The demo reports the snapshot before explicitly
 cleaning up its sample allocations.
+
+## Phase 6 Implementation
+
+`memprof_take_snapshot` appends a copy of the current heap statistics. Each
+snapshot also records allocation and requested-byte deltas since the previous
+snapshot, the lifetime peak, and the interval peak. The first interval begins at
+tracker initialization; after taking a snapshot, the next interval starts at
+the current active-byte count. Indexed access preserves snapshot history.

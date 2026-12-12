@@ -98,6 +98,39 @@ static memprof_status_t reserve_site(memprof_tracker_t *tracker)
     return MEMPROF_STATUS_OK;
 }
 
+static memprof_status_t reserve_snapshot(memprof_tracker_t *tracker)
+{
+    memprof_snapshot_t *new_snapshots;
+    size_t new_capacity;
+
+    if (tracker->snapshot_count < tracker->snapshot_capacity) {
+        return MEMPROF_STATUS_OK;
+    }
+
+    if (tracker->snapshot_capacity == 0) {
+        new_capacity = 8;
+    } else {
+        if (tracker->snapshot_capacity > SIZE_MAX / 2) {
+            return MEMPROF_STATUS_OUT_OF_MEMORY;
+        }
+        new_capacity = tracker->snapshot_capacity * 2;
+    }
+
+    if (new_capacity > SIZE_MAX / sizeof(*tracker->snapshots)) {
+        return MEMPROF_STATUS_OUT_OF_MEMORY;
+    }
+
+    new_snapshots = realloc(tracker->snapshots,
+                            new_capacity * sizeof(*tracker->snapshots));
+    if (new_snapshots == NULL) {
+        return MEMPROF_STATUS_OUT_OF_MEMORY;
+    }
+
+    tracker->snapshots = new_snapshots;
+    tracker->snapshot_capacity = new_capacity;
+    return MEMPROF_STATUS_OK;
+}
+
 static char *copy_site(const char *site)
 {
     size_t length = strlen(site);
@@ -128,6 +161,10 @@ memprof_status_t memprof_tracker_init(memprof_tracker_t *tracker)
     tracker->sites = NULL;
     tracker->site_count = 0;
     tracker->site_capacity = 0;
+    tracker->snapshots = NULL;
+    tracker->snapshot_count = 0;
+    tracker->snapshot_capacity = 0;
+    tracker->interval_peak_active_bytes = 0;
     return MEMPROF_STATUS_OK;
 }
 
@@ -144,6 +181,7 @@ void memprof_tracker_destroy(memprof_tracker_t *tracker)
     }
     free(tracker->records);
     free(tracker->sites);
+    free(tracker->snapshots);
     tracker->records = NULL;
     tracker->record_count = 0;
     tracker->record_capacity = 0;
@@ -151,6 +189,10 @@ void memprof_tracker_destroy(memprof_tracker_t *tracker)
     tracker->sites = NULL;
     tracker->site_count = 0;
     tracker->site_capacity = 0;
+    tracker->snapshots = NULL;
+    tracker->snapshot_count = 0;
+    tracker->snapshot_capacity = 0;
+    tracker->interval_peak_active_bytes = 0;
 }
 
 memprof_status_t memprof_track_allocation(memprof_tracker_t *tracker,
@@ -223,6 +265,9 @@ memprof_status_t memprof_track_allocation(memprof_tracker_t *tracker,
     tracker->stats.active_bytes += size;
     if (tracker->stats.active_bytes > tracker->stats.peak_active_bytes) {
         tracker->stats.peak_active_bytes = tracker->stats.active_bytes;
+    }
+    if (tracker->stats.active_bytes > tracker->interval_peak_active_bytes) {
+        tracker->interval_peak_active_bytes = tracker->stats.active_bytes;
     }
     return MEMPROF_STATUS_OK;
 }
@@ -388,6 +433,66 @@ bool memprof_get_leak_record(const memprof_tracker_t *tracker, size_t index,
     }
 
     return false;
+}
+
+memprof_status_t memprof_take_snapshot(memprof_tracker_t *tracker,
+                                       memprof_snapshot_t *snapshot)
+{
+    memprof_snapshot_t new_snapshot;
+    memprof_status_t status;
+
+    if (tracker == NULL || snapshot == NULL) {
+        return MEMPROF_STATUS_INVALID_ARGUMENT;
+    }
+    if (tracker->snapshot_count == SIZE_MAX) {
+        return MEMPROF_STATUS_OVERFLOW;
+    }
+
+    status = reserve_snapshot(tracker);
+    if (status != MEMPROF_STATUS_OK) {
+        return status;
+    }
+
+    new_snapshot.sequence = tracker->snapshot_count + 1;
+    new_snapshot.stats = tracker->stats;
+    new_snapshot.allocations_since_previous =
+        tracker->stats.total_allocations;
+    new_snapshot.bytes_requested_since_previous =
+        tracker->stats.total_bytes_requested;
+    if (tracker->snapshot_count > 0) {
+        const memprof_snapshot_t *previous =
+            &tracker->snapshots[tracker->snapshot_count - 1];
+
+        new_snapshot.allocations_since_previous -=
+            previous->stats.total_allocations;
+        new_snapshot.bytes_requested_since_previous -=
+            previous->stats.total_bytes_requested;
+    }
+    new_snapshot.interval_peak_active_bytes =
+        tracker->interval_peak_active_bytes;
+
+    tracker->snapshots[tracker->snapshot_count] = new_snapshot;
+    ++tracker->snapshot_count;
+    tracker->interval_peak_active_bytes = tracker->stats.active_bytes;
+    *snapshot = new_snapshot;
+    return MEMPROF_STATUS_OK;
+}
+
+size_t memprof_snapshot_count(const memprof_tracker_t *tracker)
+{
+    return tracker == NULL ? 0 : tracker->snapshot_count;
+}
+
+bool memprof_get_snapshot(const memprof_tracker_t *tracker, size_t index,
+                          memprof_snapshot_t *snapshot)
+{
+    if (tracker == NULL || snapshot == NULL ||
+        index >= tracker->snapshot_count) {
+        return false;
+    }
+
+    *snapshot = tracker->snapshots[index];
+    return true;
 }
 
 const char *memprof_status_string(memprof_status_t status)

@@ -49,6 +49,14 @@ typedef struct {
 } memprof_leak_summary_t;
 
 typedef struct {
+    size_t sequence;
+    memprof_heap_stats_t stats;
+    size_t allocations_since_previous;
+    size_t bytes_requested_since_previous;
+    size_t interval_peak_active_bytes;
+} memprof_snapshot_t;
+
+typedef struct {
     memprof_allocation_record_t *records;
     size_t record_count;
     size_t record_capacity;
@@ -56,6 +64,10 @@ typedef struct {
     memprof_site_stats_t *sites;
     size_t site_count;
     size_t site_capacity;
+    memprof_snapshot_t *snapshots;
+    size_t snapshot_count;
+    size_t snapshot_capacity;
+    size_t interval_peak_active_bytes;
 } memprof_tracker_t;
 
 memprof_status_t memprof_tracker_init(memprof_tracker_t *tracker);
@@ -86,6 +98,11 @@ bool memprof_get_leak_summary(const memprof_tracker_t *tracker,
 /* Enumerates active records in allocation sequence order. */
 bool memprof_get_leak_record(const memprof_tracker_t *tracker, size_t index,
                              memprof_allocation_record_t *record);
+memprof_status_t memprof_take_snapshot(memprof_tracker_t *tracker,
+                                       memprof_snapshot_t *snapshot);
+size_t memprof_snapshot_count(const memprof_tracker_t *tracker);
+bool memprof_get_snapshot(const memprof_tracker_t *tracker, size_t index,
+                          memprof_snapshot_t *snapshot);
 const char *memprof_status_string(memprof_status_t status);
 
 #endif

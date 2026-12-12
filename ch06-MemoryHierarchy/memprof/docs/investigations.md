@@ -214,3 +214,17 @@ retain it. MemProf therefore reports potential leaks from available event data:
 
 The demo captures this summary before cleanup, while callers can release
 allocations and query again to confirm the outstanding count returns to zero.
+
+## Phase 6 Findings
+
+Snapshots provide a deterministic timeline without sampling process RSS. Each
+snapshot stores:
+
+- Current and cumulative heap statistics
+- Lifetime peak active bytes
+- Peak active bytes observed since the previous snapshot
+- Allocation-count and requested-byte deltas since the previous snapshot
+
+The first snapshot measures totals from tracker initialization. The interval
+peak begins at current active bytes after every snapshot, so decreases followed
+by growth are captured without resetting the lifetime peak.

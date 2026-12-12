@@ -30,7 +30,7 @@ identify high-use regions and unfreed allocations.
 - [x] Phase 3 - Heap Statistics
 - [x] Phase 4 - Allocation-Site Analysis
 - [x] Phase 5 - Leak Detection
-- [ ] Phase 6 - Snapshots and Peak Usage
+- [x] Phase 6 - Snapshots and Peak Usage
 - [ ] Phase 7 - Reporting
 - [ ] Phase 8 - MemProf v1.0
 
@@ -118,6 +118,14 @@ entry includes its address, size, site, and sequence. These are potential leaks:
 the tracker observes explicit allocation/release events but cannot determine
 whether an outstanding allocation is intentionally retained.
 
+## Phase 6 - Snapshots and Peak Usage
+
+Snapshots preserve heap state over time, including active allocations and
+bytes, cumulative statistics, lifetime peak usage, and peak bytes observed
+within the snapshot interval. Each snapshot also records allocation count and
+requested bytes added since the prior snapshot. The first snapshot measures
+from tracker initialization. Snapshots can be queried by sequence.
+
 ## Run
 
 ```bash
@@ -132,8 +140,8 @@ make test
 
 The tracker tests cover allocation/release lifecycle, record metadata, copied
 site labels, site aggregation and ranking, repeated addresses, retained history,
-leak summaries and entries, capacity growth, duplicate and unknown events, and
-invalid arguments.
+leak summaries and entries, snapshot deltas and interval peaks, capacity growth,
+snapshot history growth, duplicate and unknown events, and invalid arguments.
 
 ## References
 

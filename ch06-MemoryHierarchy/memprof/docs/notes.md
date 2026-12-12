@@ -160,3 +160,24 @@ Run:
 make test
 make release
 ```
+
+## Phase 6 Completion Notes
+
+### Accomplishments
+
+- Added persistent, indexed heap snapshots.
+- Captured current and cumulative heap statistics per snapshot.
+- Recorded allocation and requested-byte deltas between snapshots.
+- Tracked both lifetime peak bytes and per-interval peak bytes.
+- Updated the demo to show growth and cleanup across snapshots.
+- Added tests for snapshot ordering, deltas, interval peaks, dynamic growth, and
+  invalid inputs.
+
+### Validation
+
+Run:
+
+```bash
+make test
+make release
+```

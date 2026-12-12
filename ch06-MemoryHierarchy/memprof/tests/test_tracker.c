@@ -146,6 +146,7 @@ static void test_invalid_and_duplicate_events(void)
     memprof_heap_stats_t stats;
     memprof_site_stats_t site_stats;
     memprof_leak_summary_t leak_summary;
+    memprof_snapshot_t snapshot;
 
     assert(memprof_tracker_init(NULL) == MEMPROF_STATUS_INVALID_ARGUMENT);
     assert(memprof_tracker_init(&tracker) == MEMPROF_STATUS_OK);
@@ -158,6 +159,12 @@ static void test_invalid_and_duplicate_events(void)
     assert(!memprof_get_leak_summary(NULL, &leak_summary));
     assert(!memprof_get_leak_summary(&tracker, NULL));
     assert(!memprof_get_leak_record(&tracker, 0, NULL));
+    assert(memprof_take_snapshot(NULL, &snapshot) ==
+           MEMPROF_STATUS_INVALID_ARGUMENT);
+    assert(memprof_take_snapshot(&tracker, NULL) ==
+           MEMPROF_STATUS_INVALID_ARGUMENT);
+    assert(!memprof_get_snapshot(&tracker, 0, &snapshot));
+    assert(!memprof_get_snapshot(&tracker, 0, NULL));
     assert(memprof_track_allocation(NULL, &allocation, 1, "test") ==
            MEMPROF_STATUS_INVALID_ARGUMENT);
     assert(memprof_track_allocation(&tracker, NULL, 1, "test") ==
@@ -304,6 +311,66 @@ static void test_leak_detection(void)
     memprof_tracker_destroy(&tracker);
 }
 
+static void test_snapshots(void)
+{
+    int first;
+    int second;
+    memprof_tracker_t tracker;
+    memprof_snapshot_t snapshot;
+    size_t index;
+
+    assert(memprof_tracker_init(&tracker) == MEMPROF_STATUS_OK);
+    assert(memprof_track_allocation(&tracker, &first, 100, "first") ==
+           MEMPROF_STATUS_OK);
+    assert(memprof_take_snapshot(&tracker, &snapshot) == MEMPROF_STATUS_OK);
+    assert(snapshot.sequence == 1);
+    assert(snapshot.stats.total_allocations == 1);
+    assert(snapshot.stats.active_allocations == 1);
+    assert(snapshot.stats.active_bytes == 100);
+    assert(snapshot.stats.peak_active_bytes == 100);
+    assert(snapshot.allocations_since_previous == 1);
+    assert(snapshot.bytes_requested_since_previous == 100);
+    assert(snapshot.interval_peak_active_bytes == 100);
+
+    assert(memprof_track_release(&tracker, &first) == MEMPROF_STATUS_OK);
+    assert(memprof_take_snapshot(&tracker, &snapshot) == MEMPROF_STATUS_OK);
+    assert(snapshot.sequence == 2);
+    assert(snapshot.stats.active_allocations == 0);
+    assert(snapshot.stats.active_bytes == 0);
+    assert(snapshot.allocations_since_previous == 0);
+    assert(snapshot.bytes_requested_since_previous == 0);
+    assert(snapshot.interval_peak_active_bytes == 100);
+
+    assert(memprof_track_allocation(&tracker, &second, 150, "second") ==
+           MEMPROF_STATUS_OK);
+    assert(memprof_take_snapshot(&tracker, &snapshot) == MEMPROF_STATUS_OK);
+    assert(snapshot.sequence == 3);
+    assert(snapshot.stats.active_allocations == 1);
+    assert(snapshot.stats.active_bytes == 150);
+    assert(snapshot.stats.peak_active_bytes == 150);
+    assert(snapshot.allocations_since_previous == 1);
+    assert(snapshot.bytes_requested_since_previous == 150);
+    assert(snapshot.interval_peak_active_bytes == 150);
+
+    assert(memprof_track_release(&tracker, &second) == MEMPROF_STATUS_OK);
+    assert(memprof_take_snapshot(&tracker, &snapshot) == MEMPROF_STATUS_OK);
+    assert(snapshot.sequence == 4);
+    assert(snapshot.stats.active_bytes == 0);
+    assert(snapshot.allocations_since_previous == 0);
+    assert(snapshot.interval_peak_active_bytes == 150);
+    assert(memprof_snapshot_count(&tracker) == 4);
+    assert(memprof_get_snapshot(&tracker, 2, &snapshot));
+    assert(snapshot.sequence == 3);
+    assert(!memprof_get_snapshot(&tracker, 4, &snapshot));
+    for (index = 4; index < 11; ++index) {
+        assert(memprof_take_snapshot(&tracker, &snapshot) == MEMPROF_STATUS_OK);
+    }
+    assert(memprof_snapshot_count(&tracker) == 11);
+    assert(memprof_get_snapshot(&tracker, 10, &snapshot));
+    assert(snapshot.sequence == 11);
+    memprof_tracker_destroy(&tracker);
+}
+
 static void test_statistics_overflow(void)
 {
     int first;
@@ -346,6 +413,7 @@ int main(void)
     test_tracker_growth();
     test_largest_site_tie();
     test_leak_detection();
+    test_snapshots();
     test_statistics_overflow();
     puts("test_tracker: PASS");
     return EXIT_SUCCESS;

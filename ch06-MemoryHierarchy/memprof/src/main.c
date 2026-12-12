@@ -118,13 +118,57 @@ static int print_leaks(const memprof_tracker_t *tracker)
     return 0;
 }
 
+static int take_snapshot(memprof_tracker_t *tracker)
+{
+    memprof_snapshot_t snapshot;
+    memprof_status_t status = memprof_take_snapshot(tracker, &snapshot);
+
+    if (status != MEMPROF_STATUS_OK) {
+        fprintf(stderr, "Unable to take heap snapshot: %s\n",
+                memprof_status_string(status));
+        return -1;
+    }
+
+    return 0;
+}
+
+static int print_snapshots(const memprof_tracker_t *tracker)
+{
+    size_t index;
+
+    puts("\nHeap Snapshots");
+    for (index = 0; index < memprof_snapshot_count(tracker); ++index) {
+        memprof_snapshot_t snapshot;
+
+        if (!memprof_get_snapshot(tracker, index, &snapshot)) {
+            fprintf(stderr, "Unable to read heap snapshot %zu\n", index);
+            return -1;
+        }
+
+        printf("#%zu | active=%zu allocations/%zu bytes | "
+               "new=%zu allocations/%zu bytes | interval-peak=%zu bytes | "
+               "lifetime-peak=%zu bytes\n",
+               snapshot.sequence, snapshot.stats.active_allocations,
+               snapshot.stats.active_bytes,
+               snapshot.allocations_since_previous,
+               snapshot.bytes_requested_since_previous,
+               snapshot.interval_peak_active_bytes,
+               snapshot.stats.peak_active_bytes);
+    }
+
+    return 0;
+}
+
 int main(void)
 {
+    enum {
+        INITIAL_ALLOCATION_COUNT = 3,
+        GROWTH_ALLOCATION_INDEX = 3,
+        DEMO_ALLOCATION_COUNT = 4
+    };
     const size_t allocation_sizes[] = {128, 256, 64};
     const char *allocation_sites[] = {"parser", "cache", "workspace"};
-    void *allocations[sizeof(allocation_sizes) / sizeof(allocation_sizes[0])] = {
-        NULL
-    };
+    void *allocations[DEMO_ALLOCATION_COUNT] = {NULL};
     memprof_tracker_t tracker;
     memprof_status_t status;
     size_t index;
@@ -137,8 +181,7 @@ int main(void)
     }
 
     puts("MemProf - Allocation Tracking Demo");
-    for (index = 0; index < sizeof(allocation_sizes) / sizeof(allocation_sizes[0]);
-         ++index) {
+    for (index = 0; index < INITIAL_ALLOCATION_COUNT; ++index) {
         allocations[index] = malloc(allocation_sizes[index]);
         if (allocations[index] == NULL) {
             perror("malloc");
@@ -165,6 +208,36 @@ int main(void)
                allocation_sites[index], memprof_tracked_count(&tracker));
     }
 
+    if (take_snapshot(&tracker) != 0) {
+        release_all(&tracker, allocations,
+                    sizeof(allocations) / sizeof(allocations[0]));
+        memprof_tracker_destroy(&tracker);
+        return EXIT_FAILURE;
+    }
+
+    allocations[GROWTH_ALLOCATION_INDEX] = malloc(512);
+    if (allocations[GROWTH_ALLOCATION_INDEX] == NULL) {
+        perror("malloc");
+        release_all(&tracker, allocations, INITIAL_ALLOCATION_COUNT);
+        memprof_tracker_destroy(&tracker);
+        return EXIT_FAILURE;
+    }
+    status = memprof_track_allocation(&tracker,
+                                      allocations[GROWTH_ALLOCATION_INDEX],
+                                      512, "growth");
+    if (status != MEMPROF_STATUS_OK) {
+        fprintf(stderr, "Unable to track allocation: %s\n",
+                memprof_status_string(status));
+        free(allocations[GROWTH_ALLOCATION_INDEX]);
+        allocations[GROWTH_ALLOCATION_INDEX] = NULL;
+        release_all(&tracker, allocations, INITIAL_ALLOCATION_COUNT);
+        memprof_tracker_destroy(&tracker);
+        return EXIT_FAILURE;
+    }
+    printf("ALLOC %p (512 bytes, site=growth) | active allocations: %zu\n",
+           allocations[GROWTH_ALLOCATION_INDEX],
+           memprof_tracked_count(&tracker));
+
     status = memprof_track_release(&tracker, allocations[1]);
     if (status != MEMPROF_STATUS_OK) {
         fprintf(stderr, "Unable to track release: %s\n",
@@ -179,6 +252,12 @@ int main(void)
            memprof_tracked_count(&tracker));
     free(allocations[1]);
     allocations[1] = NULL;
+    if (take_snapshot(&tracker) != 0) {
+        release_all(&tracker, allocations,
+                    sizeof(allocations) / sizeof(allocations[0]));
+        memprof_tracker_destroy(&tracker);
+        return EXIT_FAILURE;
+    }
 
     if (print_records(&tracker) != 0 || print_heap_stats(&tracker) != 0 ||
         print_site_stats(&tracker) != 0 || print_leaks(&tracker) != 0) {
@@ -192,6 +271,10 @@ int main(void)
                 sizeof(allocations) / sizeof(allocations[0]));
     printf("\nCleanup complete | active allocations: %zu\n",
            memprof_tracked_count(&tracker));
+    if (take_snapshot(&tracker) != 0 || print_snapshots(&tracker) != 0) {
+        memprof_tracker_destroy(&tracker);
+        return EXIT_FAILURE;
+    }
     memprof_tracker_destroy(&tracker);
     return EXIT_SUCCESS;
 }
