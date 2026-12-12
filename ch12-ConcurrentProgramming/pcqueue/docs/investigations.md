@@ -103,7 +103,8 @@ central to the first synchronization exercise.
    without claiming deterministic scheduling order. Complete with the
    runnable `pcqueue` demo.
 6. **Phase 5 - Tests**: cover queue boundaries, blocking, wraparound, and
-   concurrent item accounting.
+   concurrent item accounting. Complete with full/empty blocking and close
+   wakeup tests.
 7. **Phase 6 - pcqueue v1.0**: integrate documentation, tests, CLI, and release
    checks.
 
@@ -135,5 +136,5 @@ central to the first synchronization exercise.
   destroying the queue.
 - The Phase 4 executable presents a small 2-producer/2-consumer run and
   reports exact item accounting without implying a fixed event order.
-- Explicit full/empty blocking tests and broader concurrent test coverage
-  remain open for subsequent phases.
+- Phase 5 verifies blocked operations resume after the matching state change
+  and that close wakes blocked producers and consumers.

@@ -73,6 +73,18 @@ automated correctness suite.
 - The demo reports all eight requested items enqueued and consumed exactly
   once, with an empty queue at completion.
 
+## Phase 5
+
+Added coordinated concurrency tests for empty-pop and full-push blocking,
+normal wakeup after the queue predicate changes, and close waking blocked
+producers and consumers. The tests use a worker-start handshake followed by a
+bounded timed condition wait, rather than relying on sleep-only timing.
+
+### Validation
+
+- `make clean all test` passes with strict C11 warnings.
+- The full test suite passes under ThreadSanitizer and AddressSanitizer/UBSan.
+
 ### Next phase
 
-Expand concurrency tests for blocking boundaries and lifecycle edge cases.
+Integrate the documentation, tests, demo, and release checks for pcqueue v1.0.

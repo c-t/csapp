@@ -86,12 +86,13 @@ can change event order while the final accounting remains deterministic.
 
 ## Validation
 
-The Phase 1 tests verify initialization errors, sequential FIFO behavior,
-wraparound, single-slot capacity, size reporting, invalid API arguments, and
-ordered delivery between one producer and one consumer. The Phase 2 workload
-and Phase 3 close/drain behavior verify exact multi-worker delivery without
-assuming a deterministic thread interleaving. Later tests will exercise
-blocking boundaries and additional concurrent cases.
+The tests verify initialization errors, sequential FIFO behavior, wraparound,
+single-slot capacity, size reporting, invalid API arguments, and ordered
+delivery between one producer and one consumer. The MPMC workload checks
+exact-once item delivery without assuming a deterministic thread
+interleaving. Blocking tests confirm that empty pops and full pushes wait for
+their predicates, and that close wakes both kinds of waiters. Start handshakes
+and bounded condition-variable waits avoid sleep-only synchronization.
 
 ## Non-goals
 

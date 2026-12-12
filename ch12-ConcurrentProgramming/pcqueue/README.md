@@ -12,7 +12,7 @@ not a general-purpose queue library.
 - [x] Phase 2 - Concurrent producer-consumer workload
 - [x] Phase 3 - Shutdown and error handling
 - [x] Phase 4 - Reporting and demonstration
-- [ ] Phase 5 - Concurrency tests
+- [x] Phase 5 - Concurrency tests
 - [ ] Phase 6 - pcqueue v1.0
 
 ## Phase 0 - Investigation
@@ -70,6 +70,15 @@ accounting is checked before reporting success.
 
 Run `./build/pcqueue` after building, or use `make run`.
 
+## Phase 5 - Concurrency tests
+
+The test suite now checks that a pop on an empty queue and a push on a full
+queue remain blocked until the opposite operation makes progress. It also
+checks that closing the queue wakes blocked consumers and producers with the
+documented result. Worker-start handshakes and bounded condition-variable
+waits are used instead of sleep-only timing checks. The multi-producer and
+multi-consumer test continues to verify exact once-only delivery.
+
 ## Planned scope
 
 - A fixed-capacity circular FIFO
@@ -99,5 +108,5 @@ make test
 ```
 
 `make test` runs the sequential, single-producer/single-consumer,
-multi-producer/multi-consumer, and shutdown checks.
+multi-producer/multi-consumer, blocking, and shutdown checks.
 Use `make clean` to remove generated files.
