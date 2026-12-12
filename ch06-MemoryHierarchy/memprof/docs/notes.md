@@ -201,3 +201,29 @@ Run:
 make test
 make release
 ```
+
+## Phase 8 Completion Notes
+
+### Accomplishments
+
+- Declared MemProf version `1.0`.
+- Added `demo`, `help`, and `version` CLI modes while preserving the no-argument
+  demo behavior.
+- Updated `make release` to run tests, check version/help output, and execute
+  the demo.
+- Completed the v1.0 documentation and phase checklist.
+
+### Validation
+
+Run:
+
+```bash
+make test
+make release
+./build/memprof demo
+```
+
+### v1.0 Scope
+
+MemProf analyzes explicit allocation and release events. It does not intercept
+arbitrary process allocations, capture call stacks, or resolve source symbols.

@@ -23,6 +23,8 @@ test: $(TEST_TARGET)
 	./$(TEST_TARGET)
 
 release: all test
+	./$(TARGET) version
+	./$(TARGET) help
 	./$(TARGET)
 
 clean:

@@ -236,3 +236,14 @@ statistics, site summaries, outstanding allocations, and snapshot timeline.
 Writing to a caller-provided stream keeps formatting reusable by the CLI and
 future consumers. Invalid inputs, inconsistent tracker state, and stream errors
 are surfaced through explicit return statuses.
+
+## Phase 8 Findings
+
+MemProf v1.0 provides a complete educational workflow across allocation
+tracking, records, statistics, site analysis, potential leak detection,
+snapshots, and consolidated reporting. The command-line interface provides
+`demo`, `help`, and `version`; no arguments preserve the demo as the default.
+
+The `make release` target builds the application, runs tests, checks version
+and help modes, and executes the demo. This version uses explicit allocation
+events rather than automatic process-wide `malloc`/`free` interception.

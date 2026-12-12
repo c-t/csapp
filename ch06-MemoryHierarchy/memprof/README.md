@@ -32,7 +32,7 @@ identify high-use regions and unfreed allocations.
 - [x] Phase 5 - Leak Detection
 - [x] Phase 6 - Snapshots and Peak Usage
 - [x] Phase 7 - Reporting
-- [ ] Phase 8 - MemProf v1.0
+- [x] Phase 8 - MemProf v1.0
 
 ## Planned Scope
 
@@ -133,16 +133,26 @@ from tracker initialization. Snapshots can be queried by sequence.
 potential leaks, and snapshots. It returns explicit status codes for invalid
 inputs, inconsistent tracker data, and output errors.
 
+## Phase 8 - MemProf v1.0
+
+MemProf v1.0 integrates all implemented phases with a small command-line
+interface and an end-to-end release target. It reports version `1.0`; running
+with no mode or with `demo` runs the allocation demonstration.
+
 ## Run
 
 ```bash
 ./build/memprof
+./build/memprof demo
+./build/memprof help
+./build/memprof version
 ```
 
 ## Test
 
 ```bash
 make test
+make release
 ```
 
 The tracker tests cover allocation/release lifecycle, record metadata, copied
@@ -150,6 +160,9 @@ site labels, site aggregation and ranking, repeated addresses, retained history,
 leak summaries and entries, snapshot deltas and interval peaks, capacity growth,
 snapshot history growth, report sections, duplicate and unknown events, and
 invalid arguments.
+
+`make release` builds MemProf, runs the test suite, checks version and help
+output, and runs the default demo.
 
 ## References
 

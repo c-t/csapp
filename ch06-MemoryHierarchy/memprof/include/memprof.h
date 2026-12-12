@@ -6,6 +6,8 @@
 #include <stdio.h>
 #include <stdint.h>
 
+#define MEMPROF_VERSION "1.0"
+
 typedef enum {
     MEMPROF_STATUS_OK = 0,
     MEMPROF_STATUS_INVALID_ARGUMENT,

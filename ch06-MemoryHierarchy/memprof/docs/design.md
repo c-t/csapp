@@ -185,3 +185,9 @@ It includes allocation records, global heap statistics, per-site summaries,
 potential leaks, and snapshot history. Output failures and inconsistent tracker
 data are returned as explicit statuses; the function does not silently omit a
 failed section.
+
+## Phase 8 - MemProf v1.0
+
+The v1.0 CLI supports `demo`, `help`, and `version`; invoking it without a mode
+preserves the original demo behavior. The release target builds the app, runs
+tests, validates help/version commands, and executes the demo.

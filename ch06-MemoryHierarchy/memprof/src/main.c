@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "../include/memprof.h"
 
@@ -38,7 +39,7 @@ static int take_snapshot(memprof_tracker_t *tracker)
     return 0;
 }
 
-int main(void)
+static int run_demo(void)
 {
     enum {
         INITIAL_ALLOCATION_COUNT = 3,
@@ -163,4 +164,44 @@ int main(void)
     memprof_tracker_destroy(&tracker);
     puts("\nDemo memory cleanup complete");
     return EXIT_SUCCESS;
+}
+
+static int print_help(FILE *stream, const char *program_name)
+{
+    if (fprintf(stream,
+                "MemProf v%s\n"
+                "Usage: %s [demo|help|version]\n\n"
+                "Modes:\n"
+                "  demo     Run allocation tracking and report demonstration\n"
+                "  help     Show this help message\n"
+                "  version  Show the MemProf version\n\n"
+                "With no mode, MemProf runs the demo.\n",
+                MEMPROF_VERSION, program_name) < 0 ||
+        ferror(stream)) {
+        return EXIT_FAILURE;
+    }
+
+    return EXIT_SUCCESS;
+}
+
+int main(int argc, char *argv[])
+{
+    if (argc == 1 || (argc == 2 && strcmp(argv[1], "demo") == 0)) {
+        return run_demo();
+    }
+
+    if (argc == 2 && strcmp(argv[1], "help") == 0) {
+        return print_help(stdout, argv[0]);
+    }
+
+    if (argc == 2 && strcmp(argv[1], "version") == 0) {
+        if (printf("MemProf v%s\n", MEMPROF_VERSION) < 0 || ferror(stdout)) {
+            return EXIT_FAILURE;
+        }
+        return EXIT_SUCCESS;
+    }
+
+    fprintf(stderr, "Invalid command or arguments.\n");
+    (void)print_help(stderr, argv[0]);
+    return EXIT_FAILURE;
 }
