@@ -220,12 +220,13 @@ address < symbol.address + symbol.size
 ## New API
 
 ```c
-const Symbol *resolve_address(uint64_t address);*```
+const Symbol *resolve_address(uint64_t address);
+```
 
 Returns:
 
 - Matching symbol
--*NULL if no symbol owns the address*
+-`NULL` if no symbol owns the address
 
 ---
 
@@ -374,49 +375,50 @@ square(int)
 Exports:
 
 ```c
-const char *demangle_symbol(const char *name)*
+const char *demangle_symbol(const char *name);
 ```
 
 ---
 
 ### demangle.cpp
 
-Uses:*
+Uses:
+
 ```cpp
 abi::__cxa_demangle()
 ```
-*from:
+from:
 
 ```cpp
 <cxxabi.h>
 ```
 
-to c*nvert mangled names into readable *orm.
+to convert mangled names into readable form.
 
 ---
 
-## Updated Symbol Loadi*g Flow
+## Updated Symbol Loading Flow
 
 ```text
 Read ELF Symbol
-  *     ↓
+        ↓
 Extract Raw Name
         ↓
-*emangle Name
+Demangle Name
         ↓
-Store Reada*le Name
+Store Readable Name
         ↓
-Insert Into Symb*l Database
+Insert Into Symbol Database
 ```
 
 ---
 
-## Supported *onstructs
+## Supported Constructs
 
 - Free functions
-- Func*ion overloading
+- Function overloading
 - Class methods
-- *amespaces
+- Namespaces
 - STL symbols
 
 ---
@@ -512,21 +514,116 @@ Exports:
 ```c
 int print_source_location(
     const char *elf_file,
-    unsigned long addres*);
+    unsigned long address);
 ```
 
 ---
 
 ## Benefits
 
-This pha*e establishes the connection betwe*n:
+This phase establishes the connection between:
 
 ```text
 Executable Code
-      *
+      ↓
 Function Symbol
       ↓
-Source Co*e
+Source Code
 ```
 
 which is required by debuggers, profilers, and crash analyzers.
+
+---
+
+# Phase 6 - Shared Library Resolution
+
+## Goal
+
+Expose the shared libraries required by an executable.
+
+---
+
+## Problem
+
+Imported symbols appear inside ELF symbol tables.
+
+Examples:
+
+```text
+printf@GLIBC_2.2.5
+
+memcpy@GLIBC_2.14
+
+__libc_start_main@GLIBC_2.34
+```
+
+These symbols are referenced by the executable but implemented elsewhere.
+
+---
+
+## Design
+
+Phase 6 introduces a shared-library discovery layer.
+
+Previous flow:
+
+```text
+Address
+      ↓
+Symbol
+      ↓
+Source Location
+```
+
+Current flow:
+
+```text
+Address
+      ↓
+Symbol
+      ↓
+Source Location
+      ↓
+Owning Runtime Libraries
+```
+
+---
+
+## Shared Library Resolver
+
+A dedicated module executes:
+
+```bash
+ldd
+```
+
+and captures runtime dependencies.
+
+---
+
+## New Module
+
+### shared_libs.c
+
+Responsibilities:
+
+- Execute ldd
+- Retrieve dependency information
+- Display runtime libraries
+
+---
+
+### shared_libs.h
+
+Exports:
+
+```c
+void print_shared_libraries(
+    const char *elf_file);
+```
+
+---
+
+## Learning Outcome
+
+Understand how dynamically linked symbols are discovered and resolved at runtime through shared libraries.

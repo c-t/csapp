@@ -14,7 +14,8 @@ C_SRC = \
 	src/main.c \
 	src/elf_reader.c \
 	src/symbols.c \
-	src/source_info.c
+	src/source_info.c \
+	src/shared_libs.c
 
 CPP_SRC = \
 	src/demangle.cpp

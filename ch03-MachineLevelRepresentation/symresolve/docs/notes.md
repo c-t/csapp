@@ -212,22 +212,22 @@ Upcoming Topics:
 
 # Phase 2 Summary
 
-## Fea*ures Added
+## Features Added
 
 - Address resolution
--*Function ownership validation
-- Of*set calculation
-- Invalid address *etection
+- Function ownership validation
+- Offset calculation
+- Invalid address detection
 
 ---
 
 ## Example Usage
 
-R*solve address:
+Resolve address:
 
 ```bash
-./build/sy*resolve ./build/testprog 0x115d
-``*
+./build/symresolve ./build/testprog 0x115d
+```
 
 Output:
 
@@ -235,27 +235,28 @@ Output:
 bar+0x5
 ```
 
-Re*olve another address:
+Resolve another address:
 
 ```bash
-./b*ild/symresolve ./build/testprog 0x*16f
+./build/symresolve ./build/testprog 0x116f
 ```
 
 Output:
 
 ```text
-main+0x5*```
+main+0x5
+```
 
 Invalid address:
 
 ```bash
-./b*ild/symresolve ./build/testprog 0x*000
+./build/symresolve ./build/testprog 0x2000
 ```
 
 Output:
 
 ```text
-Address *ot found
+Address not found
 ```
 
 ---
@@ -581,3 +582,124 @@ Topics:
 - Shared objects (.so)
 - Imported symbols
 - Runtime symbol ownership
+
+---
+
+# Phase 6 Summary
+
+## Features Added
+
+- Shared library discovery
+- Runtime dependency reporting
+- Dynamic linking visibility
+
+---
+
+## Example
+
+Running:
+
+```bash
+./build/symresolve build/testcpp
+```
+
+now displays:
+
+```text
+Shared Libraries
+-------------------------
+linux-vdso.so.1
+libstdc++.so.6
+libgcc_s.so.1
+libc.so.6
+libm.so.6
+/lib64/ld-linux-x86-64.so.2
+```
+
+---
+
+## Dynamic Linking Model
+
+```text
+Executable
+      ↓
+Imported Symbols
+      ↓
+Dynamic Loader
+      ↓
+Shared Libraries
+      ↓
+Resolved Runtime Addresses
+```
+
+---
+
+## Concepts Learned
+
+### Imported Symbols
+
+Examples:
+
+```text
+printf
+memcpy
+__libc_start_main
+```
+
+These are referenced by the executable but provided by shared libraries.
+
+---
+
+### Runtime Dependencies
+
+Discovered using:
+
+```bash
+ldd
+```
+
+---
+
+## Final SymResolve Capability Pipeline
+
+```text
+ELF File
+      ↓
+Symbol Extraction
+      ↓
+Address Resolution
+      ↓
+Binary Search Lookup
+      ↓
+C++ Demangling
+      ↓
+Source Resolution
+      ↓
+Shared Library Discovery
+```
+
+---
+
+## Project Status
+
+✅ SymResolve Complete
+
+---
+
+## Next Project
+
+TraceBack
+
+Goal:
+
+```text
+Stack Frame
+      ↓
+Return Address
+      ↓
+SymResolve
+      ↓
+Function + File + Line
+```
+
+to generate human-readable stack traces.

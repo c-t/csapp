@@ -4,6 +4,7 @@
 
 #include "symbols.h"
 #include "source_info.h"
+#include "shared_libs.h"
 
 int main(int argc, char **argv)
 {
@@ -16,21 +17,16 @@ int main(int argc, char **argv)
     if (load_symbols(argv[1]) != 0)
         return 1;
 
-    /*
-     * Phase 1 mode
-     */
     if (argc == 2)
     {
 		printf("Symbols Loaded : %zu\n", symbol_count());
 		printf("Lookup Method  : Binary Search\n\n");
         print_symbols();
         free_symbols();
+		print_shared_libraries(argv[1]);
         return 0;
     }
 
-    /*
-     * Phase 2 mode
-     */
     uint64_t address = strtoull(argv[2], NULL, 0);
     const Symbol *sym = resolve_address(address);
 

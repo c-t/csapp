@@ -86,7 +86,7 @@ Address            Size       Type       Name
 
 ---
 
-### Phase 2 - Address Resolution
+### Phase 2 - Address Resolution ✅
 
 Goal:
 
@@ -106,7 +106,7 @@ main+0x5
 
 ---
 
-### Phase 3 - Symbol Database
+### Phase 3 - Symbol Database ✅
 
 Goal:
 
@@ -120,7 +120,7 @@ Topics:
 
 ---
 
-### Phase 4 - C++ Demangling
+### Phase 4 - C++ Demangling ✅
 
 Goal:
 
@@ -140,7 +140,7 @@ foo()
 
 ---
 
-### Phase 5 - Source Mapping
+### Phase 5 - Source Mapping ✅
 
 Goal:
 
@@ -155,7 +155,7 @@ testprog.c:15
 
 ---
 
-### Phase 6 - Shared Library Resolution
+### Phase 6 - Shared Library Resolution ✅
 
 Goal:
 
@@ -182,14 +182,21 @@ symresolve/
 │   └── notes.md
 ├── include/
 │   ├── common.h
+│   ├── demangle.h
 │   ├── elf_reader.h
+│   ├── shared_libs.h
+│   ├── source_info.h
 │   └── symbols.h
 ├── src/
 │   ├── main.c
 │   ├── elf_reader.c
+│   ├── demangle.cpp
+│   ├── shared_libs.c
+│   ├── source_info.c
 │   └── symbols.c
 ├── tests/
-│   └── testprog.c
+│   ├── testprog.c
+│   └── testcpp.cpp
 ├── Makefile
 └── README.md
 ```
@@ -396,22 +403,6 @@ Binary search significantly improves lookup performance when dealing with large 
 
 ---
 
-## Roadmap
-
-### ✅ Phase 1 - Symbol Table Explorer
-
-### ✅ Phase 2 - Address Resolution
-
-### ✅ Phase 3 - Symbol Indexing and Fast Lookup
-
-### ⬜ Phase 4 - C++ Demangling
-
-### ⬜ Phase 5 - Source File Resolution
-
-### ⬜ Phase 6 - Shared Library Resolution
-
----
-
 ## Phase 4 - C++ Symbol Demangling
 
 Phase 4 adds support for translating mangled C++ symbols into human-readable names.
@@ -486,22 +477,6 @@ Math::Calculator::add(int, int, int)
 
 ---
 
-## Roadmap
-
-### ✅ Phase 1 - Symbol Table Explorer
-
-### ✅ Phase 2 - Address Resolution
-
-### ✅ Phase 3 - Symbol Indexing & Fast Lookup
-
-### ✅ Phase 4 - C++ Demangling
-
-### ⬜ Phase 5 - Source Location Resolution
-
-### ⬜ Phase 6 - Shared Library Resolution
-
----
-
 ## Phase 5 - Source Location Resolution
 
 Phase 5 extends address resolution by mapping machine addresses back to source code locations.
@@ -538,7 +513,7 @@ Output:
 
 ```text
 Math::Calculator::add(int, int)+0x0
-Source : /home/basic/symresolve/tests/testcpp.cpp:9
+Source : tests/testcpp.cpp:9
 ```
 
 ---
@@ -552,22 +527,77 @@ Source : /home/basic/symresolve/tests/testcpp.cpp:9
 
 ---
 
-## Roadmap
+## Phase 6 - Shared Library Resolution
 
-### ✅ Phase 1 - Symbol Table Explorer
+Phase 6 completes SymResolve by adding visibility into the dynamic linking environment of an executable.
 
-### ✅ Phase 2 - Address Resolution
+Modern executables rarely contain all required code internally.
 
-### ✅ Phase 3 - Symbol Indexing & Fast Lookup
+Instead:
 
-### ✅ Phase 4 - C++ Demangling
+```text
+Executable
+      ↓
+Dynamic Linker
+      ↓
+Shared Libraries
+      ↓
+Resolved Symbols
+```
 
-### ✅ Phase 5 - Source Location Resolution
+Phase 6 displays the shared libraries required by an executable using:
 
-### ⬜ Phase 6 - Shared Library Resolution
+```bash
+ldd
+```
 
-### ⬜ Phase 7 - Stack Trace Resolution
+---
 
-### ⬜ Phase 8 - Symbol Analytics
+### Example
 
-### ⬜ Phase 9 - Mini Addr2Line
+```bash
+./build/symresolve build/testcpp
+```
+
+Output:
+
+```text
+Shared Libraries
+-------------------------
+	linux-vdso.so.1 (0x00007a8a455db000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007a8a45200000)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007a8a45250000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007a8a45200000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007a8a45ada000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007a8a455dd000)
+```
+
+---
+
+### Features Added
+
+- Shared library discovery
+- Dynamic linking visibility
+- Runtime dependency reporting
+
+---
+
+## SymResolve Complete
+
+SymResolve now supports:
+
+```text
+ELF Symbol Extraction
+        ↓
+Address Resolution
+        ↓
+Binary Search Lookup
+        ↓
+C++ Demangling
+        ↓
+Source Mapping
+        ↓
+Shared Library Discovery
+```
+
+This concludes the SymResolve project.
