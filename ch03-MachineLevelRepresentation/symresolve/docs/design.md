@@ -158,3 +158,71 @@ Not Yet Implemented:
 - C++ demangling
 - DWARF source mapping
 - Shared-library resolution
+
+---
+
+# Phase 2 - Address Resolution
+
+## Goal
+
+Translate an address into:
+
+```text
+Function + Offset
+```
+
+Example:
+
+```text
+0x115d
+```
+
+becomes:
+
+```text
+bar+0x5
+```
+
+---
+
+## Resolution Flow
+
+```text
+Address
+    ↓
+Search Symbol Database
+    ↓
+Find Owning Function
+    ↓
+Calculate Offset
+    ↓
+Display Symbol+Offset
+```
+
+---
+
+## Resolution Logic
+
+A symbol owns an address when:
+
+```c
+address >= symbol.address
+```
+
+and
+
+```c
+address < symbol.address + symbol.size
+```
+
+---
+
+## New API
+
+```c
+const Symbol *resolve_address(uint64_t address);*```
+
+Returns:
+
+- Matching symbol
+-*NULL if no symbol owns the address*

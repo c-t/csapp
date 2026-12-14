@@ -207,3 +207,79 @@ Upcoming Topics:
 - Nearest-symbol search
 - Offset computation
 - Resolver engine
+
+---
+
+# Phase 2 Summary
+
+## Fea*ures Added
+
+- Address resolution
+-*Function ownership validation
+- Of*set calculation
+- Invalid address *etection
+
+---
+
+## Example Usage
+
+R*solve address:
+
+```bash
+./build/sy*resolve ./build/testprog 0x115d
+``*
+
+Output:
+
+```text
+bar+0x5
+```
+
+Re*olve another address:
+
+```bash
+./b*ild/symresolve ./build/testprog 0x*16f
+```
+
+Output:
+
+```text
+main+0x5*```
+
+Invalid address:
+
+```bash
+./b*ild/symresolve ./build/testprog 0x*000
+```
+
+Output:
+
+```text
+Address *ot found
+```
+
+---
+
+## Concepts Learned
+
+```text
+Address
+    ↓
+Owning Function
+    ↓
+Offset Calculation
+    ↓
+Symbol+Offset
+```
+
+---
+
+## Next Phase
+
+Phase 3 - Fast Symbol Lookup
+
+Topics:
+
+- Symbol sorting
+- Binary search
+- Lookup optimization

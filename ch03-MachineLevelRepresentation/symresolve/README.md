@@ -295,8 +295,52 @@ also appear within the symbol table.
 
 ## Status
 
-Current Phase: Phase 1 Complete ✅
+## Current Status
 
-Next Milestone:
+✅ Phase 1 Complete - Symbol Table Explorer
 
-Phase 2 - Address Resolution
+✅ Phase 2 Complete - Address Resolution
+
+---
+
+## Phase 2 - Address Resolution
+
+Phase 2 extends the symbol table explorer by adding address-to-symbol resolution.
+
+Given an instruction address, SymResolve identifies the function that owns the address and calculates the offset within the function.
+
+Example:
+
+```bash
+./build/symresolve ./build/testprog 0x115d
+```
+
+Output:
+
+```text
+bar+0x5
+```
+
+Another example:
+
+```bash
+./build/symresolve ./build/testprog 0x116f
+```
+
+Output:
+
+```text
+main+0x5
+```
+
+Invalid addresses are detected:
+
+```bash
+./build/symresolve ./build/testprog 0x2000
+```
+
+Output:
+
+```text
+Address not found
+```

@@ -175,3 +175,92 @@ Comparison performed against:
 ```
 
 Observed function addresses matched the ELF symbol table contents.
+
+---
+
+# Phase 2 Investigatio*
+
+## Test Cases
+
+### Exact Functio* Address
+
+Input:
+
+```text
+0x1158
+`*`
+
+Output:
+
+```text
+bar+0x0
+```
+
+-*-
+
+### Address Within Function
+
+In*ut:
+
+```text
+0x115d
+```
+
+Output:
+
+*``text
+bar+0x5
+```
+
+---
+
+### Addre*s Within Main
+
+Input:
+
+```text
+0x1*6f
+```
+
+Output:
+
+```text
+main+0x5
+*``
+
+---
+
+### Invalid Address
+
+Inpu*:
+
+```text
+0x2000
+```
+
+Output:
+
+``*text
+Address not found
+```
+
+---
+
+#* Key Learning
+
+Address resolution *equires:
+
+1. Identifying which fun*tion owns the address.
+2. Computin* the offset from the start of the *unction.
+
+Formula:
+
+```text
+offset*= address - function_start
+```
+
+Di*played as:
+
+```text
+function+offse*
+```

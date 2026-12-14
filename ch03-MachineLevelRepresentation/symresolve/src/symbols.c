@@ -144,3 +144,21 @@ void free_symbols(void)
     g_symbols = NULL;
     g_count = 0;
 }
+
+const Symbol *resolve_address(uint64_t address)
+{
+    const Symbol *best = NULL;
+
+    for (size_t i = 0; i < g_count; i++)
+    {
+        uint64_t start = g_symbols[i].address;
+        uint64_t end   = start + g_symbols[i].size;
+
+        if (address >= start && address < end)
+        {
+            return &g_symbols[i];
+        }
+    }
+
+    return best;
+}
