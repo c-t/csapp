@@ -18,5 +18,6 @@ int load_symbols(const char *path);
 void print_symbols(void);
 void free_symbols(void);
 const Symbol *resolve_address(uint64_t address);
+size_t symbol_count(void);
 
 #endif

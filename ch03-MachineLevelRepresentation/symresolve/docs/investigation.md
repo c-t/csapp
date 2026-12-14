@@ -264,3 +264,87 @@ Di*played as:
 ```text
 function+offse*
 ```
+
+---
+
+# Phase 3 Investigation
+
+## Objective
+
+Improve symbol lookup performance without changing resolver functionality.
+
+---
+
+## Symbol Ordering
+
+Observed symbol table after sorting:
+
+```text
+0x1000 _init
+0x1060 _start
+0x1090 deregister_tm_clones
+0x10c0 register_tm_clones
+0x1100 __do_global_dtors_aux
+0x1140 frame_dummy
+0x1149 foo
+0x1158 bar
+0x116a main
+0x1198 _fini
+```
+
+Symbols are now ordered by address.
+
+---
+
+## Validation
+
+### Exact Match
+
+Input:
+
+```bash
+./build/symresolve ./build/testprog 0x1158
+```
+
+Output:
+
+```text
+bar+0x0
+```
+
+### Address Inside Function
+
+Input:
+
+```bash
+./build/symresolve ./build/testprog 0x116f
+```
+
+Output:
+
+```text
+main+0x5
+```
+
+Results remain identical to Phase 2.
+
+---
+
+## Key Learning
+
+Sorting enables logarithmic-time search.
+
+Comparison:
+
+```text
+Linear Search  -> O(N)
+
+Binary Search  -> O(log N)
+```
+
+This approach is commonly used in:
+
+- Debuggers
+- Profilers
+- Symbol resolvers
+- Crash analyzers

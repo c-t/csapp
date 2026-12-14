@@ -25,6 +25,20 @@ static const char *symbol_type_string(uint8_t type)
     }
 }
 
+static int compare_symbols(const void *a, const void *b)
+{
+    const Symbol *sa = a;
+    const Symbol *sb = b;
+
+    if (sa->address < sb->address)
+        return -1;
+
+    if (sa->address > sb->address)
+        return 1;
+
+    return 0;
+}
+
 int load_symbols(const char *path)
 {
     FILE *fp = fopen(path, "rb");
@@ -116,6 +130,8 @@ int load_symbols(const char *path)
         g_count++;
     }
 
+	qsort(g_symbols, g_count, sizeof(Symbol), compare_symbols);
+
     free(symbols);
     free(string_table);
     free(section_names);
@@ -140,25 +156,42 @@ void print_symbols(void)
 void free_symbols(void)
 {
     free(g_symbols);
-
     g_symbols = NULL;
     g_count = 0;
 }
 
 const Symbol *resolve_address(uint64_t address)
 {
-    const Symbol *best = NULL;
+    int left = 0;
+    int right = (int)g_count - 1;
 
-    for (size_t i = 0; i < g_count; i++)
+    while (left <= right)
     {
-        uint64_t start = g_symbols[i].address;
-        uint64_t end   = start + g_symbols[i].size;
+        int mid = left + (right - left) / 2;
 
-        if (address >= start && address < end)
+        const Symbol *sym = &g_symbols[mid];
+
+        uint64_t start = sym->address;
+        uint64_t end = start + sym->size;
+
+        if (address < start)
         {
-            return &g_symbols[i];
+            right = mid - 1;
+        }
+        else if (address >= end)
+        {
+            left = mid + 1;
+        }
+        else
+        {
+            return sym;
         }
     }
 
-    return best;
+    return NULL;
+}
+
+size_t symbol_count(void)
+{
+    return g_count;
 }

@@ -344,3 +344,68 @@ Output:
 ```text
 Address not found
 ```
+
+---
+
+## Phase 3 - Symbol Indexing and Fast Lookup
+
+Phase 3 improves resolver performance by introducing symbol sorting and binary search.
+
+Previous implementation:
+
+```text
+Address
+    ↓
+Linear Search
+    ↓
+O(N)
+```
+
+Current implementation:
+
+```text
+Address
+    ↓
+Binary Search
+    ↓
+O(log N)
+```
+
+### Features Added
+
+- Symbol sorting by address
+- Binary search lookup
+- Symbol database statistics
+
+Example:
+
+```bash
+./build/symresolve ./build/testprog
+```
+
+Output:
+
+```text
+Symbols Loaded : 13
+Lookup Method  : Binary Search
+```
+
+### Benefits
+
+Binary search significantly improves lookup performance when dealing with large executables containing thousands of symbols.
+
+---
+
+## Roadmap
+
+### ✅ Phase 1 - Symbol Table Explorer
+
+### ✅ Phase 2 - Address Resolution
+
+### ✅ Phase 3 - Symbol Indexing and Fast Lookup
+
+### ⬜ Phase 4 - C++ Demangling
+
+### ⬜ Phase 5 - Source File Resolution
+
+### ⬜ Phase 6 - Shared Library Resolution

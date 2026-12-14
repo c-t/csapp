@@ -20,6 +20,8 @@ int main(int argc, char **argv)
      */
     if (argc == 2)
     {
+		printf("Symbols Loaded : %zu\n", symbol_count());
+		printf("Lookup Method  : Binary Search\n\n");
         print_symbols();
         free_symbols();
         return 0;

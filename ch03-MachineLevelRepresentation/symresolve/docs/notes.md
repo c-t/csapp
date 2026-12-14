@@ -283,3 +283,96 @@ Topics:
 - Symbol sorting
 - Binary search
 - Lookup optimization
+
+---
+
+# Phase 3 Summary
+
+## Features Added
+
+- Symbol sorting
+- Binary search lookup
+- Symbol statistics
+
+---
+
+## Runtime Information
+
+Listing symbols now displays:
+
+```text
+Symbols Loaded : 13
+Lookup Method  : Binary Search
+```
+
+---
+
+## Concepts Learned
+
+### Symbol Indexing
+
+Symbols are sorted by their starting address.
+
+Example:
+
+```text
+0x1149 foo
+0x1158 bar
+0x116a main
+```
+
+---
+
+### Binary Search
+
+Instead of checking every symbol:
+
+```text
+Address
+    ↓
+Symbol 1
+Symbol 2
+Symbol 3
+...
+```
+
+the resolver repeatedly halves the search space:
+
+```text
+Address
+    ↓
+Middle Symbol
+    ↓
+Upper Half / Lower Half
+    ↓
+Match
+```
+
+---
+
+## Performance
+
+Phase 2:
+
+```text
+O(N)
+```
+
+Phase 3:
+
+```text
+O(log N)
+```
+
+---
+
+## Next Phase
+
+Phase 4 - C++ Demangling
+
+Topics:
+
+- Name mangling
+- C++ symbol encoding
+- abi::__cxa_demangle()
+- Human-readable symbol output

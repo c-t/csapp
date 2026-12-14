@@ -226,3 +226,93 @@ Returns:
 
 - Matching symbol
 -*NULL if no symbol owns the address*
+
+---
+
+# Phase 3 - Symbol Indexing and Fast Lookup
+
+## Goal
+
+Optimize address resolution by replacing linear search with binary search.
+
+---
+
+## Symbol Database
+
+After symbol extraction, all symbols are sorted by address.
+
+Example:
+
+```text
+0x1000 _init
+0x1060 _start
+0x1149 foo
+0x1158 bar
+0x116a main
+```
+
+---
+
+## Sorting
+
+Symbols are sorted using:
+
+```c
+qsort()
+```
+
+Comparator:
+
+```c
+compare_symbols()
+```
+
+Sort key:
+
+```text
+symbol.address
+```
+
+---
+
+## Binary Search
+
+Previous algorithm:
+
+```text
+Linear Search
+Complexity: O(N)
+```
+
+Current algorithm:
+
+```text
+Binary Search
+Complexity: O(log N)
+```
+
+---
+
+## Resolution Flow
+
+```text
+Address
+    ↓
+Binary Search
+    ↓
+Matching Symbol
+    ↓
+Offset Calculation
+    ↓
+Symbol+Offset
+```
+
+---
+
+## Additional API
+
+```c
+size_t symbol_count(void);
+```
+
+Provides runtime statistics for the symbol database.
