@@ -1,0 +1,177 @@
+# SymResolve Investigation
+
+## Objective
+
+Understand how modern development tools map memory addresses to symbol names.
+
+Examples:
+
+- gdb
+- addr2line
+- perf
+- backtrace()
+- crash handlers
+
+All rely on information contained within ELF symbol tables.
+
+---
+
+## ELF Sections Investigated
+
+### .symtab
+
+Stores symbol table entries.
+
+Each entry is represented by an:
+
+```c
+Elf64_Sym
+```
+
+structure.
+
+Important fields:
+
+```c
+st_name
+st_value
+st_size
+st_info
+```
+
+---
+
+### .strtab
+
+Stores symbol names.
+
+Example contents:
+
+```text
+main
+foo
+bar
+printf
+```
+
+The symbol table stores offsets into .strtab rather than storing strings directly.
+
+---
+
+## Key Observations
+
+Running SymResolve against the test executable produced more symbols than expected.
+
+Example:
+
+```text
+deregister_tm_clones
+register_tm_clones
+__do_global_dtors_aux
+frame_dummy
+_start
+foo
+bar
+main
+```
+
+Initially only:
+
+```text
+foo
+bar
+main
+```
+
+were expected.
+
+---
+
+## Explanation
+
+The executable contains more than application code.
+
+Final executable composition:
+
+```text
+Application Code
+    +
+Compiler Runtime
+    +
+CRT Startup Code
+    +
+glibc Support Code
+```
+
+As a result, additional functions appear in the symbol table.
+
+---
+
+## Startup Sequence Discovery
+
+One important learning outcome was understanding that program execution does not begin at main().
+
+Actual execution flow:
+
+```text
+Kernel
+   |
+   v
+_start
+   |
+   v
+__libc_start_main
+   |
+   v
+main
+```
+
+This is a fundamental concept in CS:APP Chapter 3.
+
+---
+
+## Imported Functions
+
+Some symbols appeared with:
+
+```text
+Address = 0
+Size = 0
+```
+
+Examples:
+
+```text
+printf@GLIBC_2.2.5
+__libc_start_main@GLIBC_2.34
+```
+
+These are imported symbols.
+
+The executable references them but does not contain their implementation.
+
+Actual implementations reside in shared libraries such as:
+
+```text
+libc.so
+```
+
+Future phases will use this knowledge when implementing shared-library symbol resolution.
+
+---
+
+## Validation Performed
+
+Reference tool:
+
+```bash
+nm build/testprog
+```
+
+Comparison performed against:
+
+```bash
+./build/symresolve build/testprog
+```
+
+Observed function addresses matched the ELF symbol table contents.

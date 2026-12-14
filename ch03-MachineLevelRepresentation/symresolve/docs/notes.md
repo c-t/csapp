@@ -1,0 +1,209 @@
+# SymResolve Notes
+
+## Project
+
+SymResolve
+
+CS:APP Chapter 3 - Machine-Level Representation
+
+---
+
+## Current Status
+
+Phase 1 Complete
+
+---
+
+## Implemented Features
+
+### ELF Validation
+
+Implemented:
+
+```c
+validate_elf()
+```
+
+Checks:
+
+- ELF magic bytes
+- ELF file format validity
+
+---
+
+### Symbol Table Discovery
+
+Implemented support for:
+
+```text
+.symtab
+```
+
+---
+
+### String Table Discovery
+
+Implemented support for:
+
+```text
+.strtab
+```
+
+---
+
+### Symbol Extraction
+
+Implemented:
+
+- Symbol traversal
+- Function filtering
+- Symbol storage
+
+Using:
+
+```c
+ELF64_ST_TYPE()
+```
+
+to identify:
+
+```text
+STT_FUNC
+```
+
+symbols.
+
+---
+
+### Symbol Reporting
+
+Displays:
+
+- Address
+- Size
+- Type
+- Name
+
+for discovered function symbols.
+
+---
+
+## Build Commands
+
+Build project:
+
+```bash
+make
+```
+
+Build test program:
+
+```bash
+make testprog
+```
+
+Run:
+
+```bash
+./build/symresolve ./build/testprog
+```
+
+---
+
+## Concepts Learned
+
+### Symbol Tables
+
+Symbol tables map:
+
+```text
+Function Name
+      |
+      v
+Address
+```
+
+Example:
+
+```text
+foo  -> 0x1149
+bar  -> 0x1158
+main -> 0x116a
+```
+
+---
+
+### ELF Symbol Entry
+
+Representation:
+
+```c
+Elf64_Sym
+```
+
+Important fields:
+
+```c
+st_name
+st_value
+st_size
+st_info
+```
+
+---
+
+### Program Startup
+
+Discovered startup path:
+
+```text
+Kernel
+   |
+   v
+_start
+   |
+   v
+__libc_start_main
+   |
+   v
+main
+```
+
+Program execution begins at _start and not at main().
+
+---
+
+## Next Phase
+
+Phase 2: Address Resolution
+
+Goal:
+
+```text
+Address
+      |
+      v
+Nearest Symbol
+      |
+      v
+Symbol + Offset
+```
+
+Example:
+
+```bash
+./build/symresolve ./build/testprog 0x116f
+```
+
+Expected Output:
+
+```text
+main+0x5
+```
+
+Upcoming Topics:
+
+- Address lookup
+- Nearest-symbol search
+- Offset computation
+- Resolver engine

@@ -1,0 +1,302 @@
+# SymResolve
+
+A CS:APP Chapter 3 project for exploring ELF symbol tables and understanding how tools such as gdb, perf, addr2line, and crash dump analyzers convert machine addresses into human-readable symbol names.
+
+---
+
+## Motivation
+
+When a program crashes, profilers collect samples, or debuggers hit breakpoints, the machine only knows memory addresses.
+
+Example:
+
+```text
+0x000000000000116a
+```
+
+Humans prefer:
+
+```text
+main()
+```
+
+or
+
+```text
+main+0x5
+```
+
+To perform this translation, system tools rely on symbol information stored within ELF executables.
+
+SymResolve is a learning project that explores how this process works.
+
+---
+
+## Learning Objectives
+
+After completing this project, you should understand:
+
+- ELF symbol tables
+- ELF string tables
+- Function symbol representation
+- Address-to-symbol translation
+- Symbol lookup techniques
+- Shared library symbols
+- Debugging and profiling foundations
+
+The concepts learned here are used extensively by:
+
+- gdb
+- objdump
+- nm
+- addr2line
+- perf
+- backtrace()
+- Linux crash handlers
+
+---
+
+## Project Roadmap
+
+### Phase 1 - Symbol Table Explorer ✅
+
+Implemented:
+
+- ELF validation
+- Symbol table discovery
+- String table discovery
+- Symbol extraction
+- Function symbol listing
+
+Example:
+
+```bash
+./build/symresolve ./build/testprog
+```
+
+Output:
+
+```text
+Address            Size       Type       Name
+-------------------------------------------------------------
+0x0000000000001149 15         FUNC       foo
+0x0000000000001158 18         FUNC       bar
+0x000000000000116a 44         FUNC       main
+```
+
+---
+
+### Phase 2 - Address Resolution
+
+Goal:
+
+Translate an instruction address into its nearest symbol.
+
+Example:
+
+```bash
+./build/symresolve ./build/testprog 0x116f
+```
+
+Expected:
+
+```text
+main+0x5
+```
+
+---
+
+### Phase 3 - Symbol Database
+
+Goal:
+
+Build efficient in-memory symbol lookup structures.
+
+Topics:
+
+- Symbol indexing
+- Binary search
+- Fast lookup
+
+---
+
+### Phase 4 - C++ Demangling
+
+Goal:
+
+Convert mangled C++ symbols into readable names.
+
+Example:
+
+```text
+_Z3foov
+```
+
+becomes
+
+```text
+foo()
+```
+
+---
+
+### Phase 5 - Source Mapping
+
+Goal:
+
+Map addresses back to source locations.
+
+Example:
+
+```text
+main+0x7
+testprog.c:15
+```
+
+---
+
+### Phase 6 - Shared Library Resolution
+
+Goal:
+
+Resolve symbols located inside shared libraries.
+
+Examples:
+
+```text
+printf()
+malloc()
+free()
+```
+
+---
+
+## Project Structure
+
+```text
+symresolve/
+├── build/
+├── docs/
+│   ├── design.md
+│   ├── investigation.md
+│   └── notes.md
+├── include/
+│   ├── common.h
+│   ├── elf_reader.h
+│   └── symbols.h
+├── src/
+│   ├── main.c
+│   ├── elf_reader.c
+│   └── symbols.c
+├── tests/
+│   └── testprog.c
+├── Makefile
+└── README.md
+```
+
+---
+
+## Building
+
+Build SymResolve:
+
+```bash
+make
+```
+
+Build test executable:
+
+```bash
+make testprog
+```
+
+---
+
+## Running
+
+Display symbols:
+
+```bash
+./build/symresolve ./build/testprog
+```
+
+---
+
+## Example Output
+
+```text
+Address            Size       Type       Name
+-------------------------------------------------------------
+0x0000000000001060 38         FUNC       _start
+0x0000000000001149 15         FUNC       foo
+0x0000000000001158 18         FUNC       bar
+0x000000000000116a 44         FUNC       main
+```
+
+---
+
+## Key Discoveries from Phase 1
+
+### Program Execution Does Not Start At main()
+
+A major finding while exploring ELF symbols:
+
+```text
+Kernel
+   |
+   v
+_start
+   |
+   v
+__libc_start_main
+   |
+   v
+main
+```
+
+The kernel transfers control to `_start`, not directly to `main()`.
+
+---
+
+### Executables Contain More Than User Code
+
+The final executable contains:
+
+```text
+Application Code
+    +
+Compiler Runtime
+    +
+CRT Startup Code
+    +
+glibc Support Code
+```
+
+As a result, symbols such as:
+
+```text
+_start
+_init
+_fini
+frame_dummy
+```
+
+also appear within the symbol table.
+
+---
+
+## Related Documentation
+
+- docs/design.md
+- docs/investigation.md
+- docs/notes.md
+
+---
+
+## Status
+
+Current Phase: Phase 1 Complete ✅
+
+Next Milestone:
+
+Phase 2 - Address Resolution
