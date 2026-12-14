@@ -480,3 +480,104 @@ Topics:
 - Source file mapping
 - Line number mapping
 - addr2line-style functionality
+
+---
+
+# Phase 5 Summary
+
+## Features Added
+
+- Source file lookup
+- Line number lookup
+- addr2line integration
+- Source mapping support
+
+---
+
+## Example
+
+Input:
+
+```bash
+./build/symresolve build/testcpp 0x257a
+```
+
+Output:
+
+```text
+Math::Calculator::add(int, int)+0x0
+
+Source :
+tests/testcpp.cpp:9
+```
+
+---
+
+## Address Translation Pipeline
+
+```text
+Address
+    ↓
+Binary Search
+    ↓
+Symbol Resolution
+    ↓
+C++ Demangling
+    ↓
+Source Resolution
+    ↓
+File:Line
+```
+
+---
+
+## Concepts Learned
+
+### Source-Level Debugging
+
+```text
+Machine Address
+       ↓
+Function Name
+       ↓
+Source File
+       ↓
+Line Number
+```
+
+This is the mechanism used by:
+
+- gdb
+- addr2line
+- perf
+- backtrace()
+- crash handlers
+
+---
+
+## Current Capabilities
+
+SymResolve can now:
+
+✅ Parse ELF symbols
+
+✅ Resolve addresses to functions
+
+✅ Demangle C++ symbols
+
+✅ Resolve source file locations
+
+✅ Resolve source line numbers
+
+---
+
+## Next Phase
+
+Phase 6 - Shared Library Resolution
+
+Topics:
+
+- Dynamic linking
+- Shared objects (.so)
+- Imported symbols
+- Runtime symbol ownership

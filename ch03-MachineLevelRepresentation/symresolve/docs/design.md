@@ -418,3 +418,115 @@ Insert Into Symb*l Database
 - Class methods
 - *amespaces
 - STL symbols
+
+---
+
+# Phase 5 - Source Location Resolution
+
+## Goal
+
+Translate addresses into source code locations.
+
+Example:
+
+```text
+0x257a
+```
+
+becomes:
+
+```text
+Math::Calculator::add(int, int)
+
+tests/testcpp.cpp:9
+```
+
+---
+
+## Design
+
+Phase 5 introduces a source resolution layer.
+
+Previous flow:
+
+```text
+Address
+    ↓
+Symbol Database
+    ↓
+Function Name
+```
+
+Current flow:
+
+```text
+Address
+    ↓
+Symbol Database
+    ↓
+Function Name
+    ↓
+Source Resolver
+    ↓
+File:Line
+```
+
+---
+
+## Source Resolver
+
+A dedicated module invokes:
+
+```bash
+addr2line
+```
+
+and retrieves:
+
+```text
+Source File
+Line Number
+```
+
+for a given address.
+
+---
+
+## New Module
+
+### source_info.c
+
+Responsibilities:
+
+- Build addr2line command
+- Execute addr2line
+- Parse results
+- Display source location
+
+---
+
+### source_info.h
+
+Exports:
+
+```c
+int print_source_location(
+    const char *elf_file,
+    unsigned long addres*);
+```
+
+---
+
+## Benefits
+
+This pha*e establishes the connection betwe*n:
+
+```text
+Executable Code
+      *
+Function Symbol
+      ↓
+Source Co*e
+```
+
+which is required by debuggers, profilers, and crash analyzers.

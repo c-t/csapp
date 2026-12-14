@@ -499,3 +499,75 @@ Math::Calculator::add(int, int, int)
 ### ⬜ Phase 5 - Source Location Resolution
 
 ### ⬜ Phase 6 - Shared Library Resolution
+
+---
+
+## Phase 5 - Source Location Resolution
+
+Phase 5 extends address resolution by mapping machine addresses back to source code locations.
+
+The project now supports:
+
+```text
+Address
+    ↓
+Function
+    ↓
+Source File
+    ↓
+Line Number
+```
+
+This functionality is similar to the Linux utility:
+
+```bash
+addr2line
+```
+
+---
+
+### Example
+
+Input:
+
+```bash
+./build/symresolve build/testcpp 0x257a
+```
+
+Output:
+
+```text
+Math::Calculator::add(int, int)+0x0
+Source : /home/basic/symresolve/tests/testcpp.cpp:9
+```
+
+---
+
+### Features Added
+
+- Source file resolution
+- Line number resolution
+- addr2line integration
+- Symbol-to-source correlation
+
+---
+
+## Roadmap
+
+### ✅ Phase 1 - Symbol Table Explorer
+
+### ✅ Phase 2 - Address Resolution
+
+### ✅ Phase 3 - Symbol Indexing & Fast Lookup
+
+### ✅ Phase 4 - C++ Demangling
+
+### ✅ Phase 5 - Source Location Resolution
+
+### ⬜ Phase 6 - Shared Library Resolution
+
+### ⬜ Phase 7 - Stack Trace Resolution
+
+### ⬜ Phase 8 - Symbol Analytics
+
+### ⬜ Phase 9 - Mini Addr2Line

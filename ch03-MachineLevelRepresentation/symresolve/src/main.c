@@ -3,6 +3,7 @@
 #include <stdint.h>
 
 #include "symbols.h"
+#include "source_info.h"
 
 int main(int argc, char **argv)
 {
@@ -40,6 +41,7 @@ int main(int argc, char **argv)
     }
 
     printf("%s+0x%lx\n", sym->name, address - sym->address);
+	print_source_location(argv[1], address);
 	
     free_symbols();
 
