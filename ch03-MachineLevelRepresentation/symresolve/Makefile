@@ -9,6 +9,7 @@ BUILD_DIR = build
 TARGET   = $(BUILD_DIR)/symresolve
 TESTPROG = $(BUILD_DIR)/testprog
 TESTCPP  = $(BUILD_DIR)/testcpp
+TEST_TARGET = $(BUILD_DIR)/test_symresolve
 
 C_SRC = \
 	src/main.c \
@@ -24,8 +25,9 @@ C_OBJ = $(patsubst src/%.c,$(BUILD_DIR)/%.o,$(C_SRC))
 CPP_OBJ = $(patsubst src/%.cpp,$(BUILD_DIR)/%.o,$(CPP_SRC))
 
 OBJ = $(C_OBJ) $(CPP_OBJ)
+TEST_OBJ = $(filter-out $(BUILD_DIR)/main.o,$(OBJ))
 
-.PHONY: all clean run testprog testcpp
+.PHONY: all clean run test testprog testcpp
 
 all: $(TARGET)
 
@@ -44,6 +46,12 @@ testprog: tests/testprog.c
 testcpp: tests/testcpp.cpp
 	$(CXX) -g $< -o $(TESTCPP)
 
+$(TEST_TARGET): tests/test_symresolve.c $(C_OBJ) $(CPP_OBJ)
+	$(CC) $(CFLAGS) tests/test_symresolve.c $(TEST_OBJ) -lstdc++ -o $@
+
+test: all testprog testcpp $(TEST_TARGET)
+	./$(TEST_TARGET)
+
 run: all
 	./$(TARGET) $(TESTPROG)
 
@@ -52,3 +60,4 @@ clean:
 	rm -f $(TARGET)
 	rm -f $(TESTPROG)
 	rm -f $(TESTCPP)
+	rm -f $(TEST_TARGET)

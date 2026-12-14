@@ -211,11 +211,34 @@ Build SymResolve:
 make
 ```
 
-Build test executable:
+Build the C test executable:
 
 ```bash
 make testprog
 ```
+
+Build the C++ test executable:
+
+```bash
+make testcpp
+```
+
+Or build the C++ fixture directly:
+
+```bash
+g++ -g tests/testcpp.cpp -o build/testcpp
+```
+
+## Testing
+
+Build and run the test suite:
+
+```bash
+make test
+```
+
+The test executable validates C and C++ symbol loading, address resolution,
+invalid-address handling, C++ demangling, and missing ELF-file handling.
 
 ---
 
@@ -297,16 +320,6 @@ also appear within the symbol table.
 - docs/design.md
 - docs/investigation.md
 - docs/notes.md
-
----
-
-## Status
-
-## Current Status
-
-✅ Phase 1 Complete - Symbol Table Explorer
-
-✅ Phase 2 Complete - Address Resolution
 
 ---
 
@@ -581,23 +594,3 @@ Shared Libraries
 - Runtime dependency reporting
 
 ---
-
-## SymResolve Complete
-
-SymResolve now supports:
-
-```text
-ELF Symbol Extraction
-        ↓
-Address Resolution
-        ↓
-Binary Search Lookup
-        ↓
-C++ Demangling
-        ↓
-Source Mapping
-        ↓
-Shared Library Discovery
-```
-
-This concludes the SymResolve project.
