@@ -6,6 +6,7 @@
 #include "common.h"
 #include "symbols.h"
 #include "elf_reader.h"
+#include "demangle.h"
 
 static Symbol *g_symbols = NULL;
 static size_t  g_count   = 0;
@@ -121,7 +122,11 @@ int load_symbols(const char *path)
         if (type != STT_FUNC)
             continue;
 
-        strncpy(g_symbols[g_count].name, string_table + sym->st_name, MAX_SYMBOL_NAME - 1);
+        const char *symbol_name = string_table + sym->st_name;
+		const char *display_name = demangle_symbol(symbol_name);
+		strncpy(g_symbols[g_count].name, display_name, MAX_SYMBOL_NAME - 1);
+
+		g_symbols[g_count].name[MAX_SYMBOL_NAME - 1] = '\0';
 
         g_symbols[g_count].address = sym->st_value;
         g_symbols[g_count].size = sym->st_size;

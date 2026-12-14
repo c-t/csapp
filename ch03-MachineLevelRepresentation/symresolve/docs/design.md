@@ -316,3 +316,105 @@ size_t symbol_count(void);
 ```
 
 Provides runtime statistics for the symbol database.
+
+---
+
+# Phase 4 - C++ Symbol Demangling
+
+## Goal
+
+Convert mangled C++ symbols into human-readable names.
+
+---
+
+## Problem
+
+ELF symbol tables contain compiler-generated names.
+
+Example:
+
+```text
+_Z6squarei
+```
+
+This is difficult for humans to interpret.
+
+---
+
+## Solution
+
+A dedicated demangling module was introduced.
+
+```text
+ELF Symbol
+     ↓
+Demangler
+     ↓
+Readable Symbol
+```
+
+Example:
+
+```text
+_Z6squarei
+```
+
+becomes:
+
+```text
+square(int)
+```
+
+---
+
+## New Components
+
+### demangle.h
+
+Exports:
+
+```c
+const char *demangle_symbol(const char *name)*
+```
+
+---
+
+### demangle.cpp
+
+Uses:*
+```cpp
+abi::__cxa_demangle()
+```
+*from:
+
+```cpp
+<cxxabi.h>
+```
+
+to c*nvert mangled names into readable *orm.
+
+---
+
+## Updated Symbol Loadi*g Flow
+
+```text
+Read ELF Symbol
+  *     ↓
+Extract Raw Name
+        ↓
+*emangle Name
+        ↓
+Store Reada*le Name
+        ↓
+Insert Into Symb*l Database
+```
+
+---
+
+## Supported *onstructs
+
+- Free functions
+- Func*ion overloading
+- Class methods
+- *amespaces
+- STL symbols

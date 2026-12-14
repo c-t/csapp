@@ -409,3 +409,93 @@ Binary search significantly improves lookup performance when dealing with large 
 ### ⬜ Phase 5 - Source File Resolution
 
 ### ⬜ Phase 6 - Shared Library Resolution
+
+---
+
+## Phase 4 - C++ Symbol Demangling
+
+Phase 4 adds support for translating mangled C++ symbols into human-readable names.
+
+C++ supports:
+
+- Function overloading
+- Classes
+- Namespaces
+- Templates
+
+To uniquely identify these entities, the compiler stores mangled names within the ELF symbol table.
+
+Example:
+
+```text
+_Z6squarei
+```
+
+becomes:
+
+```text
+square(int)
+```
+
+Another example:
+
+```text
+_ZN4Math10Calculator3addEii
+```
+
+becomes:
+
+```text
+Math::Calculator::add(int, int)
+```
+
+---
+
+### Validation
+
+Raw symbol:
+
+```bash
+nm build/testcpp | grep add
+```
+
+Output:
+
+```text
+_ZN4Math10Calculator3addEii
+_ZN4Math10Calculator3addEdd
+_ZN4Math10Calculator3addEiii
+```
+
+SymResolve output:
+
+```text
+Math::Calculator::add(int, int)
+Math::Calculator::add(double, double)
+Math::Calculator::add(int, int, int)
+```
+
+---
+
+### Features Added
+
+- C++ symbol demangling
+- Overload differentiation
+- Class and namespace reconstruction
+- Human-readable symbol display
+
+---
+
+## Roadmap
+
+### ✅ Phase 1 - Symbol Table Explorer
+
+### ✅ Phase 2 - Address Resolution
+
+### ✅ Phase 3 - Symbol Indexing & Fast Lookup
+
+### ✅ Phase 4 - C++ Demangling
+
+### ⬜ Phase 5 - Source Location Resolution
+
+### ⬜ Phase 6 - Shared Library Resolution
