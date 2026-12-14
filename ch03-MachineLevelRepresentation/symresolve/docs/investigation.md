@@ -1,595 +1,132 @@
 # SymResolve Investigation
 
-## Objective
+## ELF Symbol Sections
 
-Understand how modern development tools map memory addresses to symbol names.
+SymResolve relies on `.symtab` and `.strtab`. `.symtab` contains `Elf64_Sym`
+entries, while `.strtab` contains the names referenced by `st_name`.
 
-Examples:
+Important `Elf64_Sym` fields are:
 
-- gdb
-- addr2line
-- perf
-- backtrace()
-- crash handlers
+- `st_name`: offset in `.strtab`.
+- `st_value`: symbol address.
+- `st_size`: symbol size.
+- `st_info`: symbol type and binding.
 
-All rely on information contained within ELF symbol tables.
+Only entries with `ELF64_ST_TYPE(st_info) == STT_FUNC` are retained.
 
----
+## Observed C Symbols
 
-## ELF Sections Investigated
-
-### .symtab
-
-Stores symbol table entries.
-
-Each entry is represented by an:
-
-```c
-Elf64_Sym
-```
-
-structure.
-
-Important fields:
-
-```c
-st_name
-st_value
-st_size
-st_info
-```
-
----
-
-### .strtab
-
-Stores symbol names.
-
-Example contents:
+The C fixture contains application functions and ELF runtime functions:
 
 ```text
-main
 foo
 bar
-printf
-```
-
-The symbol table stores offsets into .strtab rather than storing strings directly.
-
----
-
-## Key Observations
-
-Running SymResolve against the test executable produced more symbols than expected.
-
-Example:
-
-```text
+main
+_start
 deregister_tm_clones
 register_tm_clones
 __do_global_dtors_aux
 frame_dummy
-_start
-foo
-bar
-main
+_fini
 ```
 
-Initially only:
-
-```text
-foo
-bar
-main
-```
-
-were expected.
-
----
-
-## Explanation
-
-The executable contains more than application code.
-
-Final executable composition:
-
-```text
-Application Code
-    +
-Compiler Runtime
-    +
-CRT Startup Code
-    +
-glibc Support Code
-```
-
-As a result, additional functions appear in the symbol table.
-
----
-
-## Startup Sequence Discovery
-
-One important learning outcome was understanding that program execution does not begin at main().
-
-Actual execution flow:
+The startup sequence is:
 
 ```text
 Kernel
-   |
-   v
+  ↓
 _start
-   |
-   v
+  ↓
 __libc_start_main
-   |
-   v
+  ↓
 main
 ```
 
-This is a fundamental concept in CS:APP Chapter 3.
+Thus, `main` is the application entry point named by the source code, but the
+ELF startup flow begins at `_start`.
 
----
+## Imported Symbols
 
-## Imported Functions
-
-Some symbols appeared with:
-
-```text
-Address = 0
-Size = 0
-```
-
-Examples:
+Symbols whose implementations are outside the executable may appear with zero
+address and zero size. Examples include:
 
 ```text
 printf@GLIBC_2.2.5
 __libc_start_main@GLIBC_2.34
+memcpy@GLIBC_2.14
 ```
 
-These are imported symbols.
+These symbols are implemented in shared libraries. `ldd` exposes the runtime
+dependency list, while the executable's `.symtab` provides the external names.
 
-The executable references them but does not contain their implementation.
+## Address Resolution
 
-Actual implementations reside in shared libraries such as:
+Resolution requires both the symbol address and size:
 
 ```text
-libc.so
+offset = address - symbol.address
 ```
 
----
-
-## Validation Performed
-
-Reference tool:
-
-```bash
-nm build/testprog
-```
-
-Comparison performed against:
-
-```bash
-./build/symresolve build/testprog
-```
-
-Observed function addresses matched the ELF symbol table contents.
-
----
-
-# Phase 2 Investigation
-
-## Test Cases
-
-### Exact Function Address
-
-Input:
+A C fixture run commonly produces:
 
 ```text
-0x1158
-```
-
-Output:
-
-```text
-bar+0x0
-```
-
-### Address Within Function
-
-Input:
-
-```text
-0x115d
-```
-
-Output:
-
-```text
+./build/symresolve ./build/testprog 0x115d
 bar+0x5
-```
 
----
-
-### Address Within Main
-
-Input:
-
-```text
-0x116f
-```
-
-Output:
-
-```text
+./build/symresolve ./build/testprog 0x116f
 main+0x5
-```
 
----
-
-### Invalid Address
-
-Input:
-
-```text
-0x2000
-```
-
-Output:
-
-```text
+./build/symresolve ./build/testprog 0x2000
 Address not found
 ```
 
----
+Address values can vary with compiler and linking configuration. PIE executables
+use virtual addresses in the ELF symbol table and do not expose runtime base
+address adjustment in this implementation.
 
-# Key Learning
+## C++ Demangling
 
-Address resolution requires:
-
-1. Identifying which function owns the address.
-2. Computing the offset from the start of the function.
-
-Formula:
-
-```text
-offset = address - function_start
-```
-
-Displayed as:
-
-```text
-function+offset
-```
-
----
-
-# Phase 3 Investigation
-
-## Objective
-
-Improve symbol lookup performance without changing resolver functionality.
-
----
-
-## Symbol Ordering
-
-Observed symbol table after sorting:
-
-```text
-0x1000 _init
-0x1060 _start
-0x1090 deregister_tm_clones
-0x10c0 register_tm_clones
-0x1100 __do_global_dtors_aux
-0x1140 frame_dummy
-0x1149 foo
-0x1158 bar
-0x116a main
-0x1198 _fini
-```
-
-Symbols are now ordered by address.
-
----
-
-## Validation
-
-### Exact Match
-
-Input:
-
-```bash
-./build/symresolve ./build/testprog 0x1158
-```
-
-Output:
-
-```text
-bar+0x0
-```
-
-### Address Inside Function
-
-Input:
-
-```bash
-./build/symresolve ./build/testprog 0x116f
-```
-
-Output:
-
-```text
-main+0x5
-```
-
-Results remain identical to Phase 2.
-
----
-
-## Key Learning
-
-Sorting enables logarithmic-time search.
-
-Comparison:
-
-```text
-Linear Search  -> O(N)
-
-Binary Search  -> O(log N)
-```
-
-This approach is commonly used in:
-
-- Debuggers
-- Profilers
-- Symbol resolvers
-- Crash analyzers
-
----
-
-# Phase 4 Investigation
-## Objective
-
-Understand why C++ symbols are mangled and how debuggers recover human-readable names.
-
----
-
-## Test Program
-
-Added overloaded functions:
-
-```cpp
-square(int)
-
-square(double)
-
-Calculator::add(int,int)
-
-Calculator::add(double,double)
-
-Calculator::add(int,int,int)
-```
-
----
-
-## Raw ELF Symbols
-
-Generated by the compiler:
+The C++ fixture uses function overloading and namespaced methods. Raw ELF names
+include:
 
 ```text
 _Z6squarei
 _Z6squared
-
 _ZN4Math10Calculator3addEii
 _ZN4Math10Calculator3addEdd
 _ZN4Math10Calculator3addEiii
 ```
----
 
-## Demangled Output
-
-Produced by SymResolve:
+SymResolve displays:
 
 ```text
 square(int)
-
 square(double)
-
 Math::Calculator::add(int, int)
-
 Math::Calculator::add(double, double)
-
 Math::Calculator::add(int, int, int)
 ```
 
----
+This is required because separate C++ overloads and namespaces can otherwise
+produce linker symbol names that are difficult for users to interpret.
 
-# Key Learning
+## Source Mapping
 
-C++ function overloading requires unique linker symbols.
-
-Without mangling:
-
-```text
-square
-square
-
-add
-add
-add
-```
-
-would collide.
-
-The compiler therefore encodes type information into symbol names.
-
----
-
-## Additional Discovery
-Example:
+When built with debug information, `addr2line` can convert an address to a
+source file and line:
 
 ```text
-Math::Calculator::name[abi:cxx11]() const
+./build/symresolve ./build/testcpp 0x257a
+Math::Calculator::add(int, int)+0x0
+Source : tests/testcpp.cpp:9
 ```
 
-This reveals ABI-specific information generated by modern GCC toolchains.
+The exact line number and address depend on the current fixture source and
+compiler output.
 
-This demonstrates that symbol metadata contains significantly more information than simple function names.
+## Shared Libraries
 
----
-
-# Phase 5 Investigation
-
-## Objective
-
-Understand how machine addresses map back to source code locations.
-
----
-
-## Validation
-
-### Address
-
-```text
-0x257a
-```
-
-Resolved to:
-
-```text
-Math::Calculator::add(int, int)
-```
-
-Source location:
-
-```text
-tests/testcpp.cpp:9
-```
-
----
-
-### Address
-
-```text
-0x2596
-```
-
-Resolved to:
-
-```text
-Math::Calculator::add(double, double)
-```
-
-Source location:
-
-```text
-tests/testcpp.cpp:14
-```
-
----
-
-### Address
-
-```text
-0x25b8
-```
-
-Resolved to:
-
-```text
-Math::Calculator::add(int, int, int)
-```
-
-Source location:
-
-```text
-tests/testcpp.cpp:19
-```
-
----
-
-## Key Learning
-
-Debuggers do not directly understand source code.
-
-The translation process is:
-
-```text
-Address
-    ↓
-Symbol Table
-    ↓
-DWARF Debug Information
-    ↓
-Source File
-    ↓
-Line Number
-```
-
-Phase 5 leverages:
-
-```bash
-addr2line
-```
-
-to perform this mapping.
-
----
-
-## Important Observation
-
-Addresses can now be correlated with:
-
-- Function names
-- Source files
-- Exact source lines
-
-This is the foundation for:
-
-- Stack traces
-- Crash analysis
-- Performance profiling
-- Source-level debugging
-
----
-
-# Phase 6 Investigation
-
-## Objective
-
-Understand how executable symbols relate to dynamically loaded libraries.
-
----
-
-## Imported Symbols
-
-Several imported symbols were discovered:
-
-```text
-printf@GLIBC_2.2.5
-
-memcpy@GLIBC_2.14
-__libc_start_main@GLIBC_2.34
-```
-These entries appear with:
-
-```text
-Address = 0
-```
-
-because they are not contained inside the executable.
-
----
-
-## Shared Library Analysis
-
-Running:
-
-```bash
-ldd build/testcpp
-```
-
-reported:
+Running the C++ fixture reports dependencies such as:
 
 ```text
 linux-vdso.so.1
@@ -600,44 +137,4 @@ libm.so.6
 /lib64/ld-linux-x86-64.so.2
 ```
 
----
-
-## Key Learning
-
-Symbol resolution can occur at two levels.
-
-### Static Symbols
-
-```text
-Function
-      ↓
-Address
-```
-
-stored in the executable.
-
-### Dynamic Symbols
-
-```text
-Function
-      ↓
-Shared Library
-      ↓
-Runtime Resolution
-```
-
-performed by the dynamic loader.
-
----
-
-## Important Discovery
-
-A complete symbol analysis requires understanding:
-
-```text
-Executable Symbols
-       +
-Shared Library Symbols
-```
-
-rather than considering the executable in isolation.
+The exact paths and loader entries depend on the host system.

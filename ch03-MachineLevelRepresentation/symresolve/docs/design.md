@@ -2,619 +2,127 @@
 
 ## Overview
 
-SymResolve is a CS:APP Chapter 3 project that explores ELF symbol tables and how tools such as gdb, addr2line, perf, and crash dump analyzers convert machine addresses into human-readable symbol names.
+SymResolve converts ELF symbol-table data into a small in-memory symbol database.
+The CLI first loads the executable, optionally resolves an address, and reports
+source information or shared libraries.
 
-The project is implemented in multiple phases, beginning with symbol table exploration and gradually adding address resolution, demangling, source mapping, and shared-library support.
-
----
-
-## Phase 1: Symbol Table Explorer
-
-### Goal
-
-Read an ELF executable and display all function symbols present in its symbol table.
-
-Example:
-
-```bash
-./build/symresolve ./build/testprog
-```
-
-Output:
+## Main Flow
 
 ```text
-Address            Size       Type       Name
--------------------------------------------------------------
-0x0000000000001149 15         FUNC       foo
-0x0000000000001158 18         FUNC       bar
-0x000000000000116a 44         FUNC       main
+Command-line arguments
+        ↓
+load_symbols(path)
+        ↓
+Validate ELF header
+        ↓
+Locate .symtab and .strtab
+        ↓
+Extract STT_FUNC entries
+        ↓
+Demangle C++ names
+        ↓
+Sort by starting address
+        ↓
+List symbols or resolve address
 ```
-
----
-
-## Architecture
-
-```text
-ELF Executable
-      |
-      v
-ELF Header
-      |
-      v
-Section Headers
-      |
-      +----> .symtab
-      |
-      +----> .strtab
-                   |
-                   v
-             Symbol Extraction
-                   |
-                   v
-              Symbol Database
-                   |
-                   v
-             Symbol Printing
-```
-
----
 
 ## Components
 
 ### main.c
 
-Responsibilities:
-
-- Argument validation
-- Program flow control
-- Symbol loading
-- Symbol display
-
----
+- Validates argument count.
+- Loads symbols from the requested ELF file.
+- Lists symbols and shared libraries when no address is provided.
+- Resolves and formats addresses when an address is provided.
+- Releases the in-memory symbol array.
 
 ### elf_reader.c
 
-Responsibilities:
-
-- ELF file validation
-- ELF header processing
-
----
+- Reads and validates the ELF header.
+- Requires valid ELF magic and ELF64 class information.
+- Supplies the low-level validation used before section parsing.
 
 ### symbols.c
 
-Responsibilities:
+- Opens the ELF file and reads section headers.
+- Finds `.symtab` and `.strtab`.
+- Reads `Elf64_Sym` entries.
+- Filters entries whose type is `STT_FUNC`.
+- Stores names, addresses, sizes, and types in `Symbol` records.
+- Sorts records by address.
+- Uses binary search for address resolution.
 
-- Locate .symtab
-- Locate .strtab
-- Parse Elf64_Sym entries
-- Filter function symbols
-- Build in-memory symbol database
-- Print symbol information
+### demangle.cpp
 
----
+- Wraps the Itanium C++ ABI demangler.
+- Converts names such as `_Z6squarei` into `square(int)`.
+- Returns the original name when demangling fails.
 
-## ELF Structures Used
+### source_info.c
 
-### Elf64_Ehdr
+- Builds an `addr2line -e <elf-file> <address>` command.
+- Prints the first source location returned.
+- Does not require a separate DWARF parser.
 
-Used to:
+### shared_libs.c
 
-- Verify ELF signature
-- Locate section header table
+- Builds an `ldd <elf-file>` command.
+- Pipes the linker output to the CLI.
+- Prints the heading and raw dependency lines.
 
-### Elf64_Shdr
-
-Used to:
-
-- Traverse ELF sections
-- Locate .symtab
-- Locate .strtab
-
-### Elf64_Sym
-
-Used to represent individual symbols.
-
-Important fields:
-
-```c
-st_name
-st_value
-st_size
-st_info
-```
-
----
-
-## Internal Data Structure
+## Symbol Model
 
 ```c
 typedef struct
 {
-    char     name[MAX_SYMBOL_NAME];
+    char name[MAX_SYMBOL_NAME];
     uint64_t address;
     uint64_t size;
-    uint8_t  type;
+    uint8_t type;
 } Symbol;
 ```
 
----
-
-## Current Scope
-
-Implemented:
-
-- ELF validation
-- Symbol table discovery
-- String table discovery
-- Function symbol extraction
-- Symbol reporting
-
----
-
-# Phase 2 - Address Resolution
-
-## Goal
-
-Translate an address into:
+The array is sorted by `address`. Resolution considers an address only when:
 
 ```text
-Function + Offset
+symbol.address <= address < symbol.address + symbol.size
 ```
 
-Example:
+Imported symbols have an address of zero and no source implementation in the
+executable. They are reported in the symbol table but cannot be resolved to
+that executable's source code.
+
+## Address Resolution
+
+Binary search examines candidate symbols using their sorted addresses:
 
 ```text
-0x115d
+address < symbol.address
+    search lower half
+
+address >= symbol.address + symbol.size
+    search upper half
+
+otherwise
+    matching symbol
 ```
 
-becomes:
+The output format is:
 
 ```text
-bar+0x5
+symbol_name+0xoffset
 ```
 
----
-
-## Resolution Flow
-
-```text
-Address
-    ↓
-Search Symbol Database
-    ↓
-Find Owning Function
-    ↓
-Calculate Offset
-    ↓
-Display Symbol+Offset
-```
-
----
-
-## Resolution Logic
-
-A symbol owns an address when:
-
-```c
-address >= symbol.address
-```
-
-and
-
-```c
-address < symbol.address + symbol.size
-```
-
----
-
-## New API
-
-```c
-const Symbol *resolve_address(uint64_t address);
-```
-
-Returns:
-
-- Matching symbol
--`NULL` if no symbol owns the address
-
----
-
-# Phase 3 - Symbol Indexing and Fast Lookup
-
-## Goal
-
-Optimize address resolution by replacing linear search with binary search.
-
----
-
-## Symbol Database
-
-After symbol extraction, all symbols are sorted by address.
-
-Example:
-
-```text
-0x1000 _init
-0x1060 _start
-0x1149 foo
-0x1158 bar
-0x116a main
-```
-
----
-
-## Sorting
-
-Symbols are sorted using:
-
-```c
-qsort()
-```
-
-Comparator:
-
-```c
-compare_symbols()
-```
-
-Sort key:
-
-```text
-symbol.address
-```
-
----
-
-## Binary Search
-
-Previous algorithm:
-
-```text
-Linear Search
-Complexity: O(N)
-```
-
-Current algorithm:
-
-```text
-Binary Search
-Complexity: O(log N)
-```
-
----
-
-## Resolution Flow
-
-```text
-Address
-    ↓
-Binary Search
-    ↓
-Matching Symbol
-    ↓
-Offset Calculation
-    ↓
-Symbol+Offset
-```
-
----
-
-## Additional API
-
-```c
-size_t symbol_count(void);
-```
-
-Provides runtime statistics for the symbol database.
-
----
-
-# Phase 4 - C++ Symbol Demangling
-
-## Goal
-
-Convert mangled C++ symbols into human-readable names.
-
----
-
-## Problem
-
-ELF symbol tables contain compiler-generated names.
-
-Example:
-
-```text
-_Z6squarei
-```
-
-This is difficult for humans to interpret.
-
----
-
-## Solution
-
-A dedicated demangling module was introduced.
-
-```text
-ELF Symbol
-     ↓
-Demangler
-     ↓
-Readable Symbol
-```
-
-Example:
-
-```text
-_Z6squarei
-```
-
-becomes:
-
-```text
-square(int)
-```
-
----
-
-## New Components
-
-### demangle.h
-
-Exports:
-
-```c
-const char *demangle_symbol(const char *name);
-```
-
----
-
-### demangle.cpp
-
-Uses:
-
-```cpp
-abi::__cxa_demangle()
-```
-from:
-
-```cpp
-<cxxabi.h>
-```
-
-to convert mangled names into readable form.
-
----
-
-## Updated Symbol Loading Flow
-
-```text
-Read ELF Symbol
-        ↓
-Extract Raw Name
-        ↓
-Demangle Name
-        ↓
-Store Readable Name
-        ↓
-Insert Into Symbol Database
-```
-
----
-
-## Supported Constructs
-
-- Free functions
-- Function overloading
-- Class methods
-- Namespaces
-- STL symbols
-
----
-
-# Phase 5 - Source Location Resolution
-
-## Goal
-
-Translate addresses into source code locations.
-
-Example:
-
-```text
-0x257a
-```
-
-becomes:
-
-```text
-Math::Calculator::add(int, int)
-
-tests/testcpp.cpp:9
-```
-
----
-
-## Design
-
-Phase 5 introduces a source resolution layer.
-
-Previous flow:
-
-```text
-Address
-    ↓
-Symbol Database
-    ↓
-Function Name
-```
-
-Current flow:
-
-```text
-Address
-    ↓
-Symbol Database
-    ↓
-Function Name
-    ↓
-Source Resolver
-    ↓
-File:Line
-```
-
----
-
-## Source Resolver
-
-A dedicated module invokes:
-
-```bash
-addr2line
-```
-
-and retrieves:
-
-```text
-Source File
-Line Number
-```
-
-for a given address.
-
----
-
-## New Module
-
-### source_info.c
-
-Responsibilities:
-
-- Build addr2line command
-- Execute addr2line
-- Parse results
-- Display source location
-
----
-
-### source_info.h
-
-Exports:
-
-```c
-int print_source_location(
-    const char *elf_file,
-    unsigned long address);
-```
-
----
-
-## Benefits
-
-This phase establishes the connection between:
-
-```text
-Executable Code
-      ↓
-Function Symbol
-      ↓
-Source Code
-```
-
-which is required by debuggers, profilers, and crash analyzers.
-
----
-
-# Phase 6 - Shared Library Resolution
-
-## Goal
-
-Expose the shared libraries required by an executable.
-
----
-
-## Problem
-
-Imported symbols appear inside ELF symbol tables.
-
-Examples:
-
-```text
-printf@GLIBC_2.2.5
-
-memcpy@GLIBC_2.14
-
-__libc_start_main@GLIBC_2.34
-```
-
-These symbols are referenced by the executable but implemented elsewhere.
-
----
-
-## Design
-
-Phase 6 introduces a shared-library discovery layer.
-
-Previous flow:
-
-```text
-Address
-      ↓
-Symbol
-      ↓
-Source Location
-```
-
-Current flow:
-
-```text
-Address
-      ↓
-Symbol
-      ↓
-Source Location
-      ↓
-Owning Runtime Libraries
-```
-
----
-
-## Shared Library Resolver
-
-A dedicated module executes:
-
-```bash
-ldd
-```
-
-and captures runtime dependencies.
-
----
-
-## New Module
-
-### shared_libs.c
-
-Responsibilities:
-
-- Execute ldd
-- Retrieve dependency information
-- Display runtime libraries
-
----
-
-### shared_libs.h
-
-Exports:
-
-```c
-void print_shared_libraries(
-    const char *elf_file);
-```
-
----
-
-## Learning Outcome
-
-Understand how dynamically linked symbols are discovered and resolved at runtime through shared libraries.
+For example, address `0x116f` owned by `main` produces `main+0x5`.
+
+## Testing
+
+The test executable is built without linking `main.c`, so it can test the
+library modules directly. It covers:
+
+- C fixture symbol loading.
+- C++ fixture symbol loading.
+- Exact and in-function address resolution.
+- Invalid addresses.
+- C++ demangling.
+- Missing ELF files.
