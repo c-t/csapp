@@ -156,8 +156,6 @@ Actual implementations reside in shared libraries such as:
 libc.so
 ```
 
-Future phases will use this knowledge when implementing shared-library symbol resolution.
-
 ---
 
 ## Validation Performed
@@ -579,7 +577,7 @@ These entries appear with:
 Address = 0
 ```
 
-because they are not implemented inside the executable.
+because they are not contained inside the executable.
 
 ---
 

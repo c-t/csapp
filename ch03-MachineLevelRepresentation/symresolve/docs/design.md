@@ -150,15 +150,6 @@ Implemented:
 - Function symbol extraction
 - Symbol reporting
 
-Not Yet Implemented:
-
-- Address lookup
-- Closest-symbol resolution
-- Offset calculations
-- C++ demangling
-- DWARF source mapping
-- Shared-library resolution
-
 ---
 
 # Phase 2 - Address Resolution

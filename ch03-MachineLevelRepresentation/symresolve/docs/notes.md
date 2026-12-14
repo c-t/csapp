@@ -6,14 +6,6 @@ SymResolve
 
 CS:APP Chapter 3 - Machine-Level Representation
 
----
-
-## Current Status
-
-Phase 1 Complete
-
----
-
 ## Implemented Features
 
 ### ELF Validation
@@ -171,42 +163,6 @@ main
 
 Program execution begins at _start and not at main().
 
----
-
-## Next Phase
-
-Phase 2: Address Resolution
-
-Goal:
-
-```text
-Address
-      |
-      v
-Nearest Symbol
-      |
-      v
-Symbol + Offset
-```
-
-Example:
-
-```bash
-./build/symresolve ./build/testprog 0x116f
-```
-
-Expected Output:
-
-```text
-main+0x5
-```
-
-Upcoming Topics:
-
-- Address lookup
-- Nearest-symbol search
-- Offset computation
-- Resolver engine
 
 ---
 
@@ -272,20 +228,6 @@ Offset Calculation
     ↓
 Symbol+Offset
 ```
-
----
-
-## Next Phase
-
-Phase 3 - Fast Symbol Lookup
-
-Topics:
-
-- Symbol sorting
-- Binary search
-- Lookup optimization
-
----
 
 # Phase 3 Summary
 
@@ -364,21 +306,6 @@ Phase 3:
 ```text
 O(log N)
 ```
-
----
-
-## Next Phase
-
-Phase 4 - C++ Demangling
-
-Topics:
-
-- Name mangling
-- C++ symbol encoding
-- abi::__cxa_demangle()
-- Human-readable symbol output
-
----
 
 # Phase 4 Summary
 
@@ -469,21 +396,6 @@ Supports:
 - Templates
 - ABI compatibility
 
----
-
-## Next Phase
-
-Phase 5 - Source Location Resolution
-
-Topics:
-
-- DWARF debug information
-- Source file mapping
-- Line number mapping
-- addr2line-style functionality
-
----
-
 # Phase 5 Summary
 
 ## Features Added
@@ -569,21 +481,6 @@ SymResolve can now:
 ✅ Resolve source file locations
 
 ✅ Resolve source line numbers
-
----
-
-## Next Phase
-
-Phase 6 - Shared Library Resolution
-
-Topics:
-
-- Dynamic linking
-- Shared objects (.so)
-- Imported symbols
-- Runtime symbol ownership
-
----
 
 # Phase 6 Summary
 
@@ -677,29 +574,3 @@ Source Resolution
       ↓
 Shared Library Discovery
 ```
-
----
-
-## Project Status
-
-✅ SymResolve Complete
-
----
-
-## Next Project
-
-TraceBack
-
-Goal:
-
-```text
-Stack Frame
-      ↓
-Return Address
-      ↓
-SymResolve
-      ↓
-Function + File + Line
-```
-
-to generate human-readable stack traces.
