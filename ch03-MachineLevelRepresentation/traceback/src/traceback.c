@@ -2,6 +2,7 @@
 
 #include "frame.h"
 #include "traceback.h"
+#include "symbolize.h"
 
 void tb_print(void)
 {
@@ -12,7 +13,9 @@ void tb_print(void)
 
     while (frame && depth < 64)
     {
-        printf("Frame %d: 0x%016lx\n", depth, frame->return_address);
+        printf("Frame %d: ", depth);
+		symbolize_address(frame->return_address);
+		printf("\n");
         frame = frame->prev;
         depth++;
     }

@@ -111,3 +111,100 @@ Frame 2: bar()
 Frame 3: foo()
 Frame 4: main()
 ```
+
+---
+
+# Phase 2 Summary
+
+## Features Added
+
+- Symbolized stack traces
+- Function name resolution
+- Runtime frame identification
+
+---
+
+## Example Output
+
+```text
+Frame 0: baz
+Frame 1: bar
+Frame 2: foo
+Frame 3: main
+Frame 4: 0x00007cab4662a601
+Frame 5: __libc_start_main
+Frame 6: _start
+```
+
+---
+
+## Address Resolution Pipeline
+
+```text
+Stack Frame
+      ↓
+Return Address
+      ↓
+dladdr()
+      ↓
+Function Name
+```
+
+---
+
+## Concepts Learned
+
+### Symbolized Backtrace
+
+Convert:
+
+```text
+0x55ab12345678
+```
+
+into:
+
+```text
+foo()
+```
+
+for easier debugging.
+
+---
+
+### Runtime Startup Sequence
+
+Observed:
+
+```text
+_start
+   ↓
+__libc_start_main
+   ↓
+main
+```
+
+directly from the call stack.
+
+---
+
+## Next Phase
+
+Phase 3 - Source Location Resolution
+
+Goal:
+
+```text
+Frame
+   ↓
+Function
+   ↓
+File:Line
+```
+
+Example:
+
+```text
+Frame 1: foo
+         testprog.c:20
+```

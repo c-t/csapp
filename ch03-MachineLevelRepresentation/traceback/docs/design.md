@@ -94,3 +94,107 @@ Not yet implemented:
 - Source resolution
 -*Shared library resolution
 - Pretty*formatting
+
+---
+
+# Phase 2 - Symbolized Backtrace
+
+## Goal
+
+Translate return addresses into function names.
+
+---
+
+## Previous Flow
+
+Phase 1:
+
+```text
+Frame
+   ↓
+Return Address
+   ↓
+Display Address
+```
+
+Output:
+
+```text
+Frame 0: 0x55ab12345678
+```
+
+---
+
+## Current Flow
+
+Phase 2:
+
+```text
+Frame
+   ↓
+Return Address
+   ↓
+Symbol Resolver
+   ↓
+Function Name
+```
+
+Output:
+
+```text
+Frame 0: baz
+Frame 1: bar
+Frame 2: foo
+Frame 3: main
+```
+
+---
+
+## Symbol Resolver
+
+Phase 2 uses:
+
+```c
+dladdr()
+```
+
+from:
+
+```c
+<dlfcn.h>
+```
+
+to translate addresses into symbols.
+
+---
+
+## New Module
+
+### symbolize.c
+
+Responsibilities:
+
+- Resolve addresses
+- Extract symbol names
+- Display function names
+
+### symbolize.h
+
+Exports:
+
+```c
+void symbolize_address(uint64_t address);
+```
+
+---
+
+## Runtime Startup Frames
+
+The resolver can also identify runtime startup functions:
+
+```text
+__libc_start_main
+_start
+```
+
+revealing how program execution begins before reaching main().

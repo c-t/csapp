@@ -91,3 +91,72 @@ Run:
 ```bash
 ./build/traceback
 ```
+
+---
+
+## Phase 2 - Symbolized Backtrace
+
+Phase 2 converts raw return addresses into human-readable function names.
+
+Previous output:
+
+```text
+Frame 0: 0x00005bd9a5012156
+Frame 1: 0x00005bd9a5012166
+Frame 2: 0x00005bd9a5012176
+```
+
+Current output:
+
+```text
+Frame 0: baz
+Frame 1: bar
+Frame 2: foo
+Frame 3: main
+Frame 4: 0x00007cab4662a601
+Frame 5: __libc_start_main
+Frame 6: _start
+```
+
+The stack trace now exposes the actual call sequence.
+
+### Features Added
+
+- Dynamic symbol resolution
+- Function name lookup
+- Runtime frame visibility
+- Human-readable stack traces
+
+### Validation
+
+Test call chain:
+
+```text
+main()
+  ↓
+foo()
+  ↓
+bar()
+  ↓
+baz()
+  ↓
+tb_print()
+```
+
+TraceBack correctly reconstructs the sequence from stack frames.
+
+---
+
+## Current Status
+
+✅ Phase 1 - Frame Pointer Walker
+
+✅ Phase 2 - Symbolized Backtrace
+
+⬜ Phase 3 - Source Location Resolution
+
+⬜ Phase 4 - Shared Library Stack Frames
+
+⬜ Phase 5 - TraceBack Library API
+
+⬜ Phase 6 - Enhanced Trace Formatting
