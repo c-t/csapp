@@ -1,86 +1,88 @@
-# TraceBack Inv*stigation
+# TraceBack Investigation
 
 ## Objective
 
-Understan* how function call relationships a*e represented on the stack.
+Understand how function call relationships are represented on the stack.
 
 ---
 
-*# Test Program
+## Test Program
 
 ```text
 main()
-  ↓*foo()
+  ↓
+foo()
   ↓
 bar()
   ↓
 baz()
   ↓
-tb_p*int()
+tb_print()
 ```
 
 ---
 
-## Observed*Output
+## Observed Output
 
 Example:
 
 ```text
-Frame*0: 0x00005bd9a5012156
-*rame 1: 0x00005bd9a5012166*Frame 2: 0x00005bd9a501*176
-Frame 3: 0x00005bd9a*012186
+Frame 0: 0x00005bd9a5012156
+Frame 1: 0x00005bd9a5012166
+Frame 2: 0x00005bd9a5012176
+Frame 3: 0x00005bd9a5012186
 ```
 
 ---
 
-## Key Observatio*
+## Key Observations
 
 Each frame contains:
 
-*``text
+```text
 Previous Frame Pointer
 +
-*eturn Address
+Return Address
 ```
 
-This creates a *inked*list style structure:
+This creates a linked-list style structure:
 
-*``text
+```text
 Frame
   ↓
 Previous Frame
-  *
-Previous*Frame
+  ↓
+Previous Frame
   ↓
 ...
 ```
 
 ---
 
-## Address*Variation
+## Address Variation
 
-Addresses differ betwee* executions.
+Addresses differ between executions.
 
-*xample:
+Example:
 
 ```text
 Run 1
-0x*0005bd9...
+0x00005bd9...
 ```
 
 ```text
-*un 2
+Run 2
 0x00005bc6...
 ```
 
-This occur* because of:
+This occurs because of:
 
 ```text
 ASLR
-(Addres* Space Layout Randomization)
+(Address Space Layout Randomization)
 ```
 
-*he call chain remains identical ev*n though absolute addresses change*
+The call chain remains identical even though absolute addresses change.
 
 ---
 
@@ -90,7 +92,7 @@ The stack itself contains sufficient information to reconstruct function call ch
 
 ---
 
-# Phase 2 Investigation
+## Phase 2 Investigation
 
 ## Objective
 

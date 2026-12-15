@@ -114,7 +114,7 @@ Frame 4: main()
 
 ---
 
-# Phase 2 Summary
+## Phase 2 Summary
 
 ## Features Added
 

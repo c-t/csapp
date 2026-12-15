@@ -8,7 +8,7 @@ The project is implemented incrementally in multiple phases.
 
 ---
 
-# Phase 1 - Frame Pointer Walker
+## Phase 1 - Frame Pointer Walker
 
 ## Goal
 
@@ -42,62 +42,63 @@ The second entry contains the return address.
 typedef struct StackFrame
 {
     struct StackFrame *prev;
-    uint64_t return_address;*} StackFrame;
+    uint64_t return_address;
+} StackFrame;
 ```
 
 ---
 
-## Walking*Algorithm
+## Walking Algorithm
 
 ```text
 Current Frame
- *    ↓
+      ↓
 Previous Frame
       ↓
-Previ*us Frame
+Previous Frame
       ↓
 ...
 ```
 
-For each*frame:
+For each frame:
 
-- Read previous frame poin*er
+- Read previous frame pointer
 - Read return address
-- Print f*ame information
+- Print frame information
 
 ---
 
-## Implement*tion
+## Implementation
 
 Phase 1 uses:
 
 ```c
-__builti*_frame_address(0)
+__builtin_frame_address(0)
 ```
 
-to obtain t*e current frame pointer.
+to obtain the current frame pointer.
 
-Frame tr*versal continues until:
+Frame traversal continues until:
 
-- Frame p*inter becomes NULL
-- Maximum depth*reached
+- Frame pointer becomes NULL
+- Maximum depth reached
 
 ---
 
-## Current Limitatio*s
+## Current Limitations
 
-Phase 1 displays only raw addre*ses.
+Phase 1 displays only raw addresses.
 
 Not yet implemented:
 
-- Symb*l resolution
+- Symbol resolution
 - Source resolution
--*Shared library resolution
-- Pretty*formatting
+- Shared library resolution
+- Pretty formatting
 
 ---
 
-# Phase 2 - Symbolized Backtrace
+## Phase 2 - Symbolized Backtrace
 
 ## Goal
 
